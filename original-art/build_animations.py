@@ -111,6 +111,18 @@ def body_geometry(spec: dict, content_bbox) -> dict:
             **controls}
 
 
+def visual_marker(spec: dict) -> dict:
+    """Optional study-device fit box in cells; preserve the V1/V2 default."""
+    supplied = spec.get("visual_marker", {})
+    if not isinstance(supplied, dict) or set(supplied) - {"max_size"}:
+        raise ValueError(f"Unknown visual marker controls for {spec['id']}")
+    size = supplied.get("max_size", [0.46, 0.62])
+    if (not isinstance(size, (list, tuple)) or len(size) != 2 or
+            not all(isinstance(v, (int, float)) and math.isfinite(v) and v > 0 for v in size)):
+        raise ValueError(f"Invalid visual marker maximum size for {spec['id']}")
+    return {"max_size": list(size)}
+
+
 def manifest(path: Path | None = None) -> dict:
     result = json.loads((path or ROOT / "manifest.json").read_text(encoding="utf-8"))
     sets = result["sets"]
@@ -120,6 +132,7 @@ def manifest(path: Path | None = None) -> dict:
         raise ValueError("Duplicate output animation names")
     for spec in sets:
         visual_body(spec)
+        visual_marker(spec)
         outlet=spec.get("visual_outlet",[0,1])
         if (len(outlet)!=2 or not all(math.isfinite(v) for v in outlet) or
             not (-spec["width"]/2 <= outlet[0] <= spec["width"]/2 and 0 <= outlet[1] <= spec["height"])):
@@ -295,7 +308,8 @@ def pose(name: str, clip: str, frame: int, count: int, parts: dict, spec: dict, 
         tracker = spec.get("visual_tracker", [profile["body_width"]*.0022, .48])
         return {"x": tracker[0]*100, "y": tracker[1]*100, "scale_x": 1, "scale_y": 1, "angle": 0, "a": 0}
     if name == "marker":
-        scale = fit(parts[name], 46.0, 62.0)
+        max_size = visual_marker(spec)["max_size"]
+        scale = fit(parts[name], max_size[0]*100, max_size[1]*100)
         return {"x": 0, "y": 0, "scale_x": scale, "scale_y": scale,
                 "angle": 1.6 * math.sin(phase), "a": 1}
     if name == "plume":
@@ -446,6 +460,15 @@ def validate_set(spec: dict) -> dict:
     expected_tracker = spec.get("visual_tracker", [PROFILES[spec["shape"]]["body_width"]*.0022, .48])
     if any(abs(actual-expected) > .001 for actual,expected in zip(study_anchor,expected_tracker)):
         raise ValueError("Compiled study probe anchor differs from authoring controls")
+    marker_bounds = kanim.world_bounds(kanim.visible_points(
+        build, anim["clips"]["tracker"]["frames"][0], atlas, symbols={"marker"}))
+    marker_size = [marker_bounds[2]-marker_bounds[0], marker_bounds[3]-marker_bounds[1]]
+    mx0,my0,mx1,my1 = source_info["parts"]["marker"]["content_bbox"]
+    maximum = visual_marker(spec)["max_size"]
+    marker_scale = min(maximum[0]/(mx1-mx0), maximum[1]/(my1-my0))
+    expected_marker = [(mx1-mx0)*marker_scale, (my1-my0)*marker_scale]
+    if any(abs(actual-expected) > .015 for actual,expected in zip(marker_size,expected_marker)):
+        raise ValueError("Compiled study device size differs from authoring controls")
     # Full active loops must animate. An all-static payload is not a completed animation.
     for clip_name in ("shake", "erupt", "tracker"):
         frames = anim["clips"][clip_name]["frames"]
@@ -469,6 +492,7 @@ def validate_set(spec: dict) -> dict:
             "spec_sha256":spec_sha256(spec),"visual_outlet":spec.get("visual_outlet",[0,1]),"simulation_outlet":[0,1],
             "body_visible_bounds":actual_body,"body_visible_size":expected_body["size"],
             "visual_body":visual_body(spec),"study_anchor":study_anchor,
+            "visual_marker":visual_marker(spec),"marker_visible_size":marker_size,
             "files":{p.name:sha256(p) for p in (folder/f"{name}.png",folder/f"{name}_build.bytes",folder/f"{name}_anim.bytes")}, **report}
 
 

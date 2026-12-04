@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "sets": [
+    {
+      "id": "molten_steel",
+      "generator": "image_gen",
+      "source_sha256": "ff1986fa7eb1eb0b163122359de188d8dfa1fae032a1ad8d8f557bdf918cecb4",
+      "prompt_file": "revisions/v2/prompts/molten_steel.txt",
+      "prompt_files": [
+        "revisions/v2/prompts/molten_steel.txt",
+        "revisions/v3/prompts/molten_steel.txt"
+      ],
+      "parent_source": "revisions/v2/generated/molten_steel.png",
+      "parent_source_sha256": "0f656778265f053b570ef3c14d0f4bfd7edb38c9147d9bef57a8650c0aa973fb",
+      "native_style_reference": {
+        "animation": "geyser_molten_iron",
+        "purpose": "Private observational style reference only; no native texture pixels or motion are build inputs"
+      },
+      "reviewed": true
+    }
+  ]
+}

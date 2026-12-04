@@ -134,6 +134,10 @@ stretch artwork or change the occupied footprint. In particular, native bodies
 extend below root zero; fitting everything at an arbitrary bottom of -0.05 made
 the first revision float above native footings. An explicit `visual_tracker`
 places the study-probe locator independently of the body size.
+An optional `visual_marker.max_size` controls the study device's uniform fit in
+cells. Its default `[0.46,0.62]` preserves existing assets; larger experimental
+devices must also pass the compiled `marker_visible_size` check. See
+`revisions/v3/README.md` for the isolated steel study and its pending approval.
 Root zero is not a universal cell-center or floor convention: the inspected
 game's sandbox non-building placement uses `Grid.CellToPosCBC` (cell Y + 0.01).
 The previews label the entity root and compare the same root frame for both

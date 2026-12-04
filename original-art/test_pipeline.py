@@ -110,6 +110,13 @@ class SheetTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"must be under"):
                 pipeline.main()
 
+    def test_marker_size_defaults_and_invalid_controls(self):
+        self.assertEqual(pipeline.visual_marker({"id":"default"})["max_size"],[.46,.62])
+        for controls in ({"max_size":[0,1.2]}, {"max_size":[1,float("nan")]},
+                         {"max_size":[1]}, {"height":1.2}):
+            with self.subTest(controls=controls),self.assertRaises(ValueError):
+                pipeline.visual_marker({"id":"diagnostic_marker","visual_marker":controls})
+
     def test_refinement_provenance_guards_actual_chain_inputs(self):
         source=self.root/"source.png"; self.sheet().save(source)
         parent=self.root/"draft.png"; parent.write_bytes(source.read_bytes())
@@ -183,6 +190,17 @@ class SheetTests(unittest.TestCase):
             (self.root/"truncated.bytes").write_bytes(data[:-7])
             with self.assertRaisesRegex(ValueError,"Truncated"):
                 kanim.read_anim(self.root/"truncated.bytes")
+            # A larger device changes only the tracker transforms. The main
+            # body's clips, source atlas and simulated geometry stay identical.
+            enlarged={**spec,"visual_marker":{"max_size":[1.25,1.3]}}
+            bigger=pipeline.compile_set(enlarged,preview=False)
+            self.assertAlmostEqual(bigger["marker_visible_size"][0],1.25,places=3)
+            self.assertGreater(bigger["marker_visible_size"][1],result["marker_visible_size"][1]*2)
+            changed=kanim.read_anim(folder/"diagnostic_fixture_anim.bytes")
+            for clip in ("inactive","shake","erupt","ui"):
+                self.assertEqual(anim["clips"][clip],changed["clips"][clip])
+            self.assertEqual(result["files"]["diagnostic_fixture.png"],bigger["files"]["diagnostic_fixture.png"])
+            self.assertEqual(result["study_anchor"],bigger["study_anchor"])
 
 
 if __name__ == "__main__":

@@ -1,0 +1,1183 @@
+{
+  "schema_version": 1,
+  "authoring_contract": {
+    "canvas": "square, arbitrary pixel size; normalized crop regions",
+    "body": [
+      0,
+      0,
+      0.625,
+      1
+    ],
+    "plume": [
+      0.625,
+      0,
+      1,
+      0.5
+    ],
+    "particle": [
+      0.625,
+      0.5,
+      1,
+      0.75
+    ],
+    "tracker": [
+      0.625,
+      0.75,
+      1,
+      1
+    ],
+    "required_clips": [
+      "inactive",
+      "shake",
+      "erupt",
+      "tracker"
+    ],
+    "required_symbols": [
+      "geotracker_target"
+    ],
+    "native_retained_count": 26,
+    "simulation_outlet": [
+      0,
+      1
+    ],
+    "visual_outlet": "Per-type visual alignment only; must be finite and within footprint; does not change simulation",
+    "visual_revision": "V3 polished steel sample only; pending user style review and explicit installation choice"
+  },
+  "sets": [
+    {
+      "id": "chlorine_gas_cool",
+      "display_name": "低温氯气喷孔",
+      "shape": "Gas",
+      "width": 2,
+      "height": 4,
+      "animation": "oni_original_chlorine_gas_cool_kanim",
+      "asset_name": "oni_original_chlorine_gas_cool",
+      "source": "revisions/v3/generated/chlorine_gas_cool.png",
+      "visual_outlet": [
+        0.1405,
+        3.2722
+      ],
+      "visual_body": {
+        "max_size": [
+          2.52,
+          4.4
+        ],
+        "min_size": [
+          2.2,
+          4.0
+        ],
+        "pivot": [
+          0.5,
+          0
+        ],
+        "offset": [
+          0,
+          -0.37178094387054444
+        ]
+      },
+      "visual_tracker": [
+        0.45,
+        1.579250030517578
+      ],
+      "native_body_reference": {
+        "animation": "geyser_gas_steam",
+        "bounds": [
+          -1.340874952375889,
+          -0.37178094387054444,
+          1.1791250476241113,
+          4.028219056129456
+        ]
+      }
+    },
+    {
+      "id": "glass_volcano",
+      "display_name": "玻璃火山",
+      "shape": "Molten",
+      "width": 3,
+      "height": 3,
+      "animation": "oni_original_glass_volcano_kanim",
+      "asset_name": "oni_original_glass_volcano",
+      "source": "revisions/v3/generated/glass_volcano.png",
+      "visual_outlet": [
+        0.2985,
+        2.6299
+      ],
+      "visual_body": {
+        "max_size": [
+          3.47,
+          3.6151081081
+        ],
+        "min_size": [
+          3.0,
+          3.3
+        ],
+        "pivot": [
+          0.5,
+          0
+        ],
+        "offset": [
+          0,
+          -0.5682415531
+        ]
+      },
+      "visual_tracker": [
+        0.9219999694824219,
+        1.059000015258789
+      ],
+      "native_body_reference": {
+        "animation": "geyser_molten_iron",
+        "bounds": [
+          -1.6388124504685402,
+          -0.5682415531003795,
+          1.8311875495314598,
+          3.0468665550077283
+        ]
+      }
+    },
+    {
+      "id": "lead_volcano",
+      "display_name": "铅火山",
+      "shape": "Molten",
+      "width": 3,
+      "height": 3,
+      "animation": "oni_original_lead_volcano_kanim",
+      "asset_name": "oni_original_lead_volcano",
+      "source": "revisions/v3/generated/lead_volcano.png",
+      "visual_outlet": [
+        0.354,
+        2.5985
+      ],
+      "visual_body": {
+        "max_size": [
+          3.47,
+          3.6151081081
+        ],
+        "min_size": [
+          3.0,
+          3.3
+        ],
+        "pivot": [
+          0.5,
+          0
+        ],
+        "offset": [
+          0,
+          -0.5682415531
+        ]
+      },
+      "visual_tracker": [
+        0.9219999694824219,
+        1.059000015258789
+      ],
+      "native_body_reference": {
+        "animation": "geyser_molten_iron",
+        "bounds": [
+          -1.6388124504685402,
+          -0.5682415531003795,
+          1.8311875495314598,
+          3.0468665550077283
+        ]
+      }
+    },
+    {
+      "id": "salt_volcano",
+      "display_name": "盐火山",
+      "shape": "Molten",
+      "width": 3,
+      "height": 3,
+      "animation": "oni_original_salt_volcano_kanim",
+      "asset_name": "oni_original_salt_volcano",
+      "source": "revisions/v3/generated/salt_volcano.png",
+      "visual_outlet": [
+        0.3162,
+        2.608
+      ],
+      "visual_body": {
+        "max_size": [
+          3.47,
+          3.6151081081
+        ],
+        "min_size": [
+          3.0,
+          3.3
+        ],
+        "pivot": [
+          0.5,
+          0
+        ],
+        "offset": [
+          0,
+          -0.5682415531
+        ]
+      },
+      "visual_tracker": [
+        0.9219999694824219,
+        1.059000015258789
+      ],
+      "native_body_reference": {
+        "animation": "geyser_molten_iron",
+        "bounds": [
+          -1.6388124504685402,
+          -0.5682415531003795,
+          1.8311875495314598,
+          3.0468665550077283
+        ]
+      }
+    },
+    {
+      "id": "carbon_volcano",
+      "display_name": "碳火山",
+      "shape": "Molten",
+      "width": 3,
+      "height": 3,
+      "animation": "oni_original_carbon_volcano_kanim",
+      "asset_name": "oni_original_carbon_volcano",
+      "source": "revisions/v3/generated/carbon_volcano.png",
+      "visual_outlet": [
+        0.3265,
+        2.6163
+      ],
+      "visual_body": {
+        "max_size": [
+          3.47,
+          3.6151081081
+        ],
+        "min_size": [
+          3.0,
+          3.3
+        ],
+        "pivot": [
+          0.5,
+          0
+        ],
+        "offset": [
+          0,
+          -0.5682415531
+        ]
+      },
+      "visual_tracker": [
+        0.9219999694824219,
+        1.059000015258789
+      ],
+      "native_body_reference": {
+        "animation": "geyser_molten_iron",
+        "bounds": [
+          -1.6388124504685402,
+          -0.5682415531003795,
+          1.8311875495314598,
+          3.0468665550077283
+        ]
+      }
+    },
+    {
+      "id": "steel_volcano",
+      "display_name": "钢火山",
+      "shape": "Molten",
+      "width": 3,
+      "height": 3,
+      "animation": "oni_original_steel_volcano_kanim",
+      "asset_name": "oni_original_steel_volcano",
+      "source": "revisions/v3/generated/steel_volcano.png",
+      "visual_outlet": [
+        0.3601,
+        2.5698
+      ],
+      "visual_body": {
+        "max_size": [
+          3.47,
+          3.6151081081
+        ],
+        "min_size": [
+          3.0,
+          3.3
+        ],
+        "pivot": [
+          0.5,
+          0
+        ],
+        "offset": [
+          0,
+          -0.5682415531
+        ]
+      },
+      "visual_tracker": [
+        0.9219999694824219,
+        1.059000015258789
+      ],
+      "native_body_reference": {
+        "animation": "geyser_molten_iron",
+        "bounds": [
+          -1.6388124504685402,
+          -0.5682415531003795,
+          1.8311875495314598,
+          3.0468665550077283
+        ]
+      }
+    },
+    {
+      "id": "iridium_volcano",
+      "display_name": "铱火山",
+      "shape": "Molten",
+      "width": 3,
+      "height": 3,
+      "animation": "oni_original_iridium_volcano_kanim",
+      "asset_name": "oni_original_iridium_volcano",
+      "source": "revisions/v3/generated/iridium_volcano.png",
+      "visual_outlet": [
+        0.3345,
+        2.6199
+      ],
+      "visual_body": {
+        "max_size": [
+          3.47,
+          3.6151081081
+        ],
+        "min_size": [
+          3.0,
+          3.3
+        ],
+        "pivot": [
+          0.5,
+          0
+        ],
+        "offset": [
+          0,
+          -0.5682415531
+        ]
+      },
+      "visual_tracker": [
+        0.9219999694824219,
+        1.059000015258789
+      ],
+      "native_body_reference": {
+        "animation": "geyser_molten_iron",
+        "bounds": [
+          -1.6388124504685402,
+          -0.5682415531003795,
+          1.8311875495314598,
+          3.0468665550077283
+        ]
+      }
+    },
+    {
+      "id": "zinc_volcano",
+      "display_name": "锌火山",
+      "shape": "Molten",
+      "width": 3,
+      "height": 3,
+      "animation": "oni_original_zinc_volcano_kanim",
+      "asset_name": "oni_original_zinc_volcano",
+      "source": "revisions/v3/generated/zinc_volcano.png",
+      "visual_outlet": [
+        0.3269,
+        2.6204
+      ],
+      "visual_body": {
+        "max_size": [
+          3.47,
+          3.6151081081
+        ],
+        "min_size": [
+          3.0,
+          3.3
+        ],
+        "pivot": [
+          0.5,
+          0
+        ],
+        "offset": [
+          0,
+          -0.5682415531
+        ]
+      },
+      "visual_tracker": [
+        0.9219999694824219,
+        1.059000015258789
+      ],
+      "native_body_reference": {
+        "animation": "geyser_molten_iron",
+        "bounds": [
+          -1.6388124504685402,
+          -0.5682415531003795,
+          1.8311875495314598,
+          3.0468665550077283
+        ]
+      }
+    },
+    {
+      "id": "nickel_volcano",
+      "display_name": "镍火山",
+      "shape": "Molten",
+      "width": 3,
+      "height": 3,
+      "animation": "oni_original_nickel_volcano_kanim",
+      "asset_name": "oni_original_nickel_volcano",
+      "source": "revisions/v3/generated/nickel_volcano.png",
+      "visual_outlet": [
+        0.345,
+        2.5743
+      ],
+      "visual_body": {
+        "max_size": [
+          3.47,
+          3.6151081081
+        ],
+        "min_size": [
+          3.0,
+          3.3
+        ],
+        "pivot": [
+          0.5,
+          0
+        ],
+        "offset": [
+          0,
+          -0.5682415531
+        ]
+      },
+      "visual_tracker": [
+        0.9219999694824219,
+        1.059000015258789
+      ],
+      "native_body_reference": {
+        "animation": "geyser_molten_iron",
+        "bounds": [
+          -1.6388124504685402,
+          -0.5682415531003795,
+          1.8311875495314598,
+          3.0468665550077283
+        ]
+      }
+    },
+    {
+      "id": "phosphorus_spring",
+      "display_name": "磷泉",
+      "shape": "Liquid",
+      "width": 4,
+      "height": 2,
+      "animation": "oni_original_phosphorus_spring_kanim",
+      "asset_name": "oni_original_phosphorus_spring",
+      "source": "revisions/v3/generated/phosphorus_spring.png",
+      "visual_outlet": [
+        0.1324,
+        1.195
+      ],
+      "visual_body": {
+        "max_size": [
+          4.26,
+          2.5789452314376833
+        ],
+        "min_size": [
+          4.0,
+          2.3
+        ],
+        "pivot": [
+          0.5,
+          0
+        ],
+        "offset": [
+          0,
+          -0.8831249952316285
+        ]
+      },
+      "visual_tracker": [
+        0.5420000076293946,
+        0.8590000152587891
+      ],
+      "native_body_reference": {
+        "animation": "geyser_liquid_water_hot",
+        "bounds": [
+          -2.155464386045933,
+          -0.8831249952316285,
+          2.1045356139540674,
+          1.6958202362060548
+        ]
+      }
+    },
+    {
+      "id": "sucrose_spring",
+      "display_name": "蔗糖泉",
+      "shape": "Liquid",
+      "width": 4,
+      "height": 2,
+      "animation": "oni_original_sucrose_spring_kanim",
+      "asset_name": "oni_original_sucrose_spring",
+      "source": "revisions/v3/generated/sucrose_spring.png",
+      "visual_outlet": [
+        0.068,
+        1.2285
+      ],
+      "visual_body": {
+        "max_size": [
+          4.26,
+          2.5789452314376833
+        ],
+        "min_size": [
+          4.0,
+          2.3
+        ],
+        "pivot": [
+          0.5,
+          0
+        ],
+        "offset": [
+          0,
+          -0.8831249952316285
+        ]
+      },
+      "visual_tracker": [
+        0.5420000076293946,
+        0.8590000152587891
+      ],
+      "native_body_reference": {
+        "animation": "geyser_liquid_water_hot",
+        "bounds": [
+          -2.155464386045933,
+          -0.8831249952316285,
+          2.1045356139540674,
+          1.6958202362060548
+        ]
+      }
+    },
+    {
+      "id": "super_coolant_spring",
+      "display_name": "超级冷却液泉",
+      "shape": "Liquid",
+      "width": 4,
+      "height": 2,
+      "animation": "oni_original_super_coolant_spring_kanim",
+      "asset_name": "oni_original_super_coolant_spring",
+      "source": "revisions/v3/generated/super_coolant_spring.png",
+      "visual_outlet": [
+        0.0944,
+        1.2587
+      ],
+      "visual_body": {
+        "max_size": [
+          4.26,
+          2.5789452314376833
+        ],
+        "min_size": [
+          4.0,
+          2.3
+        ],
+        "pivot": [
+          0.5,
+          0
+        ],
+        "offset": [
+          0,
+          -0.8831249952316285
+        ]
+      },
+      "visual_tracker": [
+        0.5420000076293946,
+        0.8590000152587891
+      ],
+      "native_body_reference": {
+        "animation": "geyser_liquid_water_hot",
+        "bounds": [
+          -2.155464386045933,
+          -0.8831249952316285,
+          2.1045356139540674,
+          1.6958202362060548
+        ]
+      }
+    },
+    {
+      "id": "room_temp_water_spring",
+      "display_name": "清水温泉",
+      "shape": "Liquid",
+      "width": 4,
+      "height": 2,
+      "animation": "oni_original_room_temp_water_spring_kanim",
+      "asset_name": "oni_original_room_temp_water_spring",
+      "source": "revisions/v3/generated/room_temp_water_spring.png",
+      "visual_outlet": [
+        0.08,
+        1.28
+      ],
+      "visual_body": {
+        "max_size": [
+          4.26,
+          2.5789452314376833
+        ],
+        "min_size": [
+          4.0,
+          2.3
+        ],
+        "pivot": [
+          0.5,
+          0
+        ],
+        "offset": [
+          0,
+          -0.8831249952316285
+        ]
+      },
+      "visual_tracker": [
+        0.5420000076293946,
+        0.8590000152587891
+      ],
+      "native_body_reference": {
+        "animation": "geyser_liquid_water_hot",
+        "bounds": [
+          -2.155464386045933,
+          -0.8831249952316285,
+          2.1045356139540674,
+          1.6958202362060548
+        ]
+      }
+    },
+    {
+      "id": "liquid_methane_spring",
+      "display_name": "液态甲烷泉",
+      "shape": "Liquid",
+      "width": 4,
+      "height": 2,
+      "animation": "oni_original_liquid_methane_spring_kanim",
+      "asset_name": "oni_original_liquid_methane_spring",
+      "source": "revisions/v3/generated/liquid_methane_spring.png",
+      "visual_outlet": [
+        0.0472,
+        1.1879
+      ],
+      "visual_body": {
+        "max_size": [
+          4.26,
+          2.5789452314376833
+        ],
+        "min_size": [
+          4.0,
+          2.3
+        ],
+        "pivot": [
+          0.5,
+          0
+        ],
+        "offset": [
+          0,
+          -0.8831249952316285
+        ]
+      },
+      "visual_tracker": [
+        0.5420000076293946,
+        0.8590000152587891
+      ],
+      "native_body_reference": {
+        "animation": "geyser_liquid_water_hot",
+        "bounds": [
+          -2.155464386045933,
+          -0.8831249952316285,
+          2.1045356139540674,
+          1.6958202362060548
+        ]
+      }
+    },
+    {
+      "id": "sour_gas_vent",
+      "display_name": "高硫天然气喷孔",
+      "shape": "Gas",
+      "width": 2,
+      "height": 4,
+      "animation": "oni_original_sour_gas_vent_kanim",
+      "asset_name": "oni_original_sour_gas_vent",
+      "source": "revisions/v3/generated/sour_gas_vent.png",
+      "visual_outlet": [
+        -0.0587,
+        3.2682
+      ],
+      "visual_body": {
+        "max_size": [
+          2.52,
+          4.4
+        ],
+        "min_size": [
+          2.2,
+          4.0
+        ],
+        "pivot": [
+          0.5,
+          0
+        ],
+        "offset": [
+          0,
+          -0.37178094387054444
+        ]
+      },
+      "visual_tracker": [
+        0.7619999694824219,
+        1.579250030517578
+      ],
+      "native_body_reference": {
+        "animation": "geyser_gas_steam",
+        "bounds": [
+          -1.340874952375889,
+          -0.37178094387054444,
+          1.1791250476241113,
+          4.028219056129456
+        ]
+      }
+    },
+    {
+      "id": "room_temp_salt_water_spring",
+      "display_name": "盐水温泉",
+      "shape": "Liquid",
+      "width": 4,
+      "height": 2,
+      "animation": "oni_original_room_temp_salt_water_spring_kanim",
+      "asset_name": "oni_original_room_temp_salt_water_spring",
+      "source": "revisions/v3/generated/room_temp_salt_water_spring.png",
+      "visual_outlet": [
+        -0.0234,
+        1.1929
+      ],
+      "visual_body": {
+        "max_size": [
+          4.26,
+          2.5789452314376833
+        ],
+        "min_size": [
+          4.0,
+          2.3
+        ],
+        "pivot": [
+          0.5,
+          0
+        ],
+        "offset": [
+          0,
+          -0.8831249952316285
+        ]
+      },
+      "visual_tracker": [
+        0.5420000076293946,
+        0.8590000152587891
+      ],
+      "native_body_reference": {
+        "animation": "geyser_liquid_water_hot",
+        "bounds": [
+          -2.155464386045933,
+          -0.8831249952316285,
+          2.1045356139540674,
+          1.6958202362060548
+        ]
+      }
+    },
+    {
+      "id": "room_temp_brine_spring",
+      "display_name": "浓盐水温泉",
+      "shape": "Liquid",
+      "width": 4,
+      "height": 2,
+      "animation": "oni_original_room_temp_brine_spring_kanim",
+      "asset_name": "oni_original_room_temp_brine_spring",
+      "source": "revisions/v3/generated/room_temp_brine_spring.png",
+      "visual_outlet": [
+        0.0294,
+        1.2528
+      ],
+      "visual_body": {
+        "max_size": [
+          4.26,
+          2.5789452314376833
+        ],
+        "min_size": [
+          4.0,
+          2.3
+        ],
+        "pivot": [
+          0.5,
+          0
+        ],
+        "offset": [
+          0,
+          -0.8831249952316285
+        ]
+      },
+      "visual_tracker": [
+        0.5420000076293946,
+        0.8590000152587891
+      ],
+      "native_body_reference": {
+        "animation": "geyser_liquid_water_hot",
+        "bounds": [
+          -2.155464386045933,
+          -0.8831249952316285,
+          2.1045356139540674,
+          1.6958202362060548
+        ]
+      }
+    },
+    {
+      "id": "hot_ethanol_vent",
+      "display_name": "高温乙醇喷孔",
+      "shape": "Gas",
+      "width": 2,
+      "height": 4,
+      "animation": "oni_original_hot_ethanol_vent_kanim",
+      "asset_name": "oni_original_hot_ethanol_vent",
+      "source": "revisions/v3/generated/hot_ethanol_vent.png",
+      "visual_outlet": [
+        -0.0538,
+        3.2647
+      ],
+      "visual_body": {
+        "max_size": [
+          2.52,
+          4.4
+        ],
+        "min_size": [
+          2.2,
+          4.0
+        ],
+        "pivot": [
+          0.5,
+          0
+        ],
+        "offset": [
+          0,
+          -0.37178094387054444
+        ]
+      },
+      "visual_tracker": [
+        0.7619999694824219,
+        1.579250030517578
+      ],
+      "native_body_reference": {
+        "animation": "geyser_gas_steam",
+        "bounds": [
+          -1.340874952375889,
+          -0.37178094387054444,
+          1.1791250476241113,
+          4.028219056129456
+        ]
+      }
+    },
+    {
+      "id": "oxygen_vent",
+      "display_name": "氧气喷孔",
+      "shape": "Gas",
+      "width": 2,
+      "height": 4,
+      "animation": "oni_original_oxygen_vent_kanim",
+      "asset_name": "oni_original_oxygen_vent",
+      "source": "revisions/v3/generated/oxygen_vent.png",
+      "visual_outlet": [
+        -0.06,
+        3.26
+      ],
+      "visual_body": {
+        "max_size": [
+          2.52,
+          4.4
+        ],
+        "min_size": [
+          2.2,
+          4.0
+        ],
+        "pivot": [
+          0.5,
+          0
+        ],
+        "offset": [
+          0,
+          -0.37178094387054444
+        ]
+      },
+      "visual_tracker": [
+        0.7619999694824219,
+        1.579250030517578
+      ],
+      "native_body_reference": {
+        "animation": "geyser_gas_steam",
+        "bounds": [
+          -1.340874952375889,
+          -0.37178094387054444,
+          1.1791250476241113,
+          4.028219056129456
+        ]
+      }
+    },
+    {
+      "id": "sucrose_volcano",
+      "display_name": "蔗糖火山",
+      "shape": "Molten",
+      "width": 3,
+      "height": 3,
+      "animation": "oni_original_sucrose_volcano_kanim",
+      "asset_name": "oni_original_sucrose_volcano",
+      "source": "revisions/v3/generated/sucrose_volcano.png",
+      "visual_outlet": [
+        0.0359,
+        2.6261
+      ],
+      "visual_body": {
+        "max_size": [
+          3.47,
+          3.6151081081
+        ],
+        "min_size": [
+          3.0,
+          3.3
+        ],
+        "pivot": [
+          0.5,
+          0
+        ],
+        "offset": [
+          0,
+          -0.5682415531
+        ]
+      },
+      "visual_tracker": [
+        0.9219999694824219,
+        1.059000015258789
+      ],
+      "native_body_reference": {
+        "animation": "geyser_molten_iron",
+        "bounds": [
+          -1.6388124504685402,
+          -0.5682415531003795,
+          1.8311875495314598,
+          3.0468665550077283
+        ]
+      }
+    },
+    {
+      "id": "uranium_volcano",
+      "display_name": "铀火山",
+      "shape": "Molten",
+      "width": 3,
+      "height": 3,
+      "animation": "oni_original_uranium_volcano_kanim",
+      "asset_name": "oni_original_uranium_volcano",
+      "source": "revisions/v3/generated/uranium_volcano.png",
+      "visual_outlet": [
+        0.306,
+        2.6057
+      ],
+      "visual_body": {
+        "max_size": [
+          3.47,
+          3.6151081081
+        ],
+        "min_size": [
+          3.0,
+          3.3
+        ],
+        "pivot": [
+          0.5,
+          0
+        ],
+        "offset": [
+          0,
+          -0.5682415531
+        ]
+      },
+      "visual_tracker": [
+        0.9219999694824219,
+        1.059000015258789
+      ],
+      "native_body_reference": {
+        "animation": "geyser_molten_iron",
+        "bounds": [
+          -1.6388124504685402,
+          -0.5682415531003795,
+          1.8311875495314598,
+          3.0468665550077283
+        ]
+      }
+    },
+    {
+      "id": "molten_steel",
+      "display_name": "钢火山",
+      "shape": "Molten",
+      "width": 3,
+      "height": 3,
+      "animation": "oni_original_molten_steel_kanim",
+      "asset_name": "oni_original_molten_steel",
+      "source": "revisions/v3/generated/molten_steel.png",
+      "visual_outlet": [
+        0.393,
+        2.5487
+      ],
+      "visual_body": {
+        "max_size": [
+          3.47,
+          3.6151081081
+        ],
+        "min_size": [
+          3.0,
+          3.3
+        ],
+        "pivot": [
+          0.5,
+          0
+        ],
+        "offset": [
+          0,
+          -0.5682415531
+        ]
+      },
+      "visual_tracker": [
+        1.02,
+        0.85
+      ],
+      "native_body_reference": {
+        "animation": "geyser_molten_iron",
+        "bounds": [
+          -1.6388124504685402,
+          -0.5682415531003795,
+          1.8311875495314598,
+          3.0468665550077283
+        ]
+      },
+      "visual_marker": {
+        "max_size": [
+          1.4,
+          1.2
+        ]
+      },
+      "source_mouth_pixel": [
+        518,
+        382
+      ]
+    },
+    {
+      "id": "molten_glass",
+      "display_name": "玻璃火山",
+      "shape": "Molten",
+      "width": 3,
+      "height": 3,
+      "animation": "oni_original_molten_glass_kanim",
+      "asset_name": "oni_original_molten_glass",
+      "source": "revisions/v3/generated/molten_glass.png",
+      "visual_outlet": [
+        0.3302,
+        2.6193
+      ],
+      "visual_body": {
+        "max_size": [
+          3.47,
+          3.6151081081
+        ],
+        "min_size": [
+          3.0,
+          3.3
+        ],
+        "pivot": [
+          0.5,
+          0
+        ],
+        "offset": [
+          0,
+          -0.5682415531
+        ]
+      },
+      "visual_tracker": [
+        0.9219999694824219,
+        1.059000015258789
+      ],
+      "native_body_reference": {
+        "animation": "geyser_molten_iron",
+        "bounds": [
+          -1.6388124504685402,
+          -0.5682415531003795,
+          1.8311875495314598,
+          3.0468665550077283
+        ]
+      }
+    },
+    {
+      "id": "liquid_coolant",
+      "display_name": "超级冷却剂泉",
+      "shape": "Liquid",
+      "width": 4,
+      "height": 2,
+      "animation": "oni_original_liquid_coolant_kanim",
+      "asset_name": "oni_original_liquid_coolant",
+      "source": "revisions/v3/generated/liquid_coolant.png",
+      "visual_outlet": [
+        0.1377,
+        1.2029
+      ],
+      "visual_body": {
+        "max_size": [
+          4.26,
+          2.5789452314376833
+        ],
+        "min_size": [
+          4.0,
+          2.3
+        ],
+        "pivot": [
+          0.5,
+          0
+        ],
+        "offset": [
+          0,
+          -0.8831249952316285
+        ]
+      },
+      "visual_tracker": [
+        0.5420000076293946,
+        0.8590000152587891
+      ],
+      "native_body_reference": {
+        "animation": "geyser_liquid_water_hot",
+        "bounds": [
+          -2.155464386045933,
+          -0.8831249952316285,
+          2.1045356139540674,
+          1.6958202362060548
+        ]
+      }
+    },
+    {
+      "id": "liquid_ethanol",
+      "display_name": "乙醇泉",
+      "shape": "Liquid",
+      "width": 4,
+      "height": 2,
+      "animation": "oni_original_liquid_ethanol_kanim",
+      "asset_name": "oni_original_liquid_ethanol",
+      "source": "revisions/v3/generated/liquid_ethanol.png",
+      "visual_outlet": [
+        0.0737,
+        1.2263
+      ],
+      "visual_body": {
+        "max_size": [
+          4.26,
+          2.5789452314376833
+        ],
+        "min_size": [
+          4.0,
+          2.3
+        ],
+        "pivot": [
+          0.5,
+          0
+        ],
+        "offset": [
+          0,
+          -0.8831249952316285
+        ]
+      },
+      "visual_tracker": [
+        0.5420000076293946,
+        0.8590000152587891
+      ],
+      "native_body_reference": {
+        "animation": "geyser_liquid_water_hot",
+        "bounds": [
+          -2.155464386045933,
+          -0.8831249952316285,
+          2.1045356139540674,
+          1.6958202362060548
+        ]
+      }
+    }
+  ]
+}
