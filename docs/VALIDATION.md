@@ -2,7 +2,7 @@
 
 This record distinguishes source/package checks from actual gameplay. Do not mark a new version accepted solely because an older version loaded successfully.
 
-Installed version: **1.0.36.5 (模型修改增强版, manual-copy package)** on `art/v3-steel-study`. The user approved the full V3 appearance and subsequently authorized local installation on 2026-12-04. The exact payload is **locally installed with verified backups and hashes**; actual-game acceptance remains pending. The previous installed 1.0.36.3 files are backed up; `main` still retains its old source baseline (`182088c`). Historical observations and exported archives retain their version and export-time attribution.
+Installed version: **1.0.36.6 (模型修改增强版, Workshop runtime installed locally)** on `workshop/1.0.36.6`. After separate user authorization on 2026-12-04, the exact 93-file runtime was installed with verified backups and hashes while preserving the existing global configuration byte-for-byte. Actual-game and Steam subscription acceptance remain pending. The previous 1.0.36.5 and older installed files are backed up; `main` still retains its old source baseline (`182088c`). Historical observations, separate manual profile and public exports retain their version and export-time attribution.
 
 | Check | Scope | Current status |
 | --- | --- | --- |
@@ -25,6 +25,7 @@ Installed version: **1.0.36.5 (模型修改增强版, manual-copy package)** on 
 | V3 payload and isolated install/restore | Version 1.0.36.4 review candidate | Fresh 51/25/26 preflight and 16 builder regressions pass. Exact staged payload passes Windows PowerShell 5.1 and PowerShell 7 in both base-game and DLC fixture colonies: 89 Mod files and config hashes match; previous config, activation bytes and local folder restore; later saves remain intact |
 | V3 host installation / actual game | Version 1.0.36.4 review candidate | Not installed. No host installation, game control or publication authorized by this candidate-preparation task. User will review the full result and choose installation later |
 | V3 host installation | Version 1.0.36.5, installed files only | After separate user authorization, 325 files / 250,679,326 bytes were backed up and hash-verified. Exact 89 Mod files plus configuration match the reviewed payload. All 1,364 protected files, including 128 saves, and 28 unrelated mod entries remain unchanged. Existing Spaced Out activation is preserved; both predecessor mods remain disabled. No game launch/control or publication performed |
+| Workshop runtime local installation | Version 1.0.36.6, installed files only | After separate user authorization, 325 files / 265,378,526 bytes were backed up and hash-verified. Exact 93 runtime files match the reviewed final content; the global configuration remains byte-identical. All 1,365 protected files, including 128 saves, all activation entries and 28 unrelated mod entries remain unchanged. Existing Spaced Out activation is preserved and both predecessors remain disabled. The 100 public upload files are unchanged. No game or Uploader control performed |
 
 ## Current live handoff
 
@@ -98,8 +99,9 @@ unverified. Historical installer results retain their original versions.
 
 ## Workshop candidate 1.0.36.6
 
-This is a separate candidate on `workshop/1.0.36.6`; installed 1.0.36.5 and its
-activation/configuration remain unchanged. The Workshop profile requires Spaced
+This is a separate candidate on `workshop/1.0.36.6`. Preparation initially left
+installed 1.0.36.5 untouched; the subsequent user-authorized local upgrade is
+recorded below. The separate manual profile remains unchanged. The Workshop profile requires Spaced
 Out mode (`EXPANSION1_ID`) based on local game-data inspection of all 39 referenced
 elements and 26 native animations. Only MoltenUranium and five native animations
 require the expansion resources; no additional mandatory DLC was found in this
@@ -129,3 +131,13 @@ real game, old-save interaction, transformation/save/reload, animation lifecycle
 and all selected DLC combinations remain pending. No Workshop item or account
 state has been created by these scripts. A private upload lets the user perform
 those remaining tests before changing visibility to public.
+
+The later authorized local upgrade used this exact reviewed final content, not a
+new build. Backup identifier: `20261204-154149-666`; private receipt:
+`evidence/host-install-1.0.36.6.json`. All 93 runtime hashes match, and the global
+`CustomizeGeyser.json` retains SHA-256
+`eed8a65a8b02a1090eedec82f195f27e54bed0eda0de79df278f16b4919d0e17`.
+The game's startup bootstrap was not executed during installation. The local
+folder/static identity and active DLC mode are preserved, so no second local
+copy was created. The game was neither started nor stopped; actual gameplay and
+Workshop subscription acceptance remain separate pending checks.

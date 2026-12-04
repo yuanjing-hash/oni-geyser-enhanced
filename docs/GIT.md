@@ -1,13 +1,14 @@
 # Git maintenance and moving the project
 
-The local installation is now 1.0.36.5 (“模型修改增强版”), installed after separate
-user authorization with verified backups and file hashes on 2026-12-04.
-Actual-game acceptance remains pending. `main` retains the previous V2 source
-baseline at `182088c`; V3 development uses `art/v3-steel-study` and provides
-manual copy/paste delivery. Workshop preparation now continues separately on
-`workshop/1.0.36.6` from `9117bcd`, with no change to the installed version. Existing ZIPs and Git bundles retain their export-time
-state, before this local installation. Previous commits and 1.0.36.2/3/4 archives
-remain historical evidence. Nothing has been pushed to GitHub or uploaded to Workshop.
+The local installation is now 1.0.36.6 (“模型修改增强版”), upgraded after separate
+user authorization with verified backups and exact 93-file hashes on 2026-12-04.
+The global configuration bytes and activation mode were preserved. Actual-game
+and Steam subscription acceptance remain pending. `main` retains the previous V2
+source baseline at `182088c`; `art/v3-steel-study` retains the manual 1.0.36.5
+delivery, while `workshop/1.0.36.6` contains the separate Workshop profile.
+Existing ZIPs, Git bundles and the public upload directory retain their original
+export-time state. The previous 1.0.36.5 installation and older versions are
+backed up. No GitHub push or Workshop upload was performed by this installation.
 
 The runtime patch works without Git. Extract its ZIP, close the game, back up
 the existing local folder/config, and copy `mods` into the actual

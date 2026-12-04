@@ -103,11 +103,12 @@ native-reference images, saves, logs or local backups.
 The user copies `mods` into their actual Documents/Klei/OxygenNotIncluded folder,
 then chooses the local mod in-game and disables the two predecessors. Existing
 local mod/config files should be retained outside the game tree before copying;
-follow the package instructions. After separate user authorization, 1.0.36.5
-was installed locally with verified backups and exact file hashes on 2026-12-04;
-actual-game acceptance is pending. `main` still retains the old 1.0.36.3 source
-baseline. Manual staging itself is not installation authorization, and existing
-exported archives preserve their original export-time status.
+follow the package instructions. The manual 1.0.36.5 package was installed after
+separate user authorization on 2026-12-04. A later authorized local upgrade now
+uses the 1.0.36.6 Workshop runtime described below, with the global configuration
+preserved byte-for-byte; actual-game acceptance is pending. `main` still retains
+the old 1.0.36.3 source baseline. Staging itself is not installation authorization,
+and existing exported archives preserve their original export-time status.
 
 The legacy installer/restore scripts remain in source for historical maintenance.
 Their displayed name follows the new title, but they are not part of this manual
@@ -117,8 +118,8 @@ and earlier, and are not presented as new host installation results.
 
 ## Independent Workshop upload candidate (1.0.36.6)
 
-The manual profile `config/release.json`, canonical gameplay config and installed
-1.0.36.5 remain unchanged. Workshop metadata lives in `config/workshop-release.json`;
+The manual profile `config/release.json` and canonical gameplay config remain
+unchanged. Workshop metadata lives in `config/workshop-release.json`;
 its full 51-type resource audit requires `EXPANSION1_ID` (Spaced Out mode), minimum
 build 766087 and API 2. It does not use deprecated `supportedContent`.
 
@@ -157,3 +158,11 @@ Main copies the reviewed directory to
 `dist/模型修改增强版-1.0.36.6-创意工坊上传/` after final review; the Uploader chooses its
 `content` subdirectory and the sibling `preview.jpg`. Do not upload the parent
 folder, scripts or old migration archives. Neither builder installs or uploads.
+
+After separate authorization, the exact 93-file content was installed locally on
+2026-12-04 into the existing `CustomizeGeyserComplete` directory. The operation
+used unchanged audited Install/Restore scripts in private staging plus a verified
+snapshot of the existing global configuration, rather than replacing it with
+bundled defaults. All 93 runtime hashes and unchanged global-config bytes were
+verified. The public upload directory and previous exports were not modified;
+the game's startup bootstrap and actual Steam subscription remain untested live.
