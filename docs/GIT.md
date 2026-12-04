@@ -1,5 +1,11 @@
 # Git maintenance and moving the project
 
+GitHub's `main` starts from the 1.0.36.6 Workshop source with personal metadata
+removed from the published history. The `v1.0.36.6` release includes a compiled
+ZIP and its SHA-256 checksum under Assets. GitHub's generated source archives
+contain the tracked source for the tag. The original local refs and earlier
+offline exports preserve their export-time history.
+
 The local installation is now 1.0.36.6 (“模型修改增强版”), upgraded after separate
 user authorization with verified backups and exact 93-file hashes on 2026-12-04.
 The global configuration bytes and activation mode were preserved. Actual-game
@@ -34,8 +40,5 @@ Staging does not itself create the ZIP or bundle. Main exports them after the
 source commit, checks archive hashes and verifies actual Git recovery. Preserve
 prior exports and the previous baseline's `main` branch.
 
-Before public publication, complete the private-subscription and gameplay steps
-in [VALIDATION.md](VALIDATION.md). The Workshop candidate includes configuration
-initialization/migration described in [WORKSHOP.md](WORKSHOP.md). Decide any
-additional independent-contribution open-source license before adding the intended remote. No remote URL or
-publication identity is assumed here.
+Use [VALIDATION.md](VALIDATION.md) for the remaining gameplay regression checks.
+See [WORKSHOP.md](WORKSHOP.md) for configuration initialization and migration.
