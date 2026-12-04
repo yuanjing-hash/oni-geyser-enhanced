@@ -1,0 +1,40 @@
+# Reproducible Customize Geyser patch
+
+The patch keeps CustomizeGeyser's assembly and component identities so existing saves can still resolve their components. It modifies Chinese target labels, saved-selection normalization and immediate target-button refresh, then adds an optional disposed-UI guard for Mod Manager's delayed sorting callback.
+
+## Build inputs
+
+- Windows with PowerShell 7 and the .NET Framework C# compiler at `%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe`.
+- A compatible installed game's `OxygenNotIncluded_Data\Managed` folder. The reviewed build is 766087 and includes Harmony 2.4.2. The compiler references the existing Harmony, Unity core and, when present, netstandard facade.
+- Mono.Cecil supplied through `-CecilPath`.
+- The reviewed original Customize Geyser 1.0.36 DLL, SHA-256 `6E8F5B81A9878668FECC86883B17BBD6502C456B07CEBE3E5E3A419116C4E5BB`. The build rejects other source bytes. With no `-SourceMod`, it checks the current user's Documents mod directory for Steam item 1861107947. Use `-SourceMod` to select an explicit verified copy if Steam has updated the installed version.
+
+No game, Harmony, Mono.Cecil or Mod Manager assembly is copied into the gameplay payload by these scripts.
+
+## Commands
+
+From the repository root, replace the example input paths with your own:
+
+```powershell
+pwsh ./patch/build-patch.ps1 -GameManaged 'D:\Games\OxygenNotIncluded\OxygenNotIncluded_Data\Managed' -CecilPath 'D:\BuildTools\Mono.Cecil.dll'
+pwsh ./patch/verify-patch.ps1 -CecilPath 'D:\BuildTools\Mono.Cecil.dll'
+pwsh ./patch/test-compatibility.ps1 -GameManaged 'D:\Games\OxygenNotIncluded\OxygenNotIncluded_Data\Managed'
+```
+
+The two runtime outputs are `CustomizeGeyser.dll` and `CustomizeGeyserPortable.dll`. `patched-methods.txt` records the emitted hook instructions. Product installation and rollback are handled by the repository's separate package scripts.
+
+## Compatibility guard contract
+
+The added override on the existing `CustomizeGeyser.FumiKMod` calls its base `OnAllModsLoaded` implementation and then the helper installer. Once all mod assemblies are available, the helper looks up `Ony.OxygenNotIncluded.ModManager.ModVisualBuilder` dynamically.
+
+If the exact expected member signatures are present, a Harmony prefix guards `SortButtons`. The prefix skips when the root, update button or its GameObject is absent/disposed. Unity's implicit bool checks native object lifetime, including a destroyed object whose managed wrapper is still non-null. The original method handles every healthy UI unchanged. The prefix has no exception-swallowing finalizer or catch block. Logging of skipped stale callbacks is bounded to one message per process.
+
+Mod Manager is optional. If absent, no patch is registered. An unsupported member shape receives one warning rather than guessed reflection or a claim of protection. The reviewed installed Mod Manager is 2.3.6.802; `verify-patch.ps1` checks its actual metadata if available. It also accepts `-ModManagerDll` to inspect another explicit location.
+
+## Validation boundaries
+
+`verify-patch.ps1` checks 51 distinct Chinese labels, 153 saved-ID forms, fallback behavior, emitted hooks, slot/signature identity, real Unity liveness calls and the lack of a compile-time Mod Manager dependency.
+
+`test-compatibility.ps1` executes the actual generated helper DLL with the game's real Harmony DLL and a small original Unity-lifetime test double. It reproduces the unsafe delayed-sort condition before patching, then verifies healthy sorting, stale root/button suppression, missing target, repeat installation, removed logos, unsupported signatures and propagation of unrelated errors. Fixture binaries remain in the ignored `test-results/` directory and must never be distributed as runtime dependencies.
+
+These are offline checks. Actual mod-menu transitions, old-volcano selection, full animations, transformation, save and reload still require the installed game and a save copy. Do not treat successful compilation or fixture tests as live-game acceptance.
