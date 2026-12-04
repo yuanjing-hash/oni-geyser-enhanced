@@ -2,7 +2,7 @@
 
 This record distinguishes source/package checks from actual gameplay. Do not mark a new version accepted solely because an older version loaded successfully.
 
-Current review candidate: **1.0.36.4 (V3 art)** on `art/v3-steel-study`. It is **not installed**; whole-set user review and actual-game acceptance are pending. The installed baseline remains **1.0.36.3** on `main` (`182088c`). Historical V1/V2 observations below retain their version attribution.
+Current review candidate: **1.0.36.5 (模型修改增强版, manual-copy package)** on `art/v3-steel-study`. The user approved the full V3 appearance. This candidate is **not installed**; actual-game acceptance remains pending. The installed baseline remains **1.0.36.3** on `main` (`182088c`). Historical V1/V2 observations below retain their version attribution.
 
 | Check | Scope | Current status |
 | --- | --- | --- |
@@ -47,7 +47,42 @@ Record the game build, DLC combination, mod versions and test-save identity with
 2. Select old native and migrated volcanoes, cycle the Chinese target button repeatedly, and verify the selected name matches the actual target.
 3. Perform a real transformation, save, reload, and confirm the geyser and selection remain correct.
 4. Confirm all 51 configured resources load. Review all 25 original sets' compiled previews and check volcano, spring and vent states in-game, including dormant/overpressure, eruption, end behavior and study markers.
-5. Verify output/timing settings are unchanged and existing geothermal tuning remains available.
+5. Verify the 1.0.36.5 rate and season settings against the pre-migration baseline: rate 1.2x, dormant duration 0.8x, active duration plus the removed dormant time. Check old-save loading and confirm existing geothermal tuning remains available.
 6. Install/restore the exact staged package in an isolated alternate Documents tree. Preserve unrelated mod settings and later saves.
 
 Only then mark `config/release.json`'s `runtime_acceptance` fully passed and finalize the release notes. A partial status may record completed load checks while explicitly retaining interactive checks as pending. Each status should name its evidence rather than silently replacing a pending row with a blanket success statement.
+
+## 1.0.36.5 manual-copy candidate
+
+This revision changes the displayed title and delivery layout, adds the
+51-type catalog, and corrects the season settings. It reuses the exact approved
+V3 art and both DLLs. Rates remain baseline x1.2; year lengths return to baseline
+and year-fraction endpoints become `1 - 0.8 * (1 - p)`. At the same saved rolls,
+dormant duration is baseline x0.8, while active duration gains the removed
+dormant time (5%–30% longer). Full-season mean output rises 26%–56%, excluding
+overpressure and other blocked-eruption effects. Iteration settings are unchanged.
+Manual-package allowlist, file hashes, copy-into-fixture preservation and name
+checks are recorded in [RELEASE-1.0.36.5.md](RELEASE-1.0.36.5.md).
+Six copy-package, sixteen payload and three balance regressions pass. The real
+90-file payload was copied into an isolated document tree with exact hashes;
+existing global activation settings, an unrelated mod and a later save retain
+their original bytes. Only display-name/version metadata and the four season
+fields per configured type differ from 1.0.36.4. The clean six-field numerical
+baseline fixture records the preserved source's SHA-256; neither tests nor
+builds require access to the private backup. A normalized digest also guards
+all nonseason configuration fields against accidental changes.
+
+Read-only inspection of the current game/mod IL establishes the old-save path:
+valid loaded configurations retain their serialized rolls; private `didInit`
+is not serialized, so initialization recomputes scaled values from those rolls
+and current `FindType` ranges. `OnSpawn` applies the recomputed emission values.
+Closing the game, copying the package, restarting and loading an old save should
+therefore apply the change without a new colony or morph. Running games do not
+hot-reload this file, and the current phase/countdown can shift. This is static
+code evidence, not actual-game acceptance of 1.0.36.5. Newly created/morphed
+geysers can roll different values under the existing randomizer settings; the
+fixed-roll comparison must not be applied to a rerolled instance. Geotuning
+and other mods may separately modify base values.
+
+No new host installation, game control or publication has been performed.
+Historical installer results above remain attributed to their original versions.

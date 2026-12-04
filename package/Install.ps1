@@ -100,7 +100,7 @@ $localEntry = [pscustomobject]@{
     label = [pscustomobject]@{
         distribution_platform = 0
         id = 'CustomizeGeyserComplete'
-        title = '自定义间歇泉·原创动画中文版'
+        title = '模型修改增强版'
         version = 0
     }
     status = 1
@@ -147,7 +147,7 @@ try {
 
 [pscustomobject]@{ installedAt = (Get-Date).ToString('o'); backup = $backupRoot; oniRoot = $OniRoot; modsSha256 = (Get-FileHash -LiteralPath $modsPath).Hash } |
     ConvertTo-Json | Set-Content -LiteralPath (Join-Path $backupRoot 'installation-complete.json') -Encoding UTF8
-Write-Host '安装完成。启动游戏后查看本地模组“自定义间歇泉·原创动画中文版”。'
+Write-Host '安装完成。启动游戏后查看本地模组“模型修改增强版”。'
 Write-Host '读取旧存档时保留当前启用的模组组合。转换目标按钮应显示中文及序号。'
 Write-Host '恢复命令'
 Write-Host "powershell -ExecutionPolicy Bypass -File `"$PSScriptRoot\Restore.ps1`" -BackupPath `"$backupRoot`""

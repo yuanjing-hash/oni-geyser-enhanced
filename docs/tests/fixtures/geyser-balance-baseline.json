@@ -1,0 +1,466 @@
+{
+  "source": "Six numeric parameters per type extracted from the preserved pre-migration configuration. No backup, save or personal path is included.",
+  "source_sha256": "86a9572d03c6a31b243dc9f1907a68fe38a58b07af47696bc869ba8829b9d64b",
+  "preserved_nonseason_config_sha256": "0714fb91f926310d466b3d035e7ee5499cc226483f87e29324c8fa987a7a5202",
+  "Geysers": [
+    {
+      "id": "steam",
+      "minRatePerCycle": 1000.0,
+      "maxRatePerCycle": 2000.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "hot_steam",
+      "minRatePerCycle": 500.0,
+      "maxRatePerCycle": 1000.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "hot_water",
+      "minRatePerCycle": 2000.0,
+      "maxRatePerCycle": 4000.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "slush_water",
+      "minRatePerCycle": 1000.0,
+      "maxRatePerCycle": 2000.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "filthy_water",
+      "minRatePerCycle": 2000.0,
+      "maxRatePerCycle": 4000.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "slush_salt_water",
+      "minRatePerCycle": 1000.0,
+      "maxRatePerCycle": 2000.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "salt_water",
+      "minRatePerCycle": 2000.0,
+      "maxRatePerCycle": 4000.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "small_volcano",
+      "minRatePerCycle": 400.0,
+      "maxRatePerCycle": 800.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "big_volcano",
+      "minRatePerCycle": 800.0,
+      "maxRatePerCycle": 1600.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "liquid_co2",
+      "minRatePerCycle": 100.0,
+      "maxRatePerCycle": 200.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "hot_co2",
+      "minRatePerCycle": 70.0,
+      "maxRatePerCycle": 140.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "hot_hydrogen",
+      "minRatePerCycle": 70.0,
+      "maxRatePerCycle": 140.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "hot_po2",
+      "minRatePerCycle": 70.0,
+      "maxRatePerCycle": 140.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "slimy_po2",
+      "minRatePerCycle": 70.0,
+      "maxRatePerCycle": 140.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "chlorine_gas",
+      "minRatePerCycle": 70.0,
+      "maxRatePerCycle": 140.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "chlorine_gas_cool",
+      "minRatePerCycle": 70.0,
+      "maxRatePerCycle": 140.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "methane",
+      "minRatePerCycle": 70.0,
+      "maxRatePerCycle": 140.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "molten_copper",
+      "minRatePerCycle": 200.0,
+      "maxRatePerCycle": 400.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "molten_iron",
+      "minRatePerCycle": 200.0,
+      "maxRatePerCycle": 400.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "molten_gold",
+      "minRatePerCycle": 200.0,
+      "maxRatePerCycle": 400.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "molten_aluminum",
+      "minRatePerCycle": 200.0,
+      "maxRatePerCycle": 400.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "molten_tungsten",
+      "minRatePerCycle": 200.0,
+      "maxRatePerCycle": 400.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "molten_niobium",
+      "minRatePerCycle": 800.0,
+      "maxRatePerCycle": 1600.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "molten_cobalt",
+      "minRatePerCycle": 200.0,
+      "maxRatePerCycle": 400.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "oil_drip",
+      "minRatePerCycle": 1.0,
+      "maxRatePerCycle": 250.0,
+      "minYearLength": 100.0,
+      "maxYearLength": 500.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "liquid_sulfur",
+      "minRatePerCycle": 1000.0,
+      "maxRatePerCycle": 2000.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "murky_brine",
+      "minRatePerCycle": 2000.0,
+      "maxRatePerCycle": 4000.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "glass_volcano",
+      "minRatePerCycle": 200.0,
+      "maxRatePerCycle": 400.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "lead_volcano",
+      "minRatePerCycle": 200.0,
+      "maxRatePerCycle": 400.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "salt_volcano",
+      "minRatePerCycle": 200.0,
+      "maxRatePerCycle": 400.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "carbon_volcano",
+      "minRatePerCycle": 200.0,
+      "maxRatePerCycle": 400.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "steel_volcano",
+      "minRatePerCycle": 400.0,
+      "maxRatePerCycle": 800.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "iridium_volcano",
+      "minRatePerCycle": 400.0,
+      "maxRatePerCycle": 800.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "zinc_volcano",
+      "minRatePerCycle": 200.0,
+      "maxRatePerCycle": 400.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "nickel_volcano",
+      "minRatePerCycle": 200.0,
+      "maxRatePerCycle": 400.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "phosphorus_spring",
+      "minRatePerCycle": 500.0,
+      "maxRatePerCycle": 1000.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "sucrose_spring",
+      "minRatePerCycle": 500.0,
+      "maxRatePerCycle": 1000.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "super_coolant_spring",
+      "minRatePerCycle": 500.0,
+      "maxRatePerCycle": 1000.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "room_temp_water_spring",
+      "minRatePerCycle": 1000.0,
+      "maxRatePerCycle": 2000.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "liquid_methane_spring",
+      "minRatePerCycle": 250.0,
+      "maxRatePerCycle": 417.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "sour_gas_vent",
+      "minRatePerCycle": 1000.0,
+      "maxRatePerCycle": 2000.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "room_temp_salt_water_spring",
+      "minRatePerCycle": 1000.0,
+      "maxRatePerCycle": 2000.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "room_temp_brine_spring",
+      "minRatePerCycle": 1000.0,
+      "maxRatePerCycle": 2000.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "hot_ethanol_vent",
+      "minRatePerCycle": 1000.0,
+      "maxRatePerCycle": 2000.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "oxygen_vent",
+      "minRatePerCycle": 220.0,
+      "maxRatePerCycle": 280.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "sucrose_volcano",
+      "minRatePerCycle": 200.0,
+      "maxRatePerCycle": 400.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "uranium_volcano",
+      "minRatePerCycle": 200.0,
+      "maxRatePerCycle": 400.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "molten_steel",
+      "minRatePerCycle": 200.0,
+      "maxRatePerCycle": 400.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "molten_glass",
+      "minRatePerCycle": 200.0,
+      "maxRatePerCycle": 400.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "liquid_coolant",
+      "minRatePerCycle": 200.0,
+      "maxRatePerCycle": 400.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    },
+    {
+      "id": "liquid_ethanol",
+      "minRatePerCycle": 2000.0,
+      "maxRatePerCycle": 4000.0,
+      "minYearLength": 15000.0,
+      "maxYearLength": 135000.0,
+      "minYearPercent": 0.4,
+      "maxYearPercent": 0.8
+    }
+  ]
+}

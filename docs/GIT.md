@@ -1,19 +1,36 @@
 # Git maintenance and moving the project
 
-The installed V2 baseline remains on `main` at `182088c`. V3 development uses `art/v3-steel-study`; its 1.0.36.4 metadata describes an uninstalled review candidate. Separate commits record the previous portable baseline, the disposed-UI crash guard, original animation authoring and portable release preparation. There is no configured GitHub remote and nothing has been pushed or uploaded to Workshop.
+The installed V2 baseline remains on `main` at `182088c`. V3 development uses
+`art/v3-steel-study`; 1.0.36.5 names the user-approved appearance package
+“模型修改增强版” and provides manual copy/paste delivery. It is not installed.
+Previous commits and 1.0.36.2/3/4 archives remain historical evidence. Nothing has
+been pushed to GitHub or uploaded to Workshop.
 
-The portable package runs without Git. Copy the complete runtime ZIP to another Windows computer, extract it and run `Install.cmd` after closing the game.
+The runtime patch works without Git. Extract its ZIP, close the game, back up
+the existing local folder/config, and copy `mods` into the actual
+Documents/Klei/OxygenNotIncluded directory. Then enable the local mod and disable
+the two predecessors in-game. No script launcher is included in the copy package.
 
-For continued development, the source ZIP contains the tracked files at its named commit. The Git bundle also contains the complete local commit history and branch reference. Restore a development repository with:
+For continued development, the source ZIP contains the tracked files at its named
+commit. The Git bundle also retains complete local history and branch references:
 
 ```powershell
-git clone CustomizeGeyser-1.0.36.4-history.bundle CustomizeGeyser
+git clone --branch art/v3-steel-study "模型修改增强版-1.0.36.5-Git历史.bundle" CustomizeGeyser
 cd CustomizeGeyser
 git log --oneline
 ```
 
-The bundle is an offline Git transport, not an installer. It excludes untracked local backups, saves, player logs, tools and build outputs. Follow [BUILD.md](BUILD.md) to obtain the pinned build tools and compile against an installed compatible game. Runtime DLLs are in the separate portable ZIP.
+This is an offline Git transport, not the runtime patch. It excludes untracked
+backups, saves, logs, tools and build outputs. Follow [BUILD.md](BUILD.md) to
+obtain dependencies and compile; the runtime DLLs are in the separate copy ZIP.
+Generation prompts retain exact bytes through Git attributes, so cloning on
+Windows does not silently change the provenance digest.
 
-The command above uses a possible future candidate bundle name; no 1.0.36.4 bundle/archive is created by candidate staging. A bundle/source archive is available only after the corresponding source commit is made and exported. Keep the prior 1.0.36.2 and 1.0.36.3 archives and bundles as historical deliverables. Do not move the installed baseline's `main` branch as part of offline art preparation.
+Staging does not itself create the ZIP or bundle. Main exports them after the
+source commit, checks archive hashes and verifies actual Git recovery. Preserve
+prior exports and the installed baseline's `main` branch.
 
-Before a future publication, finish [VALIDATION.md](VALIDATION.md), decide the independent-contribution license and Workshop configuration delivery described in [WORKSHOP.md](WORKSHOP.md), then add the intended GitHub remote. No remote URL, account or publication identity is assumed here.
+Before future publication, complete [VALIDATION.md](VALIDATION.md), decide the
+independent-contribution license and Workshop configuration delivery described
+in [WORKSHOP.md](WORKSHOP.md), then add the intended remote. No remote URL or
+publication identity is assumed here.

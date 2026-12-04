@@ -43,75 +43,70 @@ Edits using several reference images also retain ordered `reference_sources` ent
 
 Alternate authoring manifests require an isolated `--work-dir` under `original-art/build/`. For example, the V3 prototypes use `--manifest revisions/v3/manifest.json --work-dir build/prototypes/v3`. The payload builder reads only the canonical manifest, canonical complete validation report and the exact 75 listed runtime resource files. Prototype output, source revisions, native-reference comparisons and previews are never copied into the payload. Promoting an accepted revision means updating canonical source paths, prompts, provenance and manifest, then rebuilding and validating all 25 sets; a partial prototype report cannot be substituted.
 
-## Assemble a payload
+## Assemble the manual-copy patch
+
+The V3 resource set is unchanged for 1.0.36.5. Existing complete validation may
+be reused when the authoring, source, spec, provenance and runtime hashes still
+match. The payload builder checks these before copying; a display-name/package
+change does not require re-authoring the animations.
 
 ```powershell
-python -m unittest discover -s docs/tests -v
-python -m py_compile build_payload.py
-powershell -NoProfile -ExecutionPolicy Bypass -File ./docs/tests/test_install_upgrade.ps1
-python ./build_payload.py --output ./build/release-1.0.36.4/payload
+python -m unittest discover -s docs/tests -p 'test_*.py' -v
+python -m py_compile build_payload.py build_manual_patch.py
+python ./build_payload.py --output ./build/release-1.0.36.5/payload
+python ./build_manual_patch.py --payload ./build/release-1.0.36.5/payload --output ./build/release-1.0.36.5/manual-patch
 ```
 
-The output path must not exist. Choose a new path for each build; this prevents a successful rebuild from retaining old third-party animation files. Failed preflight leaves the output untouched. An I/O failure during copying may leave an incomplete new directory; it must not be distributed without a successful build manifest.
+Both output directories must be fresh. Failed preflight leaves them untouched;
+an I/O failure during copying may leave an incomplete new directory, which must
+not be distributed without successful hash verification. These commands never
+install into the user's game or modify its activation settings.
 
-Version 1.0.36.4 is an uninstalled V3 review candidate on `art/v3-steel-study`. After the accepted full set passes the independent gate, canonical promotion/build within that development branch prepares reviewable files. Keep `main` at the installed 1.0.36.3 baseline (`182088c`) and retain previous deliverables. Candidate staging is not host-installation or game-control authorization. Its runtime acceptance remains pending; previous V1/V2 results do not transfer to V3.
+The payload builder emits the same 51 IDs and applies the 25 original animation
+references from the canonical manifest. Do not distribute the source
+`config/CustomizeGeyser.json` directly: its historical animation references are
+replaced during payload assembly. Gameplay values are copied without further
+rescaling. The 1.0.36.5 configuration retains the single 1.2x rate increase,
+restores baseline year lengths and changes each year-fraction endpoint from
+`p` to `1 - 0.8 * (1 - p)` (0.4/0.8 becomes 0.52/0.84). For the same saved
+rolls, dormant duration is 0.8x baseline and active duration gains the removed
+dormant time. Iteration parameters remain unchanged. The clean numerical
+fixture in `docs/tests/fixtures/geyser-balance-baseline.json` records the original
+six rate/season values per ID and its source hash; builds and tests never read
+the private backup. Three balance regressions cover all 51 types, endpoint and
+fixed-roll duration identities, and preservation of all nonseason settings.
 
-`config/CustomizeGeyser.json` already contains the requested 1.2x output and 0.8x active/dormant season values. The build only changes animation references. It never rescales those values, changes save IDs, or reads a local backup directory.
+`build_manual_patch.py` checks the exact 90-file data allowlist, every payload
+hash, current version, 51/25/26 counts, display name and stable ID. It maps those
+files into `mods/`, copies the Chinese instructions, catalog, current acceptance
+record and build manifest, and creates `SHA256SUMS.txt`. The result has no
+Install/Restore launchers, global `mods.json`, personal saves/logs or other mods.
 
-The report `payload/build-manifest.json` records all payload file hashes, original-sheet and generation-chain hashes, type counts, version and declared runtime acceptance status. A successful report proves packaging consistency, not live gameplay.
-
-By default the installer regression uses an isolated synthetic payload to verify base-game and DLC upgrade activation, title/identity, exact configuration/activation rollback, unrelated mod preservation and retention of newer saves. Passing `-PackageRoot` selects a staged real package as read-only input, verifies its manifest and every installed file hash, and runs the same install/restore checks in synthetic colonies under `build/tests/`. Neither mode installs into the real game directory or establishes actual-game acceptance.
-
-## Prepare the portable directory
-
-Use a new staging directory containing the freshly built `payload` folder. Copy the tracked `Install.cmd`, `Install.ps1`, `Restore.ps1` and user-facing text/TSV files from `package/` into that staging directory. Do not copy the existing ignored `package/payload/`, which may contain a previous personal migration build.
-
-Include the original-art source and build documentation in a separate source archive or clearly separated source directory. The runtime payload needs compiled resources only. Keep the original ZIP and backups intact.
-
-Before declaring a fully accepted release, run the alternate-Documents install/restore fixture and the live checks in [VALIDATION.md](VALIDATION.md). A review-candidate archive may be exported with its actual-game checks explicitly pending and without host installation. Update its acceptance record and generate a SHA-256 list for the exact staged files before export. Never put colony saves, player logs, credentials, download caches or personal backup manifests in a public artifact.
-
-### Stage the V3 review candidate
-
-After full-set acceptance, canonical promotion and the complete animation build, the following PowerShell commands validate the current resources, build a fresh payload, and stage an explicitly uninstalled review directory. Run this instead of the standalone payload command above. This performs only isolated installation tests; it does not install into the host game, run the game or publish. Update the staged acceptance documents and regenerate hashes after any later record changes. Archive creation is a separate operation, outside this review-directory command.
-
-```powershell
-$ErrorActionPreference = 'Stop'
-$repo = (Get-Location).Path
-$release = Get-Content -LiteralPath (Join-Path $repo 'config/release.json') -Raw -Encoding UTF8 | ConvertFrom-Json
-$releaseRoot = Join-Path $repo ('build/release-' + $release.version)
-$payloadRoot = Join-Path $releaseRoot 'payload'
-$stage = Join-Path $releaseRoot 'portable'
-if ((Test-Path -LiteralPath $payloadRoot) -or (Test-Path -LiteralPath $stage)) {
-    throw 'Candidate staging already exists. Preserve it and choose a new releaseRoot before retrying.'
-}
-
-python -m unittest discover -s docs/tests -v
-if ($LASTEXITCODE -ne 0) { throw 'Packaging regressions failed.' }
-python ./original-art/build_animations.py validate --require-complete
-if ($LASTEXITCODE -ne 0) { throw 'Canonical animation validation failed.' }
-python ./build_payload.py --output $payloadRoot
-if ($LASTEXITCODE -ne 0) { throw 'Payload build failed.' }
-
-New-Item -ItemType Directory -Path $stage | Out-Null
-Copy-Item -LiteralPath $payloadRoot -Destination $stage -Recurse
-foreach ($name in @('Install.cmd', 'Install.ps1', 'Restore.ps1', '使用说明.txt', '配置参数说明.txt', '泉类型对照表.tsv')) {
-    Copy-Item -LiteralPath (Join-Path $repo ('package/' + $name)) -Destination (Join-Path $stage $name)
-}
-$stageDocs = Join-Path $stage 'docs'
-New-Item -ItemType Directory -Path $stageDocs | Out-Null
-foreach ($name in @('VALIDATION.md', 'RELEASE-1.0.36.4.md', 'RELEASE-1.0.36.3.md', 'RELEASE-1.0.36.2.md', 'WORKSHOP.md')) {
-    Copy-Item -LiteralPath (Join-Path $repo ('docs/' + $name)) -Destination (Join-Path $stageDocs $name)
-}
-powershell -NoProfile -ExecutionPolicy Bypass -File ./docs/tests/test_install_upgrade.ps1 -PackageRoot $stage
-if ($LASTEXITCODE -ne 0) { throw 'Exact-package install/restore failed in Windows PowerShell 5.1.' }
-pwsh -NoProfile -File ./docs/tests/test_install_upgrade.ps1 -PackageRoot $stage
-if ($LASTEXITCODE -ne 0) { throw 'Exact-package install/restore failed in PowerShell 7.' }
-$sums = @(Get-ChildItem -LiteralPath $stage -Recurse -File | Sort-Object FullName | ForEach-Object {
-    $relative = $_.FullName.Substring($stage.Length + 1).Replace('\', '/')
-    ((Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant() + '  ' + $relative)
-})
-$sums | Set-Content -LiteralPath (Join-Path $stage 'SHA256SUMS.txt') -Encoding UTF8
-Get-FileHash -LiteralPath (Join-Path $stage 'SHA256SUMS.txt') -Algorithm SHA256
+```text
+manual-patch/
+  mods/
+    CustomizeGeyser.json
+    local/CustomizeGeyserComplete/   # 89 mod files
+  使用说明.txt
+  docs/GEYSERS.md
+  docs/VALIDATION.md
+  docs/RELEASE-1.0.36.5.md
+  docs/build-manifest.json
+  SHA256SUMS.txt
 ```
 
-The resulting `portable` directory contains `Install.cmd` beside `payload`; leave it uninstalled until the user chooses installation after review. The payload uses the already built DLLs without rebuilding or changing them. Source ZIP and Git bundle exports are separate operations after the intended source commit; neither personal evidence nor private native-reference assets belongs in those exports.
+Export the contents of `manual-patch` as the copy/paste ZIP. Include only these
+verified staged files, preserving previous archives. Source ZIP and Git history
+bundle are separate exports after the source commit; do not include private
+native-reference images, saves, logs or local backups.
+
+The user copies `mods` into their actual Documents/Klei/OxygenNotIncluded folder,
+then chooses the local mod in-game and disables the two predecessors. Existing
+local mod/config files should be retained outside the game tree before copying;
+follow the package instructions. The installed baseline remains 1.0.36.3 on
+`main`; manual staging itself is not installation authorization.
+
+The legacy installer/restore scripts remain in source for historical maintenance.
+Their displayed name follows the new title, but they are not part of this manual
+package. Historical exact-package installer tests remain attributed to 1.0.36.4
+and earlier, and are not presented as new host installation results.
