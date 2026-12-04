@@ -38,6 +38,8 @@ build_payload.py       只接受完整且通过校验的 25 套原创资源
 
 个人存档、日志、备份、旧 ZIP、下载的工具和构建产物均排除在 Git 之外。原始 PNG、作者输入、运动源文件、代码和许可证应保留在版本管理中。
 
+完整 Git 历史可通过交付目录中的 `.bundle` 文件迁移；使用方法见 [Git 维护与迁移](docs/GIT.md)。
+
 ## 发布与许可
 
 原 Customize Geyser 的版权归 Truinto，许可证为 **MIT NON-AI License**，不是标准 MIT。完整声明见 [LICENSE](LICENSE) 和 [第三方来源](THIRD_PARTY_NOTICES.md)。新素材的 AI 辅助生成过程会记录在来源清单中；本仓库不据此宣称生成内容具有排他的版权。

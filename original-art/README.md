@@ -19,9 +19,10 @@ division is 62.5% horizontally and 50% / 75% vertically. Extraction finds nearby
 fully alpha-zero separators instead of cutting through an imperfectly placed
 sprite. When rectangular component bounds overlap, a continuous seam can wind
 between them through alpha < 16 pixels; it never cuts visible connected artwork.
-Binary ownership masks retain every source pixel on exactly one side, including
+Binary ownership masks retain every nonzero-alpha source pixel on exactly one side, including
 faint speckles. Touching or ambiguous components fail extraction for review.
-It verifies that every original alpha pixel survived. Near-transparent
+It verifies that every original nonzero-alpha pixel survived. Fully transparent RGB
+outside cropped regions is not retained. Near-transparent
 background specks are retained, while the alpha>=16 content bounds define scale
 and pivot. Scaling happens through animation transforms and preserves aspect.
 
