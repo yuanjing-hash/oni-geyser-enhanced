@@ -1,5 +1,13 @@
 # 模型修改增强版：创意工坊上传目录
 
+## 更新现有条目
+
+在 Uploader 选中已发布的「自定义间歇泉-模型修改增强版」条目 `3850475993`，点 **Edit**。只更新模组数据时勾 **Update Data**，选择 1.0.36.7 工坊构建内的 `content` 文件夹，然后点 **Publish!**。封面和页面资料分别由 **Update Preview Image** 和 **Update Details** 控制。
+
+上传成功后，在 Steam 条目页打开 **改动说明（Change Notes）**，编辑本次上传生成的最新记录。更新文字可从上传目录外层的 `release-notes.txt` 复制。
+
+## 1.0.36.6 首次上传记录
+
 版本 **1.0.36.6**，对应作者已创建的 [创意工坊条目](https://steamcommunity.com/sharedfiles/filedetails/?id=3850475993)。本版新增配置初始化与迁移。手动安装包使用相同的 93 个运行文件，验证范围见 [验证状态](VALIDATION.md)。下列步骤也适用于重新制作上传目录。
 
 ## Uploader 直接选择什么

@@ -2,12 +2,12 @@
 
 《缺氧》的自定义间歇泉整合扩展，基于 Truinto 的 Customize Geyser 1.0.36.0。保留 51 个间歇泉类型的存档 ID，提供中文类型切换、完整配置与可迁移安装方式。
 
-已发布版本为 **1.0.36.6**，要求在 **眼冒金星（Spaced Out!）模式**下使用，运行时无其他 Mod 依赖。
+GitHub 版本为 **1.0.36.7**，要求在 **眼冒金星（Spaced Out!）模式**下使用，运行时无其他 Mod 依赖。
 
-**1.0.36.7 本地验证版**修复自定义地质调谐改变周期后，间歇泉停在休眠并显示「下次活跃 0 秒」的问题。旧档可以保留现有地质调谐分配和泉的随机参数。
+1.0.36.7 修复自定义地质调谐改变周期后，间歇泉停在休眠并显示「下次活跃 0 秒」的问题。旧档可以保留现有地质调谐分配和泉的随机参数。受影响的旧档已用于离线检查，实际读档与喷发仍待验证。
 
 - Steam 玩家可以直接订阅 [创意工坊条目](https://steamcommunity.com/sharedfiles/filedetails/?id=3850475993)。
-- 手动安装请到 [GitHub Releases](https://github.com/yuanjing-hash/oni-geyser-enhanced/releases/tag/v1.0.36.6) 的 Assets 下载 `oni-geyser-enhanced-v1.0.36.6.zip`。同页的 Source code 压缩包供源码构建使用。
+- 手动安装请到 [GitHub Releases](https://github.com/yuanjing-hash/oni-geyser-enhanced/releases/tag/v1.0.36.7) 的 Assets 下载 `oni-geyser-enhanced-v1.0.36.7.zip`。同页的 Source code 压缩包供源码构建使用。
 - 查询泉的名称、喷出物、温度和来源可查阅 [51 种间歇泉表格](docs/GEYSERS.md)。
 
 ## 功能与资源范围
