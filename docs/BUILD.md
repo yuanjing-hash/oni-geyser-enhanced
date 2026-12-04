@@ -103,8 +103,11 @@ native-reference images, saves, logs or local backups.
 The user copies `mods` into their actual Documents/Klei/OxygenNotIncluded folder,
 then chooses the local mod in-game and disables the two predecessors. Existing
 local mod/config files should be retained outside the game tree before copying;
-follow the package instructions. The installed baseline remains 1.0.36.3 on
-`main`; manual staging itself is not installation authorization.
+follow the package instructions. After separate user authorization, 1.0.36.5
+was installed locally with verified backups and exact file hashes on 2026-12-04;
+actual-game acceptance is pending. `main` still retains the old 1.0.36.3 source
+baseline. Manual staging itself is not installation authorization, and existing
+exported archives preserve their original export-time status.
 
 The legacy installer/restore scripts remain in source for historical maintenance.
 Their displayed name follows the new title, but they are not part of this manual

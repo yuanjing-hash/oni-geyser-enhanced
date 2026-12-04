@@ -2,7 +2,7 @@
 
 This record distinguishes source/package checks from actual gameplay. Do not mark a new version accepted solely because an older version loaded successfully.
 
-Current review candidate: **1.0.36.5 (模型修改增强版, manual-copy package)** on `art/v3-steel-study`. The user approved the full V3 appearance. This candidate is **not installed**; actual-game acceptance remains pending. The installed baseline remains **1.0.36.3** on `main` (`182088c`). Historical V1/V2 observations below retain their version attribution.
+Current version: **1.0.36.5 (模型修改增强版, manual-copy package)** on `art/v3-steel-study`. The user approved the full V3 appearance and subsequently authorized local installation on 2026-12-04. The exact payload is **locally installed with verified backups and hashes**; actual-game acceptance remains pending. The previous installed 1.0.36.3 files are backed up; `main` still retains its old source baseline (`182088c`). Historical observations and exported archives retain their version and export-time attribution.
 
 | Check | Scope | Current status |
 | --- | --- | --- |
@@ -24,6 +24,7 @@ Current review candidate: **1.0.36.5 (模型修改增强版, manual-copy package
 | V3 canonical resources | Version 1.0.36.4 review candidate | All 25 sets promoted and freshly rebuilt. Independent source/pixel/marker/outlet/full-frame-bounds/hash audit passed; canonical triplets match the reviewed prototypes byte-for-byte. Approved steel PNG and controls preserved. 75 resources, 2,925 frames, 9,250 elements and 12 pipeline regressions verified |
 | V3 payload and isolated install/restore | Version 1.0.36.4 review candidate | Fresh 51/25/26 preflight and 16 builder regressions pass. Exact staged payload passes Windows PowerShell 5.1 and PowerShell 7 in both base-game and DLC fixture colonies: 89 Mod files and config hashes match; previous config, activation bytes and local folder restore; later saves remain intact |
 | V3 host installation / actual game | Version 1.0.36.4 review candidate | Not installed. No host installation, game control or publication authorized by this candidate-preparation task. User will review the full result and choose installation later |
+| V3 host installation | Version 1.0.36.5, installed files only | After separate user authorization, 325 files / 250,679,326 bytes were backed up and hash-verified. Exact 89 Mod files plus configuration match the reviewed payload. All 1,364 protected files, including 128 saves, and 28 unrelated mod entries remain unchanged. Existing Spaced Out activation is preserved; both predecessor mods remain disabled. No game launch/control or publication performed |
 
 ## Current live handoff
 
@@ -84,5 +85,12 @@ geysers can roll different values under the existing randomizer settings; the
 fixed-roll comparison must not be applied to a rerolled instance. Geotuning
 and other mods may separately modify base values.
 
-No new host installation, game control or publication has been performed.
-Historical installer results above remain attributed to their original versions.
+At initial export, no host installation, game control or publication had been
+performed. The later user-authorized local installation of this exact payload
+completed on 2026-12-04; the new host-installation row above records its verified
+scope. The private receipt is `evidence/host-install-1.0.36.5.json` and the backup
+identifier is `20261204-144219-175`. Only the local mod entry's displayed title
+and version cache changed in activation settings; its DLC mode and all other
+entries were preserved. Existing exported ZIP/source/bundle files were not
+rebuilt or overwritten. No game was launched, and actual gameplay remains
+unverified. Historical installer results retain their original versions.

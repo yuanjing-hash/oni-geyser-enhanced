@@ -1,10 +1,12 @@
 # Git maintenance and moving the project
 
-The installed V2 baseline remains on `main` at `182088c`. V3 development uses
-`art/v3-steel-study`; 1.0.36.5 names the user-approved appearance package
-“模型修改增强版” and provides manual copy/paste delivery. It is not installed.
-Previous commits and 1.0.36.2/3/4 archives remain historical evidence. Nothing has
-been pushed to GitHub or uploaded to Workshop.
+The local installation is now 1.0.36.5 (“模型修改增强版”), installed after separate
+user authorization with verified backups and file hashes on 2026-12-04.
+Actual-game acceptance remains pending. `main` retains the previous V2 source
+baseline at `182088c`; V3 development uses `art/v3-steel-study` and provides
+manual copy/paste delivery. Existing ZIPs and Git bundles retain their export-time
+state, before this local installation. Previous commits and 1.0.36.2/3/4 archives
+remain historical evidence. Nothing has been pushed to GitHub or uploaded to Workshop.
 
 The runtime patch works without Git. Extract its ZIP, close the game, back up
 the existing local folder/config, and copy `mods` into the actual
@@ -28,7 +30,7 @@ Windows does not silently change the provenance digest.
 
 Staging does not itself create the ZIP or bundle. Main exports them after the
 source commit, checks archive hashes and verifies actual Git recovery. Preserve
-prior exports and the installed baseline's `main` branch.
+prior exports and the previous baseline's `main` branch.
 
 Before future publication, complete [VALIDATION.md](VALIDATION.md), decide the
 independent-contribution license and Workshop configuration delivery described
