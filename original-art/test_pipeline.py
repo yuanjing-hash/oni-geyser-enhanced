@@ -202,6 +202,38 @@ class SheetTests(unittest.TestCase):
             self.assertEqual(result["files"]["diagnostic_fixture.png"],bigger["files"]["diagnostic_fixture.png"])
             self.assertEqual(result["study_anchor"],bigger["study_anchor"])
 
+    def test_all_generation_references_are_verified_in_order(self):
+        source=self.root/"source.png"; self.sheet().save(source)
+        shape=self.root/"shape.png"; shape.write_bytes(source.read_bytes())
+        style=self.root/"style.png"; style.write_bytes(b"distinct diagnostic style input")
+        (self.root/"prompt.txt").write_text("Use the shape and style references.",encoding="utf-8")
+        entry={"id":"diagnostic_references","generator":"image_gen","reviewed":True,
+               "source_sha256":pipeline.sha256(source),"prompt_file":"prompt.txt",
+               "parent_source":"shape.png","parent_source_sha256":pipeline.sha256(shape)}
+        spec={"id":entry["id"],"source":"source.png"}
+        path=self.root/"provenance.json"
+        def inspect():
+            path.write_text(json.dumps({"schema_version":1,"sets":[entry]}),encoding="utf-8")
+            return provenance.inspect(self.root,spec)
+        legacy=inspect()
+        self.assertTrue(legacy["verified"])
+        references=[{"path":"shape.png","sha256":pipeline.sha256(shape),"role":"shape edit"},
+                    {"path":"style.png","sha256":pipeline.sha256(style),"role":"approved style"}]
+        entry["reference_sources"]=references
+        original=inspect()
+        self.assertTrue(original["verified"])
+        entry["reference_sources"]=list(reversed(references))
+        self.assertNotEqual(inspect()["sha256"],original["sha256"])
+        entry["reference_sources"]=references
+        style.write_bytes(b"changed second input")
+        self.assertIn("Reference input source hash changed",inspect()["error"])
+        style.unlink()
+        self.assertIn("Missing provenance dependency",inspect()["error"])
+        references[1]["path"]="../outside.png"
+        self.assertIn("escapes original-art",inspect()["error"])
+        del entry["reference_sources"]
+        self.assertEqual(inspect(),legacy)
+
 
 if __name__ == "__main__":
     unittest.main()

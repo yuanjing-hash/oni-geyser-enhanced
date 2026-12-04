@@ -65,6 +65,25 @@ def inspect(root: Path, spec: dict) -> dict:
         payload = {"schema_version": 1, "entry": entry,
                    "source": {"path": spec["source"], "sha256": source_hash},
                    "prompts": prompts, "parent": parent}
+        if "reference_sources" in entry:
+            # Multi-image edits can use one silhouette and another style input.
+            # Verify every actual input, not only the primary edit parent. Do
+            # not add this key for legacy entries: their digest stays identical.
+            references = entry["reference_sources"]
+            if not isinstance(references, list) or not references:
+                raise ValueError("Reference sources must be a nonempty ordered list")
+            checked = []
+            for reference in references:
+                if not isinstance(reference, dict):
+                    raise ValueError("Invalid reference source entry")
+                name, role = reference.get("path"), reference.get("role")
+                if not isinstance(role, str) or not role.strip():
+                    raise ValueError("Reference source needs a role")
+                actual_hash = digest(local(name))
+                if not isinstance(reference.get("sha256"), str) or reference["sha256"].lower() != actual_hash:
+                    raise ValueError(f"Reference input source hash changed: {name}")
+                checked.append({"path": name, "sha256": actual_hash, "role": role})
+            payload["reference_sources"] = checked
         encoded = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
         return {"verified": True, "sha256": hashlib.sha256(encoded).hexdigest(), "error": None}
     except (OSError, ValueError, KeyError, TypeError) as error:

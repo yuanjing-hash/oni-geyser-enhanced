@@ -2,7 +2,7 @@
 
 This record distinguishes source/package checks from actual gameplay. Do not mark a new version accepted solely because an older version loaded successfully.
 
-Current candidate: **1.0.36.3 (V2 art)**. Its actual-game acceptance is pending. V1 observations below remain attributed to **1.0.36.2**.
+Current review candidate: **1.0.36.4 (V3 art)** on `art/v3-steel-study`. It is **not installed**; whole-set user review and actual-game acceptance are pending. The installed baseline remains **1.0.36.3** on `main` (`182088c`). Historical V1/V2 observations below retain their version attribution.
 
 | Check | Scope | Current status |
 | --- | --- | --- |
@@ -10,7 +10,7 @@ Current candidate: **1.0.36.3 (V2 art)**. Its actual-game acceptance is pending.
 | Saved older objects | Previous installed migration version | Save copy loaded; all configured prefabs registered |
 | Mod Manager stale UI crash | Captured log and inspected code | Root callback mechanism identified; new compatibility code has separate offline tests |
 | New helper/IL hook | Version 1.0.36.2 | Cecil/IL checks and 22 real-Harmony fixture assertions pass; actual game logs confirm disposed-UI guard installed |
-| Payload builder | Current source, including V2 provenance checks | Fifteen fixture regressions pass; these use synthetic metadata, not real game animations. Accepted refinement chains, prototype isolation and stale authoring/source/spec/resource checks are covered |
+| Payload builder | Current source, including V3 multiple-reference provenance | Sixteen fixture regressions pass; these use synthetic metadata, not real game animations. Accepted refinement chains, secondary reference freshness, V2/V3 prototype isolation and stale authoring/source/spec/resource checks are covered |
 | Installer upgrade/restore | Isolated synthetic payloads | Base-game and DLC mode preservation, title/identity, unrelated mods and newer saves pass in PowerShell 7 and Windows PowerShell 5.1 |
 | 25 original animation sets | Version 1.0.36.2, V1 art | All 25 compiled; 2,925 frames, 9,250 elements and 75 resources passed independent audit; six pipeline regressions passed. User later rejected the visual style and scale |
 | V2 art revision | Version 1.0.36.3, canonical resources | All 25 source sheets accepted and promoted; complete build, independent validation/pixel/hash/bounds audit and 10 pipeline regressions pass. 2,925 frames, 9,250 elements and 75 runtime resources verified; actual-game acceptance is pending |
@@ -21,6 +21,9 @@ Current candidate: **1.0.36.3 (V2 art)**. Its actual-game acceptance is pending.
 | Portable install/restore | Version 1.0.36.2, exact staged runtime payload | All 89 mod files and config hash-matched after isolated installation; activation and previous local folder restored; later save remained intact. Historical archive verification was recorded with delivery |
 | V2 payload and install/restore | Version 1.0.36.3, exact staged runtime payload | Fresh payload/preflight verifies 51 IDs, 25 original sets, 26 native references and 25 provenance chains. All 89 mod files and config hash-match under Windows PowerShell 5.1 and PowerShell 7 in isolated base-game/DLC colonies. Previous configuration, activation bytes and local folder restore; later saves remain intact |
 | V2 host installation | Version 1.0.36.3, installed files only | Verified backup of 321 files / 251,904,017 bytes before installation; 124 save-file hashes match their backup. All 89 installed Mod files and configuration match staging. Configuration values, unrelated mod entries and local activation preserved. No game launch/control performed |
+| V3 canonical resources | Version 1.0.36.4 review candidate | All 25 sets promoted and freshly rebuilt. Independent source/pixel/marker/outlet/full-frame-bounds/hash audit passed; canonical triplets match the reviewed prototypes byte-for-byte. Approved steel PNG and controls preserved. 75 resources, 2,925 frames, 9,250 elements and 12 pipeline regressions verified |
+| V3 payload and isolated install/restore | Version 1.0.36.4 review candidate | Fresh 51/25/26 preflight and 16 builder regressions pass. Exact staged payload passes Windows PowerShell 5.1 and PowerShell 7 in both base-game and DLC fixture colonies: 89 Mod files and config hashes match; previous config, activation bytes and local folder restore; later saves remain intact |
+| V3 host installation / actual game | Version 1.0.36.4 review candidate | Not installed. No host installation, game control or publication authorized by this candidate-preparation task. User will review the full result and choose installation later |
 
 ## Current live handoff
 
@@ -31,6 +34,8 @@ Private captured logs and backup manifests stay outside Git. All 25 texture atla
 The 1.0.36.3 canonical build uses authoring SHA-256 `384cf358d8f9c06ec776cd70562ad6d5377b09f94485ca772eee33ec661340bd`. Its installed configuration is byte-identical to the 1.0.36.2 payload configuration, and both DLLs are unchanged. These source/package checks do not establish host installation or actual-game behavior for V2.
 
 The main session subsequently completed the separate V2 host installation and post-install hash checks recorded above. It retained the verified pre-install backup and all 124 save files, with no change to configuration values or unrelated mod entries. No game was launched or controlled during that installation. Actual-game loading, scale/style in the colony, old-object selection, transformation/save/reload and animation/research behavior remain pending for 1.0.36.3.
+
+The V3 canonical authoring SHA-256 is `7bee9f0c23b727cfd3796e5308aeb4eeb6ecd9399c44496f0830327b8d11f9a7`. Candidate 1.0.36.4 retains byte-identical configuration and DLLs from 1.0.36.3. Its four install/restore runs used only isolated test colonies; the process-check mock exists only in the test harness, and product process guards are unchanged. No V3 host installation or game control was performed. Offline visual review does not replace the user's complete-set review or actual-game acceptance.
 
 Upstream text files are preserved byte-for-byte against their source hashes. Their inherited CRLF/trailing whitespace is exempted from whitespace lint through `config/upstream/** -text -whitespace`; authored code and documentation remain checked.
 

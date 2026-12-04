@@ -1,95 +1,95 @@
 {
   "id": "phosphorus_spring",
   "source": "generated/phosphorus_spring.png",
-  "source_sha256": "8e1cd0be470811c529ca5b929dd6fe48ad3b55a1cffccc0b6a26617dba441a3f",
-  "authoring_sha256": "384cf358d8f9c06ec776cd70562ad6d5377b09f94485ca772eee33ec661340bd",
-  "spec_sha256": "15441df6b232f7ccf547816788ceb6a77292900b2223bd903c4b686debcf6f74",
+  "source_sha256": "6d420cb5af2b7bdd1f357bd03d531f1565d94e1ec6e2f6ea6fc5d244176142cd",
+  "authoring_sha256": "7bee9f0c23b727cfd3796e5308aeb4eeb6ecd9399c44496f0830327b8d11f9a7",
+  "spec_sha256": "1aa3e932e9765832509f5b64f8a5c5efdaaf8c959dda6834c6ae678f69c3691d",
   "authoring": "independent original motion; transparent sprite extraction only",
   "sheet_size": [
     1254,
     1254
   ],
   "separators": [
-    830,
-    641,
-    895
+    840,
+    685,
+    873
   ],
   "parts": {
     "body": {
       "crop": [
         0,
-        45,
-        830,
-        1188
+        19,
+        840,
+        1214
       ],
       "size": [
-        830,
-        1143
+        840,
+        1195
       ],
       "content_bbox": [
-        92,
-        371,
-        820,
-        819
+        57,
+        401,
+        837,
+        868
       ],
-      "sha256": "be9a5614219a4f606888051bc25b72d0ad615fd0184698e418087e7bd110491f"
+      "sha256": "acdba634f88379668f8859d1d977dbfb088ed6c2bfbf1473aed461755a0e2a73"
     },
     "plume": {
       "crop": [
-        831,
-        36,
-        1232,
-        641
+        841,
+        61,
+        1245,
+        685
       ],
       "size": [
-        401,
-        605
+        404,
+        624
       ],
       "content_bbox": [
-        105,
-        67,
-        286,
-        600
+        83,
+        4,
+        308,
+        621
       ],
-      "sha256": "eb0cef331981e545f56b636084da3cf3db52f944eb4acc70755c34a6db085f77"
+      "sha256": "76664b0f91a654b2684e4e26b5c1a2d0c9b5cc87ef7541d089db5d3112f0ba93"
     },
     "particle": {
       "crop": [
-        867,
-        642,
-        1236,
-        892
+        861,
+        686,
+        1218,
+        852
       ],
       "size": [
-        369,
-        250
+        357,
+        166
       ],
       "content_bbox": [
-        120,
-        77,
-        183,
-        165
+        104,
+        31,
+        171,
+        137
       ],
-      "sha256": "e5fa6aac987dfd3c9d5f85d49b9749ef6778894758f673fab6a0ed01b63c1558"
+      "sha256": "8f81f36bacf2b782f9dae0ef8eea3bb133b102a09853988a8412274654b1a5ea"
     },
     "marker": {
       "crop": [
-        835,
-        899,
-        1222,
-        1187
+        842,
+        894,
+        1254,
+        1254
       ],
       "size": [
-        387,
-        288
+        412,
+        360
       ],
       "content_bbox": [
-        111,
-        3,
-        287,
-        235
+        7,
+        2,
+        319,
+        259
       ],
-      "sha256": "2cb438900054adbbd2ff4e027126b816bda5983e104dca326ca29c513edb85ba"
+      "sha256": "5ab5f9c718abf3eaf1f0ca3f48437cb13a187405b1f7b57c399276536dc03445"
     }
   },
   "visible_alpha_preserved": true

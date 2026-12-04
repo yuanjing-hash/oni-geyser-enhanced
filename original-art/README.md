@@ -21,11 +21,17 @@ The shared, dependency-free `provenance.py` checks these files and fingerprints
 the selected entry plus actual source, prompt and parent hashes. Validation
 records `provenance_sha256`; release preflight recomputes it, so later edits to
 an accepted prompt or parent cannot silently reuse an old validation report.
+Multi-image edits may additionally record ordered `reference_sources` entries
+with `path`, `sha256` and `role`. Every actual reference is boundary-checked and
+hashed, including secondary style inputs. Omitting this optional field preserves
+the legacy provenance digest exactly.
 
-The canonical sheets now contain the reviewed V2 side-view art. Its accepted
-prompts, initial refinement inputs and final family references remain under
-`revisions/v2/`, as addressed by the provenance entries. V1 images and prompts
-remain recoverable from Git history; current sources are rebuilt after promotion.
+The canonical sheets contain the reviewed V3 polished art, promoted after all
+25 sets passed offline review. Accepted prompts, refinement inputs and family
+references remain under `revisions/v2/` and `revisions/v3/`, as addressed by the
+provenance entries. V1 art remains recoverable from Git history and V2 sources
+remain under their revision. This prepares a candidate; installation and live
+game acceptance remain separate user decisions.
 
 Every square transparent sheet has a body on its left, and plume, particle and
 study indicator in three vertically stacked regions on its right. The requested
@@ -135,9 +141,10 @@ extend below root zero; fitting everything at an arbitrary bottom of -0.05 made
 the first revision float above native footings. An explicit `visual_tracker`
 places the study-probe locator independently of the body size.
 An optional `visual_marker.max_size` controls the study device's uniform fit in
-cells. Its default `[0.46,0.62]` preserves existing assets; larger experimental
+cells. Its default `[0.46,0.62]` preserves earlier assets; the larger V3
 devices must also pass the compiled `marker_visible_size` check. See
-`revisions/v3/README.md` for the isolated steel study and its pending approval.
+`revisions/v3/README.md` for the approved polished style, full-set authoring and
+separate pending installation choice.
 Root zero is not a universal cell-center or floor convention: the inspected
 game's sandbox non-building placement uses `Grid.CellToPosCBC` (cell Y + 0.01).
 The previews label the entity root and compare the same root frame for both
@@ -167,7 +174,7 @@ locator. PNG state panels render at512px; review GIFs use384px and subsample slo
 loops to10fps, while shake remains20fps to avoid temporal aliasing. Game clips
 retain the authored20fps. `previews/overview.png` shows every built type's eruption,
 and `previews/inactive-overview.png` shows their resting silhouettes.
-All previews use a fixed 8-by-8-cell camera, including one cell below the root.
+These engineering previews use a fixed 8-by-8-cell camera, including one cell below the root.
 PNG state panels therefore have 64 pixels per cell; different assets are not
 automatically enlarged to fill their panels. `scale.json` records measured body
 bounds and the unchanged simulation footprint. An amber rectangle marks the
@@ -175,6 +182,9 @@ native reference bounds when provided. Native comparison PNGs are private
 review artifacts in ignored previews, and are excluded from gameplay payloads.
 The native inactive comparison hides `geotracker_target`, matching the game's
 `Studyable`/`MeterController` behavior; studied devices are rendered separately.
+The V3 review script also produces a compact Chinese 25-set overview with a
+shared 5-by-5.3-cell camera, still 64 pixels per cell. It verifies every inactive
+and studied frame fits before rendering; see `revisions/v3/README.md`.
 Offline parsing and previews do not replace in-game checks of load,
 research, overpressure, dormancy, state transitions and old-save compatibility.
 

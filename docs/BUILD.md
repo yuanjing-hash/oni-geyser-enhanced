@@ -39,7 +39,9 @@ Every set needs `inactive`, `shake`, `erupt`, `tracker` and `geotracker_target`.
 
 The builder imports the pipeline's standard-library-only `original-art/provenance.py` verifier and rechecks each selected source chain. Its reviewed entry must match the final PNG hash, a nonempty initial `prompt_file`, and any ordered accepted `prompt_files`. A refinement chain also retains `parent_source` and its SHA-256. Paths stay under `original-art/`. The validation record must have `provenance_verified: true` and a matching `provenance_sha256`; changing an accepted prompt or provenance entry after validation requires validation again, while missing or changed unreviewed parent bytes fail outright. Legacy entries with only `prompt_file` remain supported.
 
-Alternate authoring manifests require an isolated `--work-dir` under `original-art/build/`. For example, the V2 prototypes use `--manifest revisions/v2/manifest.json --work-dir build/prototypes/v2`. The payload builder reads only the canonical manifest, canonical complete validation report and the exact 75 listed runtime resource files. Prototype output, source revisions, native-reference comparisons and previews are never copied into the payload. Promoting an accepted revision means updating canonical source paths, prompts, provenance and manifest, then rebuilding and validating all 25 sets; a partial prototype report cannot be substituted.
+Edits using several reference images also retain ordered `reference_sources` entries with `path`, `sha256` and `role`. The shared verifier reads and checks every reference, including secondary style inputs, and includes them in the provenance digest. Updating a reference together with its recorded hash still invalidates the previous animation-validation digest. Entries without this optional field retain their legacy digest encoding.
+
+Alternate authoring manifests require an isolated `--work-dir` under `original-art/build/`. For example, the V3 prototypes use `--manifest revisions/v3/manifest.json --work-dir build/prototypes/v3`. The payload builder reads only the canonical manifest, canonical complete validation report and the exact 75 listed runtime resource files. Prototype output, source revisions, native-reference comparisons and previews are never copied into the payload. Promoting an accepted revision means updating canonical source paths, prompts, provenance and manifest, then rebuilding and validating all 25 sets; a partial prototype report cannot be substituted.
 
 ## Assemble a payload
 
@@ -47,12 +49,12 @@ Alternate authoring manifests require an isolated `--work-dir` under `original-a
 python -m unittest discover -s docs/tests -v
 python -m py_compile build_payload.py
 powershell -NoProfile -ExecutionPolicy Bypass -File ./docs/tests/test_install_upgrade.ps1
-python ./build_payload.py --output ./build/release-1.0.36.3/payload
+python ./build_payload.py --output ./build/release-1.0.36.4/payload
 ```
 
 The output path must not exist. Choose a new path for each build; this prevents a successful rebuild from retaining old third-party animation files. Failed preflight leaves the output untouched. An I/O failure during copying may leave an incomplete new directory; it must not be distributed without a successful build manifest.
 
-Version 1.0.36.3 is the V2 art candidate. Its runtime acceptance starts as pending even though V1 version 1.0.36.2 previously loaded in the game. Do not copy the prior version's partial acceptance status into this candidate.
+Version 1.0.36.4 is an uninstalled V3 review candidate on `art/v3-steel-study`. After the accepted full set passes the independent gate, canonical promotion/build within that development branch prepares reviewable files. Keep `main` at the installed 1.0.36.3 baseline (`182088c`) and retain previous deliverables. Candidate staging is not host-installation or game-control authorization. Its runtime acceptance remains pending; previous V1/V2 results do not transfer to V3.
 
 `config/CustomizeGeyser.json` already contains the requested 1.2x output and 0.8x active/dormant season values. The build only changes animation references. It never rescales those values, changes save IDs, or reads a local backup directory.
 
@@ -66,11 +68,11 @@ Use a new staging directory containing the freshly built `payload` folder. Copy 
 
 Include the original-art source and build documentation in a separate source archive or clearly separated source directory. The runtime payload needs compiled resources only. Keep the original ZIP and backups intact.
 
-Before creating the final archive, run the alternate-Documents install/restore fixture and the live checks in [VALIDATION.md](VALIDATION.md), update the acceptance record, and generate a SHA-256 list for the exact staged files. Never put colony saves, player logs, credentials, download caches or personal backup manifests in a public artifact.
+Before declaring a fully accepted release, run the alternate-Documents install/restore fixture and the live checks in [VALIDATION.md](VALIDATION.md). A review-candidate archive may be exported with its actual-game checks explicitly pending and without host installation. Update its acceptance record and generate a SHA-256 list for the exact staged files before export. Never put colony saves, player logs, credentials, download caches or personal backup manifests in a public artifact.
 
-### Stage the V2 candidate
+### Stage the V3 review candidate
 
-After canonical promotion and the complete animation build, the following PowerShell commands validate the current resources, build a fresh payload, and stage an explicitly pending candidate ZIP. Run this instead of the standalone payload command above. This prepares a local candidate for isolated installation and actual-game acceptance; it does not publish or mark those checks passed. Update the staged acceptance documents and regenerate hashes/ZIP after any later acceptance-record changes.
+After full-set acceptance, canonical promotion and the complete animation build, the following PowerShell commands validate the current resources, build a fresh payload, and stage an explicitly uninstalled review directory. Run this instead of the standalone payload command above. This performs only isolated installation tests; it does not install into the host game, run the game or publish. Update the staged acceptance documents and regenerate hashes after any later record changes. Archive creation is a separate operation, outside this review-directory command.
 
 ```powershell
 $ErrorActionPreference = 'Stop'
@@ -79,8 +81,7 @@ $release = Get-Content -LiteralPath (Join-Path $repo 'config/release.json') -Raw
 $releaseRoot = Join-Path $repo ('build/release-' + $release.version)
 $payloadRoot = Join-Path $releaseRoot 'payload'
 $stage = Join-Path $releaseRoot 'portable'
-$candidateZip = Join-Path $releaseRoot ('CustomizeGeyser-' + $release.version + '-portable-candidate.zip')
-if ((Test-Path -LiteralPath $payloadRoot) -or (Test-Path -LiteralPath $stage) -or (Test-Path -LiteralPath $candidateZip)) {
+if ((Test-Path -LiteralPath $payloadRoot) -or (Test-Path -LiteralPath $stage)) {
     throw 'Candidate staging already exists. Preserve it and choose a new releaseRoot before retrying.'
 }
 
@@ -98,7 +99,7 @@ foreach ($name in @('Install.cmd', 'Install.ps1', 'Restore.ps1', '使用说明.t
 }
 $stageDocs = Join-Path $stage 'docs'
 New-Item -ItemType Directory -Path $stageDocs | Out-Null
-foreach ($name in @('VALIDATION.md', 'RELEASE-1.0.36.3.md', 'RELEASE-1.0.36.2.md', 'WORKSHOP.md')) {
+foreach ($name in @('VALIDATION.md', 'RELEASE-1.0.36.4.md', 'RELEASE-1.0.36.3.md', 'RELEASE-1.0.36.2.md', 'WORKSHOP.md')) {
     Copy-Item -LiteralPath (Join-Path $repo ('docs/' + $name)) -Destination (Join-Path $stageDocs $name)
 }
 powershell -NoProfile -ExecutionPolicy Bypass -File ./docs/tests/test_install_upgrade.ps1 -PackageRoot $stage
@@ -110,8 +111,7 @@ $sums = @(Get-ChildItem -LiteralPath $stage -Recurse -File | Sort-Object FullNam
     ((Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant() + '  ' + $relative)
 })
 $sums | Set-Content -LiteralPath (Join-Path $stage 'SHA256SUMS.txt') -Encoding UTF8
-Compress-Archive -LiteralPath $stage -DestinationPath $candidateZip -CompressionLevel Optimal
-Get-FileHash -LiteralPath $candidateZip -Algorithm SHA256
+Get-FileHash -LiteralPath (Join-Path $stage 'SHA256SUMS.txt') -Algorithm SHA256
 ```
 
-This ZIP contains a `portable` directory; open that directory to run `Install.cmd`. Its payload uses the already built DLLs without rebuilding or changing them. Source ZIP and Git bundle exports are separate operations after the intended source commit; neither personal evidence nor private native-reference assets belongs in those exports.
+The resulting `portable` directory contains `Install.cmd` beside `payload`; leave it uninstalled until the user chooses installation after review. The payload uses the already built DLLs without rebuilding or changing them. Source ZIP and Git bundle exports are separate operations after the intended source commit; neither personal evidence nor private native-reference assets belongs in those exports.

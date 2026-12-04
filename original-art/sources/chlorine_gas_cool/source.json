@@ -1,95 +1,95 @@
 {
   "id": "chlorine_gas_cool",
   "source": "generated/chlorine_gas_cool.png",
-  "source_sha256": "692a5081ad2ee45ccc78df6b690192aa3a7bee9b324721d0b9fc0f5244facf44",
-  "authoring_sha256": "384cf358d8f9c06ec776cd70562ad6d5377b09f94485ca772eee33ec661340bd",
-  "spec_sha256": "79928683be1ec064e7cb0fca36de89544ce23399b72f9f9d3f846aa30a299134",
+  "source_sha256": "1b8e888ec08a2ac0f5442a0d3383039a7af8d7e18a3292323362fc25ffcacf07",
+  "authoring_sha256": "7bee9f0c23b727cfd3796e5308aeb4eeb6ecd9399c44496f0830327b8d11f9a7",
+  "spec_sha256": "afec0a9c3a557a5a6cd37da0844c769dc85423b4e6751f66121614c355178224",
   "authoring": "independent original motion; transparent sprite extraction only",
   "sheet_size": [
     1254,
     1254
   ],
   "separators": [
-    780,
-    639,
-    904
+    818,
+    646,
+    877
   ],
   "parts": {
     "body": {
       "crop": [
         0,
-        37,
-        774,
+        0,
+        818,
         1254
       ],
       "size": [
-        774,
-        1217
+        818,
+        1254
       ],
       "content_bbox": [
-        168,
-        153,
-        733,
-        1066
+        175,
+        203,
+        701,
+        1112
       ],
-      "sha256": "40b18fa392800116fbb9058817e102af505cba68e070a284c01793e147468cba"
+      "sha256": "1730ffdf3937323e541aa30823d31a565c8562389483c07c9b796fd318524597"
     },
     "plume": {
       "crop": [
-        787,
-        35,
-        1240,
-        635
+        819,
+        55,
+        1248,
+        646
       ],
       "size": [
-        453,
-        600
+        429,
+        591
       ],
       "content_bbox": [
-        125,
-        60,
-        337,
-        595
+        81,
+        17,
+        340,
+        588
       ],
-      "sha256": "1db6dbe51d08d53ed79acce967d1767ffbf802a25c2e723f5afcdef3a8390697"
+      "sha256": "24d3bdafba844b471d094e877f4aea138f54cf5b59d3b87dd211c19ef1a6ee7e"
     },
     "particle": {
       "crop": [
-        797,
-        644,
-        1234,
-        900
+        819,
+        647,
+        1238,
+        868
       ],
       "size": [
-        437,
-        256
+        419,
+        221
       ],
       "content_bbox": [
-        190,
-        71,
-        268,
+        152,
+        66,
+        249,
         174
       ],
-      "sha256": "cae7844ef85b2104471afe51e9097b33ddecde3b16f1ae50c217638dbd8ff5b8"
+      "sha256": "3e8ad39e047f2b9902ea88c4d004ecd8a384878142364b3ff2ce8e5ef8265391"
     },
     "marker": {
       "crop": [
-        805,
-        908,
-        1192,
-        1188
+        837,
+        887,
+        1240,
+        1230
       ],
       "size": [
-        387,
-        280
+        403,
+        343
       ],
       "content_bbox": [
-        135,
-        3,
-        324,
-        239
+        10,
+        6,
+        329,
+        274
       ],
-      "sha256": "640bb0a0d39bd7b29146d94ce8a76aa1576610e057c5cdb8cd8048abd15cd50a"
+      "sha256": "a5d9fb2a8f3568d2d1709087c6452c9a8658b621c23089809a9d41eaf1e072a7"
     }
   },
   "visible_alpha_preserved": true

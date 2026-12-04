@@ -127,7 +127,9 @@ class PayloadTests(unittest.TestCase):
         asset = self.manifest["sets"][0]["asset_name"]
         for relative in (
                 f"build/prototypes/v2/build/runtime/anim/assets/{asset}/{asset}.png",
+                f"build/prototypes/v3/build/runtime/anim/assets/{asset}/{asset}.png",
                 f"revisions/v2/generated/{asset}.png",
+                f"revisions/v3/generated/{asset}.png",
                 f"previews/{asset}/native-comparison.png"):
             candidate = self.art / relative
             candidate.parent.mkdir(parents=True, exist_ok=True)
@@ -184,6 +186,32 @@ class PayloadTests(unittest.TestCase):
         _, parent = self.add_reviewed_refinement()
         parent.write_bytes(b"unreviewed replacement input")
         self.assert_refused_without_output("Refinement input source hash changed")
+
+    def test_updated_secondary_reference_requires_fresh_validation(self):
+        entry = self.provenance["sets"][0]
+        references = []
+        for role in ("silhouette", "style"):
+            relative = "generated/reference-" + role + ".png"
+            source = self.art / relative
+            source.write_bytes(("reviewed " + role + " input").encode())
+            references.append(dict(path=relative, sha256=BUILDER.sha256(source), role=role))
+        entry["reference_sources"] = references
+        self.save_provenance()
+        provenance = self.inspect_provenance(self.art, self.manifest["sets"][0])
+        self.assertTrue(provenance["verified"], provenance["error"])
+        self.validation["sets"][0]["provenance_sha256"] = provenance["sha256"]
+        self.save_metadata()
+        self.build("valid-multiple-reference-payload")
+
+        # A newly reviewed second input is individually valid, but cannot reuse
+        # the previous complete animation validation for its old input chain.
+        source = self.art / references[1]["path"]
+        source.write_bytes(b"new reviewed style input")
+        references[1]["sha256"] = BUILDER.sha256(source)
+        self.save_provenance()
+        changed = self.inspect_provenance(self.art, self.manifest["sets"][0])
+        self.assertTrue(changed["verified"], changed["error"])
+        self.assert_refused_without_output("provenance changed after validation")
 
     def test_missing_original_does_not_leave_partial_payload(self):
         self.manifest["sets"].pop()

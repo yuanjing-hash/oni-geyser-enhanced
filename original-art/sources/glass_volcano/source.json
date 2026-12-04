@@ -1,95 +1,95 @@
 {
   "id": "glass_volcano",
   "source": "generated/glass_volcano.png",
-  "source_sha256": "efa5b1d78f32444a140a5da6338f474a1c0c5a870eb6ba70c56ed6e44ee8ce24",
-  "authoring_sha256": "384cf358d8f9c06ec776cd70562ad6d5377b09f94485ca772eee33ec661340bd",
-  "spec_sha256": "23f1a5f923536237298541b2462f7e8450cb5436adbc4243b0af6d4ef00ad6c4",
+  "source_sha256": "9e52d28b17a00d2ea168394d41fcb80178d59b0c484547404f8d5852f5fe7fd6",
+  "authoring_sha256": "7bee9f0c23b727cfd3796e5308aeb4eeb6ecd9399c44496f0830327b8d11f9a7",
+  "spec_sha256": "53cbd1b3a64d7ab3d45a7c25091e7bf852ab073e6149c4d500ac3ac53a6a74ca",
   "authoring": "independent original motion; transparent sprite extraction only",
   "sheet_size": [
     1254,
     1254
   ],
   "separators": [
-    786,
-    645,
-    896
+    784,
+    673,
+    886
   ],
   "parts": {
     "body": {
       "crop": [
         0,
-        31,
-        786,
-        1230
+        21,
+        784,
+        1254
       ],
       "size": [
-        786,
-        1199
+        784,
+        1233
       ],
       "content_bbox": [
-        115,
-        249,
-        779,
-        1012
+        93,
+        251,
+        770,
+        1039
       ],
-      "sha256": "a449c341110a37959d0f873f1cd86a2f3001ba485f2a29e9536892ceb5c65898"
+      "sha256": "1ab2fe74f7bb4a8fcd638cde86d17079c39d07e9a8ea60af61bce31c3d84c525"
     },
     "plume": {
       "crop": [
-        787,
-        102,
-        1216,
-        641
+        785,
+        21,
+        1234,
+        673
       ],
       "size": [
-        429,
-        539
+        449,
+        652
       ],
       "content_bbox": [
-        151,
-        2,
-        319,
-        535
+        137,
+        43,
+        354,
+        644
       ],
-      "sha256": "476657a4e0c2e27cd95a8d916e18e9171a85110ebc6eca512c68cb485e2a5917"
+      "sha256": "801edce7bb4964c35aa7ac40b680925bba88d726a88242a4b0918416b395952b"
     },
     "particle": {
       "crop": [
         787,
-        650,
+        674,
         1218,
-        886
+        874
       ],
       "size": [
         431,
-        236
+        200
       ],
       "content_bbox": [
-        196,
-        80,
-        263,
-        163
+        164,
+        38,
+        241,
+        143
       ],
-      "sha256": "b0a22c30e99348945ee3c0067736cddbab3027527bddc99de74595f0ce64b8b9"
+      "sha256": "d7f00d06af1655023d6765987c836839a9aafdcc95945f3f6dc8b06ecb4e5a5b"
     },
     "marker": {
       "crop": [
-        803,
-        907,
-        1240,
-        1136
+        819,
+        898,
+        1170,
+        1254
       ],
       "size": [
-        437,
-        229
+        351,
+        356
       ],
       "content_bbox": [
-        152,
-        2,
-        312,
-        222
+        35,
+        3,
+        337,
+        257
       ],
-      "sha256": "ec68680685dcaa4d5e4205afe0e6144fe469081ea006e23802f5da4d315719c9"
+      "sha256": "9838d002d68dd27105a5e0b52ff4158a0feae31a43cc6adc4208b4db4eb2bb58"
     }
   },
   "visible_alpha_preserved": true

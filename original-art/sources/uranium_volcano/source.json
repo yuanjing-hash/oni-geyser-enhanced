@@ -1,95 +1,95 @@
 {
   "id": "uranium_volcano",
   "source": "generated/uranium_volcano.png",
-  "source_sha256": "0d87159c149e110790dfd03ad0403f9cf151ad026d2262b01fa44c15714312a0",
-  "authoring_sha256": "384cf358d8f9c06ec776cd70562ad6d5377b09f94485ca772eee33ec661340bd",
-  "spec_sha256": "65fac2233ac6a1c0a7ad1639e38273d57121d7dd91aa00bad0736de3d055b87c",
+  "source_sha256": "6eec8e2d401e979842d0605ed2380ab5e42000a7484240ee62c7b949034e5671",
+  "authoring_sha256": "7bee9f0c23b727cfd3796e5308aeb4eeb6ecd9399c44496f0830327b8d11f9a7",
+  "spec_sha256": "289ba9cd2dbe49451a9f1b702ab944abe9e4efcaca0832f3fff063378dac9212",
   "authoring": "independent original motion; transparent sprite extraction only",
   "sheet_size": [
     1254,
     1254
   ],
   "separators": [
-    802,
-    658,
-    902
+    786,
+    673,
+    894
   ],
   "parts": {
     "body": {
       "crop": [
         0,
-        20,
-        802,
-        1212
+        23,
+        786,
+        1254
       ],
       "size": [
-        802,
-        1192
+        786,
+        1231
       ],
       "content_bbox": [
-        119,
-        261,
-        780,
-        1023
+        91,
+        250,
+        772,
+        1038
       ],
-      "sha256": "61949210282baaedbd7b48899deac4fe436c33942982b2762d3641d623fa8fe9"
+      "sha256": "d70bcf513ab5b4a98ecb20ecac6d622d5ffe8b64c2ede8b814ac7f7e225ed61d"
     },
     "plume": {
       "crop": [
-        803,
-        39,
-        1240,
-        636
+        787,
+        13,
+        1253,
+        673
       ],
       "size": [
-        437,
-        597
+        466,
+        660
       ],
       "content_bbox": [
-        139,
-        66,
-        302,
-        595
+        137,
+        51,
+        352,
+        653
       ],
-      "sha256": "e0ec307a8b3fc63e69ef759454cff03ebef7e69797610d639114e2f2ec9e62d6"
+      "sha256": "e77d1e6870a63923a4a327f14105d11dda7f78182c5e3eeb4d6f8faf3474d5c4"
     },
     "particle": {
       "crop": [
-        812,
-        680,
-        1053,
-        901
+        787,
+        674,
+        1222,
+        892
       ],
       "size": [
-        241,
-        221
+        435,
+        218
       ],
       "content_bbox": [
-        172,
-        48,
-        238,
-        134
+        167,
+        40,
+        240,
+        142
       ],
-      "sha256": "adae3f7ff187d156eba8dcd1f25ee3b740010381daf05385a496cc0f39132103"
+      "sha256": "adfbdc6a912e3e58c831e5f51c811d23d2494d4d6d1f0bf321a5346fb412ef2b"
     },
     "marker": {
       "crop": [
-        805,
-        903,
-        1117,
-        1206
+        789,
+        897,
+        1222,
+        1254
       ],
       "size": [
-        312,
-        303
+        433,
+        357
       ],
       "content_bbox": [
-        151,
-        6,
-        309,
-        226
+        65,
+        2,
+        369,
+        259
       ],
-      "sha256": "d5c01babdb3d2d4270767f89b24af4bf3492c578b2eeaa37191d340395b0c237"
+      "sha256": "9d5b8bf0c84237ca2fc4bd22c1ebcb3de070f5d8bfa9c19e8b272f29eb87c364"
     }
   },
   "visible_alpha_preserved": true

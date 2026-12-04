@@ -8,4 +8,7 @@
 *.scml text eol=lf
 *.png binary
 *.bytes binary
+# Generation prompts are hashed as exact bytes by provenance verification.
+# Preserve their reviewed bytes when cloning with Windows core.autocrlf=true.
+original-art/**/prompts/*.txt -text
 config/upstream/** -text -whitespace

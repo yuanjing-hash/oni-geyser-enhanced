@@ -1,95 +1,95 @@
 {
   "id": "molten_glass",
   "source": "generated/molten_glass.png",
-  "source_sha256": "5e3d4232cb20166da813464079d037ef26a28347238276ffc1dee0043b86e1d7",
-  "authoring_sha256": "384cf358d8f9c06ec776cd70562ad6d5377b09f94485ca772eee33ec661340bd",
-  "spec_sha256": "36e78084769d7a794b3d0197b9901bf80e82d201e9c8b2d24f2356ee98963053",
+  "source_sha256": "f53a466af48f5746dc8a538d2e0583c63370c9ce2dd3a022180ca6f4c671625b",
+  "authoring_sha256": "7bee9f0c23b727cfd3796e5308aeb4eeb6ecd9399c44496f0830327b8d11f9a7",
+  "spec_sha256": "2f9c5466a0ff60c59f44bd11b054e1ae7520ee199a83c1e6d99e83e47d9c783e",
   "authoring": "independent original motion; transparent sprite extraction only",
   "sheet_size": [
     1254,
     1254
   ],
   "separators": [
-    782,
-    645,
-    889
+    784,
+    673,
+    890
   ],
   "parts": {
     "body": {
       "crop": [
         0,
-        31,
-        782,
-        1238
+        23,
+        784,
+        1254
       ],
       "size": [
-        782,
-        1207
+        784,
+        1231
       ],
       "content_bbox": [
-        117,
-        250,
-        758,
-        1011
+        92,
+        248,
+        768,
+        1037
       ],
-      "sha256": "faf85773e3572285bbb664f07d421890f2cacd4275030bfc0094ca876b2a931f"
+      "sha256": "cb8825c2caae825a62fee03a79fd20cfec975a04e00b34496264c1634ce60465"
     },
     "plume": {
       "crop": [
-        783,
-        16,
+        787,
+        29,
         1240,
-        634
+        673
       ],
       "size": [
-        457,
-        618
+        453,
+        644
       ],
       "content_bbox": [
-        158,
-        88,
-        324,
-        615
+        130,
+        33,
+        358,
+        632
       ],
-      "sha256": "c8e614d2fe20bd34f6961b4dbd49fbff969d2595b4ceb71319e7599553020557"
+      "sha256": "596a71bfb7339dfe066cb814e81f0720070ac87b5ad2902f485240f5c375f4b7"
     },
     "particle": {
       "crop": [
-        799,
-        656,
-        1186,
-        872
+        785,
+        674,
+        1216,
+        882
       ],
       "size": [
-        387,
-        216
+        431,
+        208
       ],
       "content_bbox": [
-        186,
-        73,
-        252,
-        156
+        167,
+        38,
+        242,
+        143
       ],
-      "sha256": "2e15d6bb4aed2ea1cd3bbd0e1bd87890dcdc953b463a59d4f1878544c668b8b0"
+      "sha256": "5d77e2010c7585c84c16257082e41a85188f0b8afa26f36330da6d865e8bb044"
     },
     "marker": {
       "crop": [
-        783,
-        906,
-        1176,
-        1134
+        849,
+        898,
+        1188,
+        1238
       ],
       "size": [
-        393,
-        228
+        339,
+        340
       ],
       "content_bbox": [
-        172,
+        6,
         3,
-        331,
-        224
+        308,
+        257
       ],
-      "sha256": "982bfb61dc4b15605785a3f50353d0fdd14e9efbf33eac6cb36c6a3652c98631"
+      "sha256": "98b15311390f60b8f32054bc0e2df67ad9d754290c66a6008b9f58e5ff5abefe"
     }
   },
   "visible_alpha_preserved": true

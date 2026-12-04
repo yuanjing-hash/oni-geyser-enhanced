@@ -1,95 +1,98 @@
 {
   "id": "sucrose_spring",
   "source": "generated/sucrose_spring.png",
-  "source_sha256": "a5fa54e6ed53bde1c5b91971797976897e9d3d7b8727dc35c19e81387f0c331c",
-  "authoring_sha256": "384cf358d8f9c06ec776cd70562ad6d5377b09f94485ca772eee33ec661340bd",
-  "spec_sha256": "60a630c0c968b2a4a743e57505f127ea17c19672caa8a274063c048e3e0ff846",
+  "source_sha256": "bbedfaa05e0a568e3617459684c7376917347fd6dfa7da83748f8eba199b4f00",
+  "authoring_sha256": "7bee9f0c23b727cfd3796e5308aeb4eeb6ecd9399c44496f0830327b8d11f9a7",
+  "spec_sha256": "9c94c9b5b899ef61f9cc30875c1bc1e42dd02669ba53fc11bbb423609cd9a1d9",
   "authoring": "independent original motion; transparent sprite extraction only",
   "sheet_size": [
     1254,
     1254
   ],
   "separators": [
-    820,
-    640,
-    867
+    {
+      "kind": "faint-alpha-seam",
+      "coordinate": 845
+    },
+    695,
+    865
   ],
   "parts": {
     "body": {
       "crop": [
-        23,
-        39,
-        820,
+        0,
+        22,
+        845,
         1254
       ],
       "size": [
-        797,
-        1215
+        845,
+        1232
       ],
       "content_bbox": [
-        74,
-        387,
-        793,
-        823
+        55,
+        396,
+        840,
+        869
       ],
-      "sha256": "c5c27fbe5d04a7ed4a4d645d053231f6674e3251d7f21c2d2b4471fdffcef21a"
+      "sha256": "aa2c293654fecea163c79fc80434d84b361212fb189f58b2ab7e6b1dc7e32bc7"
     },
     "plume": {
       "crop": [
-        821,
-        69,
-        1230,
-        633
+        920,
+        63,
+        1228,
+        685
       ],
       "size": [
-        409,
-        564
+        308,
+        622
       ],
       "content_bbox": [
-        119,
-        36,
-        295,
-        562
+        5,
+        3,
+        228,
+        617
       ],
-      "sha256": "3ed33ccc3e2429c8b75bcd4b7ea3681977109b0d67d45a4523827b7c00dcc936"
+      "sha256": "e11163d4edc27d9a6b3df60e64dfa8080c096c0efbdef410b6f232a3e537eddf"
     },
     "particle": {
       "crop": [
-        927,
-        648,
-        1190,
-        834
+        963,
+        706,
+        1232,
+        836
       ],
       "size": [
-        263,
-        186
+        269,
+        130
       ],
       "content_bbox": [
-        61,
-        72,
-        120,
-        158
+        3,
+        11,
+        69,
+        118
       ],
-      "sha256": "5eee40d23ffd49d37e2d078c928a34b89bdd8534f16393a5be3bc10062129643"
+      "sha256": "b206a18c9fe41aa0c985cdd65a1e1c04a0679083a11413ad9f14c2a0ca965ef8"
     },
     "marker": {
       "crop": [
-        829,
-        900,
-        1124,
-        1230
+        845,
+        894,
+        1222,
+        1189
       ],
       "size": [
-        295,
-        330
+        377,
+        295
       ],
       "content_bbox": [
-        119,
-        2,
-        291,
-        234
+        5,
+        3,
+        316,
+        258
       ],
-      "sha256": "c2114be865e36e3c321a6cde1908135d745e4bcd140e4016ca292b834218c7eb"
+      "sha256": "9eeef041e65e94f2c1b3bf1e8582dea44782570fa708993f63ba9174d08d822a"
     }
   },
   "visible_alpha_preserved": true

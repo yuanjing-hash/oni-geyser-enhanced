@@ -41,7 +41,7 @@
       1
     ],
     "visual_outlet": "Per-type visual alignment only; must be finite and within footprint; does not change simulation",
-    "visual_revision": "V2 side-view native-scale silhouettes; all 25 sources reviewed and promoted to canonical"
+    "visual_revision": "V3 polished style approved by user; all25 original sets reviewed and promoted for candidate preparation; installation remains pending explicit user choice"
   },
   "sets": [
     {
@@ -54,8 +54,8 @@
       "asset_name": "oni_original_chlorine_gas_cool",
       "source": "generated/chlorine_gas_cool.png",
       "visual_outlet": [
-        0.1405,
-        3.2722
+        -0.0287,
+        3.5088
       ],
       "visual_body": {
         "max_size": [
@@ -76,8 +76,8 @@
         ]
       },
       "visual_tracker": [
-        0.45,
-        1.579250030517578
+        1.0,
+        1.05
       ],
       "native_body_reference": {
         "animation": "geyser_gas_steam",
@@ -88,9 +88,15 @@
           4.028219056129456
         ]
       },
+      "visual_marker": {
+        "max_size": [
+          1.4,
+          1.2
+        ]
+      },
       "source_mouth_pixel": [
-        482,
-        286
+        432,
+        302
       ]
     },
     {
@@ -103,8 +109,8 @@
       "asset_name": "oni_original_glass_volcano",
       "source": "generated/glass_volcano.png",
       "visual_outlet": [
-        0.2985,
-        2.6299
+        0.3968,
+        2.5422
       ],
       "visual_body": {
         "max_size": [
@@ -125,8 +131,8 @@
         ]
       },
       "visual_tracker": [
-        0.9219999694824219,
-        1.059000015258789
+        1.02,
+        0.85
       ],
       "native_body_reference": {
         "animation": "geyser_molten_iron",
@@ -137,9 +143,15 @@
           3.0468665550077283
         ]
       },
+      "visual_marker": {
+        "max_size": [
+          1.4,
+          1.2
+        ]
+      },
       "source_mouth_pixel": [
-        510,
-        368
+        518,
+        382
       ]
     },
     {
@@ -152,8 +164,8 @@
       "asset_name": "oni_original_lead_volcano",
       "source": "generated/lead_volcano.png",
       "visual_outlet": [
-        0.354,
-        2.5985
+        0.4124,
+        2.5429
       ],
       "visual_body": {
         "max_size": [
@@ -174,8 +186,8 @@
         ]
       },
       "visual_tracker": [
-        0.9219999694824219,
-        1.059000015258789
+        1.02,
+        0.85
       ],
       "native_body_reference": {
         "animation": "geyser_molten_iron",
@@ -186,9 +198,15 @@
           3.0468665550077283
         ]
       },
+      "visual_marker": {
+        "max_size": [
+          1.4,
+          1.2
+        ]
+      },
       "source_mouth_pixel": [
-        522,
-        369
+        520,
+        382
       ]
     },
     {
@@ -201,8 +219,8 @@
       "asset_name": "oni_original_salt_volcano",
       "source": "generated/salt_volcano.png",
       "visual_outlet": [
-        0.3162,
-        2.608
+        0.4062,
+        2.5265
       ],
       "visual_body": {
         "max_size": [
@@ -223,8 +241,8 @@
         ]
       },
       "visual_tracker": [
-        0.9219999694824219,
-        1.059000015258789
+        1.02,
+        0.85
       ],
       "native_body_reference": {
         "animation": "geyser_molten_iron",
@@ -235,9 +253,15 @@
           3.0468665550077283
         ]
       },
+      "visual_marker": {
+        "max_size": [
+          1.4,
+          1.2
+        ]
+      },
       "source_mouth_pixel": [
-        510,
-        368
+        521,
+        383
       ]
     },
     {
@@ -250,8 +274,8 @@
       "asset_name": "oni_original_carbon_volcano",
       "source": "generated/carbon_volcano.png",
       "visual_outlet": [
-        0.3265,
-        2.6163
+        0.3898,
+        2.5317
       ],
       "visual_body": {
         "max_size": [
@@ -272,8 +296,8 @@
         ]
       },
       "visual_tracker": [
-        0.9219999694824219,
-        1.059000015258789
+        1.02,
+        0.85
       ],
       "native_body_reference": {
         "animation": "geyser_molten_iron",
@@ -284,9 +308,15 @@
           3.0468665550077283
         ]
       },
+      "visual_marker": {
+        "max_size": [
+          1.4,
+          1.2
+        ]
+      },
       "source_mouth_pixel": [
-        516,
-        370
+        517,
+        383
       ]
     },
     {
@@ -299,8 +329,8 @@
       "asset_name": "oni_original_steel_volcano",
       "source": "generated/steel_volcano.png",
       "visual_outlet": [
-        0.3601,
-        2.5698
+        0.3958,
+        2.5343
       ],
       "visual_body": {
         "max_size": [
@@ -321,8 +351,8 @@
         ]
       },
       "visual_tracker": [
-        0.9219999694824219,
-        1.059000015258789
+        1.02,
+        0.85
       ],
       "native_body_reference": {
         "animation": "geyser_molten_iron",
@@ -333,9 +363,15 @@
           3.0468665550077283
         ]
       },
+      "visual_marker": {
+        "max_size": [
+          1.4,
+          1.2
+        ]
+      },
       "source_mouth_pixel": [
-        515,
-        367
+        518,
+        382
       ]
     },
     {
@@ -348,8 +384,8 @@
       "asset_name": "oni_original_iridium_volcano",
       "source": "generated/iridium_volcano.png",
       "visual_outlet": [
-        0.3345,
-        2.6199
+        0.3999,
+        2.5396
       ],
       "visual_body": {
         "max_size": [
@@ -370,8 +406,8 @@
         ]
       },
       "visual_tracker": [
-        0.9219999694824219,
-        1.059000015258789
+        1.02,
+        0.85
       ],
       "native_body_reference": {
         "animation": "geyser_molten_iron",
@@ -382,9 +418,15 @@
           3.0468665550077283
         ]
       },
+      "visual_marker": {
+        "max_size": [
+          1.4,
+          1.2
+        ]
+      },
       "source_mouth_pixel": [
-        518,
-        369
+        520,
+        382
       ]
     },
     {
@@ -397,8 +439,8 @@
       "asset_name": "oni_original_zinc_volcano",
       "source": "generated/zinc_volcano.png",
       "visual_outlet": [
-        0.3269,
-        2.6204
+        0.4004,
+        2.5389
       ],
       "visual_body": {
         "max_size": [
@@ -419,8 +461,8 @@
         ]
       },
       "visual_tracker": [
-        0.9219999694824219,
-        1.059000015258789
+        1.02,
+        0.85
       ],
       "native_body_reference": {
         "animation": "geyser_molten_iron",
@@ -431,9 +473,15 @@
           3.0468665550077283
         ]
       },
+      "visual_marker": {
+        "max_size": [
+          1.4,
+          1.2
+        ]
+      },
       "source_mouth_pixel": [
-        516,
-        368
+        519,
+        382
       ]
     },
     {
@@ -446,8 +494,8 @@
       "asset_name": "oni_original_nickel_volcano",
       "source": "generated/nickel_volcano.png",
       "visual_outlet": [
-        0.345,
-        2.5743
+        0.4027,
+        2.5389
       ],
       "visual_body": {
         "max_size": [
@@ -468,8 +516,8 @@
         ]
       },
       "visual_tracker": [
-        0.9219999694824219,
-        1.059000015258789
+        1.02,
+        0.85
       ],
       "native_body_reference": {
         "animation": "geyser_molten_iron",
@@ -480,9 +528,15 @@
           3.0468665550077283
         ]
       },
+      "visual_marker": {
+        "max_size": [
+          1.4,
+          1.2
+        ]
+      },
       "source_mouth_pixel": [
-        518,
-        374
+        520,
+        382
       ]
     },
     {
@@ -495,8 +549,8 @@
       "asset_name": "oni_original_phosphorus_spring",
       "source": "generated/phosphorus_spring.png",
       "visual_outlet": [
-        0.1324,
-        1.195
+        0.1256,
+        1.2032
       ],
       "visual_body": {
         "max_size": [
@@ -517,8 +571,8 @@
         ]
       },
       "visual_tracker": [
-        0.5420000076293946,
-        0.8590000152587891
+        1.4,
+        0.05
       ],
       "native_body_reference": {
         "animation": "geyser_liquid_water_hot",
@@ -529,9 +583,15 @@
           1.6958202362060548
         ]
       },
+      "visual_marker": {
+        "max_size": [
+          1.4,
+          1.2
+        ]
+      },
       "source_mouth_pixel": [
-        479,
-        503
+        470,
+        505
       ]
     },
     {
@@ -544,8 +604,8 @@
       "asset_name": "oni_original_sucrose_spring",
       "source": "generated/sucrose_spring.png",
       "visual_outlet": [
-        0.068,
-        1.2285
+        0.1221,
+        1.2116
       ],
       "visual_body": {
         "max_size": [
@@ -566,8 +626,8 @@
         ]
       },
       "visual_tracker": [
-        0.5420000076293946,
-        0.8590000152587891
+        1.4,
+        0.05
       ],
       "native_body_reference": {
         "animation": "geyser_liquid_water_hot",
@@ -578,8 +638,14 @@
           1.6958202362060548
         ]
       },
+      "visual_marker": {
+        "max_size": [
+          1.4,
+          1.2
+        ]
+      },
       "source_mouth_pixel": [
-        468,
+        470,
         505
       ]
     },
@@ -593,8 +659,8 @@
       "asset_name": "oni_original_super_coolant_spring",
       "source": "generated/super_coolant_spring.png",
       "visual_outlet": [
-        0.0944,
-        1.2587
+        0.117,
+        1.2061
       ],
       "visual_body": {
         "max_size": [
@@ -615,8 +681,8 @@
         ]
       },
       "visual_tracker": [
-        0.5420000076293946,
-        0.8590000152587891
+        1.4,
+        0.05
       ],
       "native_body_reference": {
         "animation": "geyser_liquid_water_hot",
@@ -627,9 +693,15 @@
           1.6958202362060548
         ]
       },
+      "visual_marker": {
+        "max_size": [
+          1.4,
+          1.2
+        ]
+      },
       "source_mouth_pixel": [
-        473,
-        500
+        470,
+        505
       ]
     },
     {
@@ -642,8 +714,8 @@
       "asset_name": "oni_original_room_temp_water_spring",
       "source": "generated/room_temp_water_spring.png",
       "visual_outlet": [
-        0.08,
-        1.28
+        0.1173,
+        1.2169
       ],
       "visual_body": {
         "max_size": [
@@ -664,8 +736,8 @@
         ]
       },
       "visual_tracker": [
-        0.5420000076293946,
-        0.8590000152587891
+        1.4,
+        0.05
       ],
       "native_body_reference": {
         "animation": "geyser_liquid_water_hot",
@@ -675,7 +747,17 @@
           2.1045356139540674,
           1.6958202362060548
         ]
-      }
+      },
+      "visual_marker": {
+        "max_size": [
+          1.4,
+          1.2
+        ]
+      },
+      "source_mouth_pixel": [
+        470,
+        505
+      ]
     },
     {
       "id": "liquid_methane_spring",
@@ -687,8 +769,8 @@
       "asset_name": "oni_original_liquid_methane_spring",
       "source": "generated/liquid_methane_spring.png",
       "visual_outlet": [
-        0.0472,
-        1.1879
+        0.1144,
+        1.1924
       ],
       "visual_body": {
         "max_size": [
@@ -709,8 +791,8 @@
         ]
       },
       "visual_tracker": [
-        0.5420000076293946,
-        0.8590000152587891
+        1.4,
+        0.05
       ],
       "native_body_reference": {
         "animation": "geyser_liquid_water_hot",
@@ -721,9 +803,15 @@
           1.6958202362060548
         ]
       },
+      "visual_marker": {
+        "max_size": [
+          1.4,
+          1.2
+        ]
+      },
       "source_mouth_pixel": [
-        466,
-        510
+        470,
+        507
       ]
     },
     {
@@ -736,8 +824,8 @@
       "asset_name": "oni_original_sour_gas_vent",
       "source": "generated/sour_gas_vent.png",
       "visual_outlet": [
-        -0.0587,
-        3.2682
+        -0.0403,
+        3.4675
       ],
       "visual_body": {
         "max_size": [
@@ -758,8 +846,8 @@
         ]
       },
       "visual_tracker": [
-        0.7619999694824219,
-        1.579250030517578
+        1.0,
+        1.05
       ],
       "native_body_reference": {
         "animation": "geyser_gas_steam",
@@ -770,9 +858,15 @@
           4.028219056129456
         ]
       },
+      "visual_marker": {
+        "max_size": [
+          1.4,
+          1.2
+        ]
+      },
       "source_mouth_pixel": [
-        441,
-        300
+        430,
+        302
       ]
     },
     {
@@ -785,8 +879,8 @@
       "asset_name": "oni_original_room_temp_salt_water_spring",
       "source": "generated/room_temp_salt_water_spring.png",
       "visual_outlet": [
-        -0.0234,
-        1.1929
+        0.1256,
+        1.2032
       ],
       "visual_body": {
         "max_size": [
@@ -807,8 +901,8 @@
         ]
       },
       "visual_tracker": [
-        0.5420000076293946,
-        0.8590000152587891
+        1.4,
+        0.05
       ],
       "native_body_reference": {
         "animation": "geyser_liquid_water_hot",
@@ -819,9 +913,15 @@
           1.6958202362060548
         ]
       },
+      "visual_marker": {
+        "max_size": [
+          1.4,
+          1.2
+        ]
+      },
       "source_mouth_pixel": [
-        450,
-        510
+        470,
+        507
       ]
     },
     {
@@ -834,8 +934,8 @@
       "asset_name": "oni_original_room_temp_brine_spring",
       "source": "generated/room_temp_brine_spring.png",
       "visual_outlet": [
-        0.0294,
-        1.2528
+        0.1144,
+        1.2033
       ],
       "visual_body": {
         "max_size": [
@@ -856,8 +956,8 @@
         ]
       },
       "visual_tracker": [
-        0.5420000076293946,
-        0.8590000152587891
+        1.4,
+        0.05
       ],
       "native_body_reference": {
         "animation": "geyser_liquid_water_hot",
@@ -868,9 +968,15 @@
           1.6958202362060548
         ]
       },
+      "visual_marker": {
+        "max_size": [
+          1.4,
+          1.2
+        ]
+      },
       "source_mouth_pixel": [
-        463,
-        502
+        470,
+        506
       ]
     },
     {
@@ -883,8 +989,8 @@
       "asset_name": "oni_original_hot_ethanol_vent",
       "source": "generated/hot_ethanol_vent.png",
       "visual_outlet": [
-        -0.0538,
-        3.2647
+        -0.0311,
+        3.5015
       ],
       "visual_body": {
         "max_size": [
@@ -905,8 +1011,8 @@
         ]
       },
       "visual_tracker": [
-        0.7619999694824219,
-        1.579250030517578
+        1.0,
+        1.05
       ],
       "native_body_reference": {
         "animation": "geyser_gas_steam",
@@ -917,9 +1023,15 @@
           4.028219056129456
         ]
       },
+      "visual_marker": {
+        "max_size": [
+          1.4,
+          1.2
+        ]
+      },
       "source_mouth_pixel": [
-        441,
-        290
+        432,
+        302
       ]
     },
     {
@@ -932,8 +1044,8 @@
       "asset_name": "oni_original_oxygen_vent",
       "source": "generated/oxygen_vent.png",
       "visual_outlet": [
-        -0.06,
-        3.26
+        -0.0263,
+        3.5015
       ],
       "visual_body": {
         "max_size": [
@@ -954,8 +1066,8 @@
         ]
       },
       "visual_tracker": [
-        0.7619999694824219,
-        1.579250030517578
+        1.0,
+        1.05
       ],
       "native_body_reference": {
         "animation": "geyser_gas_steam",
@@ -965,7 +1077,17 @@
           1.1791250476241113,
           4.028219056129456
         ]
-      }
+      },
+      "visual_marker": {
+        "max_size": [
+          1.4,
+          1.2
+        ]
+      },
+      "source_mouth_pixel": [
+        432,
+        302
+      ]
     },
     {
       "id": "sucrose_volcano",
@@ -977,8 +1099,8 @@
       "asset_name": "oni_original_sucrose_volcano",
       "source": "generated/sucrose_volcano.png",
       "visual_outlet": [
-        0.0359,
-        2.6261
+        0.3991,
+        2.5422
       ],
       "visual_body": {
         "max_size": [
@@ -999,8 +1121,8 @@
         ]
       },
       "visual_tracker": [
-        0.9219999694824219,
-        1.059000015258789
+        1.02,
+        0.85
       ],
       "native_body_reference": {
         "animation": "geyser_molten_iron",
@@ -1011,9 +1133,15 @@
           3.0468665550077283
         ]
       },
+      "visual_marker": {
+        "max_size": [
+          1.4,
+          1.2
+        ]
+      },
       "source_mouth_pixel": [
-        452,
-        373
+        518,
+        382
       ]
     },
     {
@@ -1026,8 +1154,8 @@
       "asset_name": "oni_original_uranium_volcano",
       "source": "generated/uranium_volcano.png",
       "visual_outlet": [
-        0.306,
-        2.6057
+        0.406,
+        2.5468
       ],
       "visual_body": {
         "max_size": [
@@ -1048,8 +1176,8 @@
         ]
       },
       "visual_tracker": [
-        0.9219999694824219,
-        1.059000015258789
+        1.02,
+        0.85
       ],
       "native_body_reference": {
         "animation": "geyser_molten_iron",
@@ -1060,9 +1188,15 @@
           3.0468665550077283
         ]
       },
+      "visual_marker": {
+        "max_size": [
+          1.4,
+          1.2
+        ]
+      },
       "source_mouth_pixel": [
-        514,
-        374
+        520,
+        382
       ]
     },
     {
@@ -1075,8 +1209,8 @@
       "asset_name": "oni_original_molten_steel",
       "source": "generated/molten_steel.png",
       "visual_outlet": [
-        0.29,
-        2.64
+        0.393,
+        2.5487
       ],
       "visual_body": {
         "max_size": [
@@ -1097,8 +1231,8 @@
         ]
       },
       "visual_tracker": [
-        0.9219999694824219,
-        1.059000015258789
+        1.02,
+        0.85
       ],
       "native_body_reference": {
         "animation": "geyser_molten_iron",
@@ -1108,7 +1242,17 @@
           1.8311875495314598,
           3.0468665550077283
         ]
-      }
+      },
+      "visual_marker": {
+        "max_size": [
+          1.4,
+          1.2
+        ]
+      },
+      "source_mouth_pixel": [
+        518,
+        382
+      ]
     },
     {
       "id": "molten_glass",
@@ -1120,8 +1264,8 @@
       "asset_name": "oni_original_molten_glass",
       "source": "generated/molten_glass.png",
       "visual_outlet": [
-        0.3302,
-        2.6193
+        0.4032,
+        2.5383
       ],
       "visual_body": {
         "max_size": [
@@ -1142,8 +1286,8 @@
         ]
       },
       "visual_tracker": [
-        0.9219999694824219,
-        1.059000015258789
+        1.02,
+        0.85
       ],
       "native_body_reference": {
         "animation": "geyser_molten_iron",
@@ -1154,9 +1298,15 @@
           3.0468665550077283
         ]
       },
+      "visual_marker": {
+        "max_size": [
+          1.4,
+          1.2
+        ]
+      },
       "source_mouth_pixel": [
-        507,
-        371
+        518,
+        382
       ]
     },
     {
@@ -1169,8 +1319,8 @@
       "asset_name": "oni_original_liquid_coolant",
       "source": "generated/liquid_coolant.png",
       "visual_outlet": [
-        0.1377,
-        1.2029
+        0.1224,
+        1.217
       ],
       "visual_body": {
         "max_size": [
@@ -1191,8 +1341,8 @@
         ]
       },
       "visual_tracker": [
-        0.5420000076293946,
-        0.8590000152587891
+        1.4,
+        0.05
       ],
       "native_body_reference": {
         "animation": "geyser_liquid_water_hot",
@@ -1203,9 +1353,15 @@
           1.6958202362060548
         ]
       },
+      "visual_marker": {
+        "max_size": [
+          1.4,
+          1.2
+        ]
+      },
       "source_mouth_pixel": [
-        482,
-        504
+        470,
+        505
       ]
     },
     {
@@ -1218,8 +1374,8 @@
       "asset_name": "oni_original_liquid_ethanol",
       "source": "generated/liquid_ethanol.png",
       "visual_outlet": [
-        0.0737,
-        1.2263
+        0.1118,
+        1.206
       ],
       "visual_body": {
         "max_size": [
@@ -1240,8 +1396,8 @@
         ]
       },
       "visual_tracker": [
-        0.5420000076293946,
-        0.8590000152587891
+        1.4,
+        0.05
       ],
       "native_body_reference": {
         "animation": "geyser_liquid_water_hot",
@@ -1252,9 +1408,15 @@
           1.6958202362060548
         ]
       },
+      "visual_marker": {
+        "max_size": [
+          1.4,
+          1.2
+        ]
+      },
       "source_mouth_pixel": [
-        468,
-        503
+        470,
+        505
       ]
     }
   ]
