@@ -1,0 +1,28 @@
+# Personal colony data, diagnostic captures and recovery copies
+/backup-*/
+/evidence/
+*.sav
+*.log
+*.zip
+
+# Reproducible build products and downloaded tools
+/patch/*.dll
+/patch/*.exe
+/patch/patched-methods.txt
+/patch/test-results/
+/original-art/tools/
+/original-art/build/
+/original-art/previews/
+__pycache__/
+*.pyc
+
+# Runtime payload is built from tracked sources and original artwork.
+# In particular, never commit the old third-party animation copies.
+/package/payload/
+/package/SHA256SUMS.txt
+/package/验证结果.txt
+
+# Machine-specific editor state
+.vs/
+.idea/
+*.user
