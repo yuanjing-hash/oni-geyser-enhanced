@@ -1,0 +1,350 @@
+#. CustomizeGeyser.LOCSTRINGS.ResetToCustomDefault_Title
+msgctxt "CustomizeGeyser.LOCSTRINGS.ResetToCustomDefault_Title"
+msgid "Reset: Custom Default"
+msgstr ""
+
+#. CustomizeGeyser.LOCSTRINGS.ResetToCustomDefault_ToolTip
+msgctxt "CustomizeGeyser.LOCSTRINGS.ResetToCustomDefault_ToolTip"
+msgid "Re-installs mod's default settings."
+msgstr ""
+
+#. CustomizeGeyser.LOCSTRINGS.ResetToAllOff_Title
+msgctxt "CustomizeGeyser.LOCSTRINGS.ResetToAllOff_Title"
+msgid "Reset: All Off"
+msgstr ""
+
+#. CustomizeGeyser.LOCSTRINGS.ResetToAllOff_ToolTip
+msgctxt "CustomizeGeyser.LOCSTRINGS.ResetToAllOff_ToolTip"
+msgid "Clears all geyser settings and turns off all options."
+msgstr ""
+
+#. CustomizeGeyser.LOCSTRINGS.PresetNoDormancy_Title
+msgctxt "CustomizeGeyser.LOCSTRINGS.PresetNoDormancy_Title"
+msgid "Preset: No Dormancy"
+msgstr ""
+
+#. CustomizeGeyser.LOCSTRINGS.PresetNoDormancy_ToolTip
+msgctxt "CustomizeGeyser.LOCSTRINGS.PresetNoDormancy_ToolTip"
+msgid "Adds all geysers with no dormancy period."
+msgstr ""
+
+#. CustomizeGeyser.LOCSTRINGS.PresetCopy_Title
+msgctxt "CustomizeGeyser.LOCSTRINGS.PresetCopy_Title"
+msgid "Preset: Copy"
+msgstr ""
+
+#. CustomizeGeyser.LOCSTRINGS.PresetCopy_ToolTip
+msgctxt "CustomizeGeyser.LOCSTRINGS.PresetCopy_ToolTip"
+msgid "Adds all geysers with all options copied from current game."
+msgstr ""
+
+#. CustomizeGeyser.LOCSTRINGS.EnableAllGeysers_Title
+msgctxt "CustomizeGeyser.LOCSTRINGS.EnableAllGeysers_Title"
+msgid "Preset: Enable All"
+msgstr ""
+
+#. CustomizeGeyser.LOCSTRINGS.EnableAllGeysers_ToolTip
+msgctxt "CustomizeGeyser.LOCSTRINGS.EnableAllGeysers_ToolTip"
+msgid "Enables all geyser types, even the overpowered ones. Doesn't affect existing saves and they are generally still rare."
+msgstr ""
+
+#. CustomizeGeyser.LOCSTRINGS.Enabled_Title
+msgctxt "CustomizeGeyser.LOCSTRINGS.Enabled_Title"
+msgid "Enable Mod"
+msgstr ""
+
+#. CustomizeGeyser.LOCSTRINGS.Enabled_ToolTip
+msgctxt "CustomizeGeyser.LOCSTRINGS.Enabled_ToolTip"
+msgid ""
+msgstr ""
+
+#. CustomizeGeyser.LOCSTRINGS.RandomizerEnabled_Title
+msgctxt "CustomizeGeyser.LOCSTRINGS.RandomizerEnabled_Title"
+msgid "Randomizer Enabled"
+msgstr ""
+
+#. CustomizeGeyser.LOCSTRINGS.RandomizerEnabled_ToolTip
+msgctxt "CustomizeGeyser.LOCSTRINGS.RandomizerEnabled_ToolTip"
+msgid "if set to false will disable all other randomize settings (geysers spawn like without the mod)"
+msgstr ""
+
+#. CustomizeGeyser.LOCSTRINGS.RandomizerUsesMapSeed_Title
+msgctxt "CustomizeGeyser.LOCSTRINGS.RandomizerUsesMapSeed_Title"
+msgid "Randomizer Uses Map Seed"
+msgstr ""
+
+#. CustomizeGeyser.LOCSTRINGS.RandomizerUsesMapSeed_ToolTip
+msgctxt "CustomizeGeyser.LOCSTRINGS.RandomizerUsesMapSeed_ToolTip"
+msgid "if set to true, the same geysers will spawn for a certain set of settings; you still get different results when you change the weights or add new geyser types; if set to false, reloading and rediscovery a geyser may reveal a different geyser"
+msgstr ""
+
+#. CustomizeGeyser.LOCSTRINGS.RandomizerRerollsCycleRate_Title
+msgctxt "CustomizeGeyser.LOCSTRINGS.RandomizerRerollsCycleRate_Title"
+msgid "Randomizer Rerolls Cycle Rate"
+msgstr ""
+
+#. CustomizeGeyser.LOCSTRINGS.RandomizerRerollsCycleRate_ToolTip
+msgctxt "CustomizeGeyser.LOCSTRINGS.RandomizerRerollsCycleRate_ToolTip"
+msgid "if set to true and RandomizerUsesMapSeed set to false will also change the percentage of cycle output; otherwise output stays consistent"
+msgstr ""
+
+#. CustomizeGeyser.LOCSTRINGS.RandomizerPopupGeyserDiscoveryInfo_Title
+msgctxt "CustomizeGeyser.LOCSTRINGS.RandomizerPopupGeyserDiscoveryInfo_Title"
+msgid "Randomizer Popup Geyser Discovery Info"
+msgstr ""
+
+#. CustomizeGeyser.LOCSTRINGS.RandomizerPopupGeyserDiscoveryInfo_ToolTip
+msgctxt "CustomizeGeyser.LOCSTRINGS.RandomizerPopupGeyserDiscoveryInfo_ToolTip"
+msgid "generates a popup whenever a geyser is discovered; useful for rerolling/testing Randomize settings do not affect pre-defined geysers, which are some steam, methane, and oil geysers"
+msgstr ""
+
+#. CustomizeGeyser.LOCSTRINGS.GeyserMorphEnabled_Title
+msgctxt "CustomizeGeyser.LOCSTRINGS.GeyserMorphEnabled_Title"
+msgid "Geyser Morph Enabled"
+msgstr ""
+
+#. CustomizeGeyser.LOCSTRINGS.GeyserMorphEnabled_ToolTip
+msgctxt "CustomizeGeyser.LOCSTRINGS.GeyserMorphEnabled_ToolTip"
+msgid "When enabled, shows two buttons in the geyser menu. The first will request a scientist dupe to work on it, the second will define which geyser it should be morphed into. Click the second button to cycle through the options."
+msgstr ""
+
+#. CustomizeGeyser.LOCSTRINGS.GeyserMorphWorktime_Title
+msgctxt "CustomizeGeyser.LOCSTRINGS.GeyserMorphWorktime_Title"
+msgid "Geyser Morph Worktime"
+msgstr ""
+
+#. CustomizeGeyser.LOCSTRINGS.GeyserMorphWorktime_ToolTip
+msgctxt "CustomizeGeyser.LOCSTRINGS.GeyserMorphWorktime_ToolTip"
+msgid "How long a scientist dupe will need to work on the geyser to morph it."
+msgstr ""
+
+#. CustomizeGeyser.LOCSTRINGS.GeyserTeleportEnabled_Title
+msgctxt "CustomizeGeyser.LOCSTRINGS.GeyserTeleportEnabled_Title"
+msgid "Geyser Teleport Enabled"
+msgstr ""
+
+#. CustomizeGeyser.LOCSTRINGS.GeyserTeleportEnabled_ToolTip
+msgctxt "CustomizeGeyser.LOCSTRINGS.GeyserTeleportEnabled_ToolTip"
+msgid "Teleport selected geyser to mouse cursor with DebugTeleport key (default: ALT+Q)"
+msgstr ""
+
+#. CustomizeGeyser.LOCSTRINGS.TuningEnabled_Title
+msgctxt "CustomizeGeyser.LOCSTRINGS.TuningEnabled_Title"
+msgid "Enable Tuning"
+msgstr ""
+
+#. CustomizeGeyser.LOCSTRINGS.TuningEnabled_ToolTip
+msgctxt "CustomizeGeyser.LOCSTRINGS.TuningEnabled_ToolTip"
+msgid "Whenever or not to patch Geotuner"
+msgstr ""
+
+#. CustomizeGeyser.LOCSTRINGS.Cancel_morphing
+msgctxt "CustomizeGeyser.LOCSTRINGS.Cancel_morphing"
+msgid "Cancel morphing"
+msgstr ""
+
+#. CustomizeGeyser.LOCSTRINGS.Cancel_morphing_tooltip
+msgctxt "CustomizeGeyser.LOCSTRINGS.Cancel_morphing_tooltip"
+msgid "Cancel this morphing order"
+msgstr ""
+
+#. CustomizeGeyser.LOCSTRINGS.Morph_into
+msgctxt "CustomizeGeyser.LOCSTRINGS.Morph_into"
+msgid "Morph geyser into:"
+msgstr ""
+
+#. CustomizeGeyser.LOCSTRINGS.Morph_into_tooltip
+msgctxt "CustomizeGeyser.LOCSTRINGS.Morph_into_tooltip"
+msgid "Morph geyser into another type"
+msgstr ""
+
+#. CustomizeGeyser.LOCSTRINGS.Next_geyser_tooltip
+msgctxt "CustomizeGeyser.LOCSTRINGS.Next_geyser_tooltip"
+msgid "Click for next geyser type"
+msgstr ""
+
+#. CustomizeGeyser.TAG.geyser_steam
+msgctxt "CustomizeGeyser.TAG.geyser_steam"
+msgid "geyser_steam"
+msgstr ""
+
+#. CustomizeGeyser.TAG.geyser_hot_steam
+msgctxt "CustomizeGeyser.TAG.geyser_hot_steam"
+msgid "geyser_hot_steam"
+msgstr ""
+
+#. CustomizeGeyser.TAG.geyser_hot_water
+msgctxt "CustomizeGeyser.TAG.geyser_hot_water"
+msgid "geyser_hot_water"
+msgstr ""
+
+#. CustomizeGeyser.TAG.geyser_slush_water
+msgctxt "CustomizeGeyser.TAG.geyser_slush_water"
+msgid "geyser_slush_water"
+msgstr ""
+
+#. CustomizeGeyser.TAG.geyser_filthy_water
+msgctxt "CustomizeGeyser.TAG.geyser_filthy_water"
+msgid "geyser_filthy_water"
+msgstr ""
+
+#. CustomizeGeyser.TAG.geyser_salt_water
+msgctxt "CustomizeGeyser.TAG.geyser_salt_water"
+msgid "geyser_salt_water"
+msgstr ""
+
+#. CustomizeGeyser.TAG.geyser_small_volcano
+msgctxt "CustomizeGeyser.TAG.geyser_small_volcano"
+msgid "geyser_small_volcano"
+msgstr ""
+
+#. CustomizeGeyser.TAG.geyser_big_volcano
+msgctxt "CustomizeGeyser.TAG.geyser_big_volcano"
+msgid "geyser_big_volcano"
+msgstr ""
+
+#. CustomizeGeyser.TAG.geyser_liquid_co2
+msgctxt "CustomizeGeyser.TAG.geyser_liquid_co2"
+msgid "geyser_liquid_co2"
+msgstr ""
+
+#. CustomizeGeyser.TAG.geyser_hot_co2
+msgctxt "CustomizeGeyser.TAG.geyser_hot_co2"
+msgid "geyser_hot_co2"
+msgstr ""
+
+#. CustomizeGeyser.TAG.geyser_hot_hydrogen
+msgctxt "CustomizeGeyser.TAG.geyser_hot_hydrogen"
+msgid "geyser_hot_hydrogen"
+msgstr ""
+
+#. CustomizeGeyser.TAG.geyser_hot_po2
+msgctxt "CustomizeGeyser.TAG.geyser_hot_po2"
+msgid "geyser_hot_po2"
+msgstr ""
+
+#. CustomizeGeyser.TAG.geyser_slimy_po2
+msgctxt "CustomizeGeyser.TAG.geyser_slimy_po2"
+msgid "geyser_slimy_po2"
+msgstr ""
+
+#. CustomizeGeyser.TAG.geyser_chlorine_gas
+msgctxt "CustomizeGeyser.TAG.geyser_chlorine_gas"
+msgid "geyser_chlorine_gas"
+msgstr ""
+
+#. CustomizeGeyser.TAG.geyser_methane
+msgctxt "CustomizeGeyser.TAG.geyser_methane"
+msgid "geyser_methane"
+msgstr ""
+
+#. CustomizeGeyser.TAG.geyser_molten_copper
+msgctxt "CustomizeGeyser.TAG.geyser_molten_copper"
+msgid "geyser_molten_copper"
+msgstr ""
+
+#. CustomizeGeyser.TAG.geyser_molten_iron
+msgctxt "CustomizeGeyser.TAG.geyser_molten_iron"
+msgid "geyser_molten_iron"
+msgstr ""
+
+#. CustomizeGeyser.TAG.geyser_molten_gold
+msgctxt "CustomizeGeyser.TAG.geyser_molten_gold"
+msgid "geyser_molten_gold"
+msgstr ""
+
+#. CustomizeGeyser.TAG.geyser_oil_drip
+msgctxt "CustomizeGeyser.TAG.geyser_oil_drip"
+msgid "geyser_oil_drip"
+msgstr ""
+
+#. CustomizeGeyser.TAG.geyser_slush_salt_water
+msgctxt "CustomizeGeyser.TAG.geyser_slush_salt_water"
+msgid "geyser_slush_salt_water"
+msgstr ""
+
+#. CustomizeGeyser.TAG.geyser_molten_aluminum
+msgctxt "CustomizeGeyser.TAG.geyser_molten_aluminum"
+msgid "geyser_molten_aluminum"
+msgstr ""
+
+#. CustomizeGeyser.TAG.geyser_molten_tungsten
+msgctxt "CustomizeGeyser.TAG.geyser_molten_tungsten"
+msgid "geyser_molten_tungsten"
+msgstr ""
+
+#. CustomizeGeyser.TAG.geyser_molten_niobium
+msgctxt "CustomizeGeyser.TAG.geyser_molten_niobium"
+msgid "geyser_molten_niobium"
+msgstr ""
+
+#. CustomizeGeyser.TAG.geyser_molten_cobalt
+msgctxt "CustomizeGeyser.TAG.geyser_molten_cobalt"
+msgid "geyser_molten_cobalt"
+msgstr ""
+
+#. CustomizeGeyser.TAG.geyser_liquid_sulfur
+msgctxt "CustomizeGeyser.TAG.geyser_liquid_sulfur"
+msgid "geyser_liquid_sulfur"
+msgstr ""
+
+#. CustomizeGeyser.TAG.geyser_molten_glass
+msgctxt "CustomizeGeyser.TAG.geyser_molten_glass"
+msgid "geyser_molten_glass"
+msgstr ""
+
+#. CustomizeGeyser.TAG.geyser_liquid_ethanol
+msgctxt "CustomizeGeyser.TAG.geyser_liquid_ethanol"
+msgid "geyser_liquid_ethanol"
+msgstr ""
+
+#. CustomizeGeyser.TAG.geyser_molten_steel
+msgctxt "CustomizeGeyser.TAG.geyser_molten_steel"
+msgid "geyser_molten_steel"
+msgstr ""
+
+#. CustomizeGeyser.TAG.geyser_liquid_coolant
+msgctxt "CustomizeGeyser.TAG.geyser_liquid_coolant"
+msgid "geyser_liquid_coolant"
+msgstr ""
+
+#. STRINGS.CREATURES.SPECIES.GEYSER.MOLTEN_STEEL.NAME
+msgctxt "STRINGS.CREATURES.SPECIES.GEYSER.MOLTEN_STEEL.NAME"
+msgid "Steel Volcano"
+msgstr ""
+
+#. STRINGS.CREATURES.SPECIES.GEYSER.MOLTEN_STEEL.DESC
+msgctxt "STRINGS.CREATURES.SPECIES.GEYSER.MOLTEN_STEEL.DESC"
+msgid "A large volcano that periodically erupts with molten <link=\"MOLTENSTEEL\">Steel</link>."
+msgstr ""
+
+#. STRINGS.CREATURES.SPECIES.GEYSER.MOLTEN_GLASS.NAME
+msgctxt "STRINGS.CREATURES.SPECIES.GEYSER.MOLTEN_GLASS.NAME"
+msgid "Glass Volcano"
+msgstr ""
+
+#. STRINGS.CREATURES.SPECIES.GEYSER.MOLTEN_GLASS.DESC
+msgctxt "STRINGS.CREATURES.SPECIES.GEYSER.MOLTEN_GLASS.DESC"
+msgid "A large volcano that periodically erupts with molten <link=\"MOLTENGLASS\">Glass</link>."
+msgstr ""
+
+#. STRINGS.CREATURES.SPECIES.GEYSER.LIQUID_COOLANT.NAME
+msgctxt "STRINGS.CREATURES.SPECIES.GEYSER.LIQUID_COOLANT.NAME"
+msgid "Super Coolant Geyser"
+msgstr ""
+
+#. STRINGS.CREATURES.SPECIES.GEYSER.LIQUID_COOLANT.DESC
+msgctxt "STRINGS.CREATURES.SPECIES.GEYSER.LIQUID_COOLANT.DESC"
+msgid "A highly pressurized geyser that periodically erupts with hot <link=\"SUPERCOOLANT\">Super Coolant</link>."
+msgstr ""
+
+#. STRINGS.CREATURES.SPECIES.GEYSER.LIQUID_ETHANOL.NAME
+msgctxt "STRINGS.CREATURES.SPECIES.GEYSER.LIQUID_ETHANOL.NAME"
+msgid "Ethanol Geyser"
+msgstr ""
+
+#. STRINGS.CREATURES.SPECIES.GEYSER.LIQUID_ETHANOL.DESC
+msgctxt "STRINGS.CREATURES.SPECIES.GEYSER.LIQUID_ETHANOL.DESC"
+msgid "A highly pressurized geyser that periodically erupts with boiling <link=\"ETHANOL\">Ethanol</link>."
+msgstr ""
+

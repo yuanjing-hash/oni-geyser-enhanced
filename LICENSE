@@ -1,0 +1,26 @@
+Licensing notice
+
+This project contains material from more than one source. This file does not
+relicense third-party code, artwork, or game resources.
+
+Customize Geyser by Truinto, including the modified upstream assembly and
+vendored documentation/translation files, retains its MIT NON-AI License.
+The complete copyright and permission notice is preserved verbatim in:
+
+    docs/licenses/CustomizeGeyser.LICENSE
+
+That license includes restrictions on training or improving machine learning
+algorithms and is not the standard MIT License. See the full text.
+
+The independently authored helper/build code, animation timelines, generated
+artwork, prompts and project documentation are identified in THIRD_PARTY_NOTICES.md
+and asset provenance records. No additional public license for those independent
+contributions is selected by this notice. The repository owner should choose and
+record the intended redistribution terms before publishing the new release.
+
+AI-assisted generation is disclosed as provenance; this notice does not assert
+exclusive copyright in generated output or override applicable provider terms.
+
+The runtime payload references installed game resources for native geysers.
+Game binaries, native artwork, personal saves and MoreGeysers animation assets
+are not part of the source distribution or new original-art runtime payload.

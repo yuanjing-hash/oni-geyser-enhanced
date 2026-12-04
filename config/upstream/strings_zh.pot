@@ -1,0 +1,563 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: Ventulus\n"
+"Language-Team: \n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Poedit 3.0.1\n"
+
+#. CustomizeGeyser.LOCSTRINGS.ResetToCustomDefault_Title
+msgctxt "CustomizeGeyser.LOCSTRINGS.ResetToCustomDefault_Title"
+msgid "Reset: Custom Default"
+msgstr "重置：默认自定义值"
+
+#. CustomizeGeyser.LOCSTRINGS.ResetToCustomDefault_ToolTip
+msgctxt "CustomizeGeyser.LOCSTRINGS.ResetToCustomDefault_ToolTip"
+msgid "Re-installs mod's default settings."
+msgstr "重装模组的默认设置。"
+
+#. CustomizeGeyser.LOCSTRINGS.ResetToAllOff_Title
+msgctxt "CustomizeGeyser.LOCSTRINGS.ResetToAllOff_Title"
+msgid "Reset: All Off"
+msgstr "重置：全关"
+
+#. CustomizeGeyser.LOCSTRINGS.ResetToAllOff_ToolTip
+msgctxt "CustomizeGeyser.LOCSTRINGS.ResetToAllOff_ToolTip"
+msgid "Clears all geyser settings and turns off all options."
+msgstr "清除所有间歇泉的设置并关闭所有选项。"
+
+#. CustomizeGeyser.LOCSTRINGS.PresetNoDormancy_Title
+msgctxt "CustomizeGeyser.LOCSTRINGS.PresetNoDormancy_Title"
+msgid "Preset: No Dormancy"
+msgstr "预设：无休眠"
+
+#. CustomizeGeyser.LOCSTRINGS.PresetNoDormancy_ToolTip
+msgctxt "CustomizeGeyser.LOCSTRINGS.PresetNoDormancy_ToolTip"
+msgid "Adds all geysers with no dormancy period."
+msgstr "添加所有间歇泉，没有休眠期。"
+
+#. CustomizeGeyser.LOCSTRINGS.PresetCopy_Title
+msgctxt "CustomizeGeyser.LOCSTRINGS.PresetCopy_Title"
+msgid "Preset: Copy"
+msgstr "预设：复制"
+
+#. CustomizeGeyser.LOCSTRINGS.PresetCopy_ToolTip
+msgctxt "CustomizeGeyser.LOCSTRINGS.PresetCopy_ToolTip"
+msgid "Adds all geysers with all options copied from current game."
+msgstr "添加所有间歇泉，从当前游戏中复制所有选项。"
+
+#. CustomizeGeyser.LOCSTRINGS.EnableAllGeysers_Title
+msgctxt "CustomizeGeyser.LOCSTRINGS.EnableAllGeysers_Title"
+msgid "Preset: Enable All"
+msgstr "预设：启用所有"
+
+#. CustomizeGeyser.LOCSTRINGS.EnableAllGeysers_ToolTip
+msgctxt "CustomizeGeyser.LOCSTRINGS.EnableAllGeysers_ToolTip"
+msgid ""
+"Enables all geyser types, even the overpowered ones. Doesn't affect existing "
+"saves and they are generally still rare."
+msgstr ""
+"启用所有间歇泉类型，甚至有些超强类型。不会影响现有存档，它们通常很罕见。"
+
+#. CustomizeGeyser.PROPERTY.version
+msgctxt "CustomizeGeyser.PROPERTY.version"
+msgid "version"
+msgstr "版本"
+
+#. CustomizeGeyser.PROPERTY.Enabled
+msgctxt "CustomizeGeyser.PROPERTY.Enabled"
+msgid "Enabled"
+msgstr "启用"
+
+#. CustomizeGeyser.LOCSTRINGS.Enabled_Title
+msgctxt "CustomizeGeyser.LOCSTRINGS.Enabled_Title"
+msgid "Enable Mod"
+msgstr "启用模组"
+
+#. CustomizeGeyser.LOCSTRINGS.Enabled_ToolTip
+msgctxt "CustomizeGeyser.LOCSTRINGS.Enabled_ToolTip"
+msgid ""
+msgstr ""
+
+#. CustomizeGeyser.PROPERTY.Geysers
+msgctxt "CustomizeGeyser.PROPERTY.Geysers"
+msgid "Geysers"
+msgstr "间歇泉"
+
+#. CustomizeGeyser.PROPERTY.RandomizerEnabled
+msgctxt "CustomizeGeyser.PROPERTY.RandomizerEnabled"
+msgid "RandomizerEnabled"
+msgstr "随机发生器：启用"
+
+#. CustomizeGeyser.LOCSTRINGS.RandomizerEnabled_Title
+msgctxt "CustomizeGeyser.LOCSTRINGS.RandomizerEnabled_Title"
+msgid "Randomizer Enabled"
+msgstr "随机发生器：启用"
+
+#. CustomizeGeyser.LOCSTRINGS.RandomizerEnabled_ToolTip
+msgctxt "CustomizeGeyser.LOCSTRINGS.RandomizerEnabled_ToolTip"
+msgid "if set to false will disable all other randomize settings"
+msgstr "如果设为否，会关闭其他所有随机选项"
+
+#. CustomizeGeyser.PROPERTY.RandomizerUsesMapSeed
+msgctxt "CustomizeGeyser.PROPERTY.RandomizerUsesMapSeed"
+msgid "RandomizerUsesMapSeed"
+msgstr "随机发生器：使用地图种子"
+
+#. CustomizeGeyser.LOCSTRINGS.RandomizerUsesMapSeed_Title
+msgctxt "CustomizeGeyser.LOCSTRINGS.RandomizerUsesMapSeed_Title"
+msgid "Randomizer Uses Map Seed"
+msgstr "随机发生器：使用地图种子"
+
+#. CustomizeGeyser.LOCSTRINGS.RandomizerUsesMapSeed_ToolTip
+msgctxt "CustomizeGeyser.LOCSTRINGS.RandomizerUsesMapSeed_ToolTip"
+msgid ""
+"if set to true, the same geysers will spawn for a certain set of settings; "
+"you still get different results when you change the weights or add new "
+"geyser types; if set to false, reloading and rediscovery a geyser may reveal "
+"a different geyser"
+msgstr ""
+"如果设为是，在一定设置下会产生相同的间歇泉；你改变权重或添加新间歇泉类型后仍"
+"能得到不同的结果；如果设为否，重新加载和发现一个间歇泉可能会揭示一个不同的间"
+"歇泉"
+
+#. CustomizeGeyser.PROPERTY.RandomizerRerollsCycleRate
+msgctxt "CustomizeGeyser.PROPERTY.RandomizerRerollsCycleRate"
+msgid "RandomizerRerollsCycleRate"
+msgstr "随机发生器：重制周期参数"
+
+#. CustomizeGeyser.LOCSTRINGS.RandomizerRerollsCycleRate_Title
+msgctxt "CustomizeGeyser.LOCSTRINGS.RandomizerRerollsCycleRate_Title"
+msgid "Randomizer Rerolls Cycle Rate"
+msgstr "随机发生器：重制周期参数"
+
+#. CustomizeGeyser.LOCSTRINGS.RandomizerRerollsCycleRate_ToolTip
+msgctxt "CustomizeGeyser.LOCSTRINGS.RandomizerRerollsCycleRate_ToolTip"
+msgid ""
+"if set to true and RandomizerUsesMapSeed set to false will also change the "
+"percentage of cycle output; otherwise output stays consistent"
+msgstr ""
+"如果设为是，无论间歇泉参数是否由地图种子决定，都会由本模组修改间歇泉周期参数"
+"（如喷发期、休眠时间、排放质量等）；否则保持不变"
+
+#. CustomizeGeyser.PROPERTY.RandomizerPopupGeyserDiscoveryInfo
+msgctxt "CustomizeGeyser.PROPERTY.RandomizerPopupGeyserDiscoveryInfo"
+msgid "RandomizerPopupGeyserDiscoveryInfo"
+msgstr "随机发生器：弹出间歇泉发现信息"
+
+#. CustomizeGeyser.LOCSTRINGS.RandomizerPopupGeyserDiscoveryInfo_Title
+msgctxt "CustomizeGeyser.LOCSTRINGS.RandomizerPopupGeyserDiscoveryInfo_Title"
+msgid "Randomizer Popup Geyser Discovery Info"
+msgstr "随机发生器：弹出间歇泉发现信息"
+
+#. CustomizeGeyser.LOCSTRINGS.RandomizerPopupGeyserDiscoveryInfo_ToolTip
+msgctxt "CustomizeGeyser.LOCSTRINGS.RandomizerPopupGeyserDiscoveryInfo_ToolTip"
+msgid ""
+"generates a popup whenever a geyser is discovered; useful for rerolling/"
+"testing Randomize settings do not affect pre-defined geysers, which are some "
+"steam, methane, and oil geysers"
+msgstr ""
+"当一个间歇泉被发现时弹出信息；对于刷初始/测试很有用。随机化设置不影响预设的间"
+"歇泉，比如蒸汽、甲烷和石油间歇泉"
+
+#. CustomizeGeyser.PROPERTY.RandomizerHighlanderMode
+msgctxt "CustomizeGeyser.PROPERTY.RandomizerHighlanderMode"
+msgid "RandomizerHighlanderMode"
+msgstr "随机发生器：独座模式"
+
+#. CustomizeGeyser.PROPERTY.RandomizerHighlanderRetroactive
+msgctxt "CustomizeGeyser.PROPERTY.RandomizerHighlanderRetroactive"
+msgid "RandomizerHighlanderRetroactive"
+msgstr "随机发生器：独座模式可追溯"
+
+#. CustomizeGeyser.PROPERTY.RNGTable
+msgctxt "CustomizeGeyser.PROPERTY.RNGTable"
+msgid "RNGTable"
+msgstr "RNGTable"
+
+#. CustomizeGeyser.PROPERTY.GeyserMorphEnabled
+msgctxt "CustomizeGeyser.PROPERTY.GeyserMorphEnabled"
+msgid "GeyserMorphEnabled"
+msgstr "间歇泉变形：启用"
+
+#. CustomizeGeyser.LOCSTRINGS.GeyserMorphEnabled_Title
+msgctxt "CustomizeGeyser.LOCSTRINGS.GeyserMorphEnabled_Title"
+msgid "Geyser Morph Enabled"
+msgstr "间歇泉变形：启用"
+
+#. CustomizeGeyser.LOCSTRINGS.GeyserMorphEnabled_ToolTip
+msgctxt "CustomizeGeyser.LOCSTRINGS.GeyserMorphEnabled_ToolTip"
+msgid ""
+"When enabled, shows two buttons in the geyser menu. The first will request a "
+"scientist dupe to work on it, the second will define which geyser it should "
+"be morphed into. Click the second button to cycle through the options."
+msgstr ""
+"当启用时，会在间歇泉菜单上显示两个按钮。第一个会请求一个复制人科学家在此工"
+"作，第二个会决定它会变形为哪种间歇泉。点击第二个按钮在各选项轮询。"
+
+#. CustomizeGeyser.PROPERTY.GeyserMorphWorktime
+msgctxt "CustomizeGeyser.PROPERTY.GeyserMorphWorktime"
+msgid "GeyserMorphWorktime"
+msgstr "间歇泉变形：工作时间"
+
+#. CustomizeGeyser.LOCSTRINGS.GeyserMorphWorktime_Title
+msgctxt "CustomizeGeyser.LOCSTRINGS.GeyserMorphWorktime_Title"
+msgid "Geyser Morph Worktime"
+msgstr "间歇泉变形：工作时间"
+
+#. CustomizeGeyser.LOCSTRINGS.GeyserMorphWorktime_ToolTip
+msgctxt "CustomizeGeyser.LOCSTRINGS.GeyserMorphWorktime_ToolTip"
+msgid "How long a scientist dupe will need to work on the geyser to morph it."
+msgstr "复制人科学家需要多少时间来工作来让间歇泉变形。"
+
+#. CustomizeGeyser.PROPERTY.GeyserTeleportEnabled
+msgctxt "CustomizeGeyser.PROPERTY.GeyserTeleportEnabled"
+msgid "GeyserTeleportEnabled"
+msgstr "间歇泉传送：启用"
+
+#. CustomizeGeyser.LOCSTRINGS.GeyserTeleportEnabled_Title
+msgctxt "CustomizeGeyser.LOCSTRINGS.GeyserTeleportEnabled_Title"
+msgid "Geyser Teleport Enabled"
+msgstr "间歇泉传送启用"
+
+#. CustomizeGeyser.LOCSTRINGS.GeyserTeleportEnabled_ToolTip
+msgctxt "CustomizeGeyser.LOCSTRINGS.GeyserTeleportEnabled_ToolTip"
+msgid ""
+"Teleport selected geyser to mouse cursor with DebugTeleport key (default: ALT"
+"+Q)"
+msgstr "使用Debug传送键(默认: ALT+Q)传送选中的间歇泉到鼠标光标处"
+
+#. CustomizeGeyser.LOCSTRINGS.Cancel_morphing
+msgctxt "CustomizeGeyser.LOCSTRINGS.Cancel_morphing"
+msgid "Cancel morphing"
+msgstr "取消变形"
+
+#. CustomizeGeyser.LOCSTRINGS.Cancel_morphing_tooltip
+msgctxt "CustomizeGeyser.LOCSTRINGS.Cancel_morphing_tooltip"
+msgid "Cancel this morphing order"
+msgstr "取消这次变形命令"
+
+#. CustomizeGeyser.LOCSTRINGS.Morph_into
+msgctxt "CustomizeGeyser.LOCSTRINGS.Morph_into"
+msgid "Morph geyser into:"
+msgstr "变形间歇泉至："
+
+#. CustomizeGeyser.LOCSTRINGS.Morph_into_tooltip
+msgctxt "CustomizeGeyser.LOCSTRINGS.Morph_into_tooltip"
+msgid "Morph geyser into another type"
+msgstr "变形间歇泉至另一种类型"
+
+#. CustomizeGeyser.LOCSTRINGS.Next_geyser_tooltip
+msgctxt "CustomizeGeyser.LOCSTRINGS.Next_geyser_tooltip"
+msgid "Click for next geyser type"
+msgstr "点击切换下一种间歇泉"
+
+#. CustomizeGeyser.TAG.geyser_steam
+msgctxt "CustomizeGeyser.TAG.geyser_steam"
+msgid "geyser_steam"
+msgstr "低温蒸汽喷孔"
+
+#. CustomizeGeyser.TAG.geyser_hot_steam
+msgctxt "CustomizeGeyser.TAG.geyser_hot_steam"
+msgid "geyser_hot_steam"
+msgstr "蒸汽喷孔"
+
+#. CustomizeGeyser.TAG.geyser_hot_water
+msgctxt "CustomizeGeyser.TAG.geyser_hot_water"
+msgid "geyser_hot_water"
+msgstr "清水泉"
+
+#. CustomizeGeyser.TAG.geyser_slush_water
+msgctxt "CustomizeGeyser.TAG.geyser_slush_water"
+msgid "geyser_slush_water"
+msgstr "低温泥浆泉"
+
+#. CustomizeGeyser.TAG.geyser_filthy_water
+msgctxt "CustomizeGeyser.TAG.geyser_filthy_water"
+msgid "geyser_filthy_water"
+msgstr "污水泉"
+
+#. CustomizeGeyser.TAG.geyser_salt_water
+msgctxt "CustomizeGeyser.TAG.geyser_salt_water"
+msgid "geyser_salt_water"
+msgstr "盐水泉"
+
+#. CustomizeGeyser.TAG.geyser_small_volcano
+msgctxt "CustomizeGeyser.TAG.geyser_small_volcano"
+msgid "geyser_small_volcano"
+msgstr "小火山"
+
+#. CustomizeGeyser.TAG.geyser_big_volcano
+msgctxt "CustomizeGeyser.TAG.geyser_big_volcano"
+msgid "geyser_big_volcano"
+msgstr "大火山"
+
+#. CustomizeGeyser.TAG.geyser_liquid_co2
+msgctxt "CustomizeGeyser.TAG.geyser_liquid_co2"
+msgid "geyser_liquid_co2"
+msgstr "二氧化碳泉"
+
+#. CustomizeGeyser.TAG.geyser_hot_co2
+msgctxt "CustomizeGeyser.TAG.geyser_hot_co2"
+msgid "geyser_hot_co2"
+msgstr "二氧化碳喷孔"
+
+#. CustomizeGeyser.TAG.geyser_hot_hydrogen
+msgctxt "CustomizeGeyser.TAG.geyser_hot_hydrogen"
+msgid "geyser_hot_hydrogen"
+msgstr "氢气喷孔"
+
+#. CustomizeGeyser.TAG.geyser_hot_po2
+msgctxt "CustomizeGeyser.TAG.geyser_hot_po2"
+msgid "geyser_hot_po2"
+msgstr "高温污氧喷孔"
+
+#. CustomizeGeyser.TAG.geyser_slimy_po2
+msgctxt "CustomizeGeyser.TAG.geyser_slimy_po2"
+msgid "geyser_slimy_po2"
+msgstr "含菌污氧喷孔"
+
+#. CustomizeGeyser.TAG.geyser_chlorine_gas
+msgctxt "CustomizeGeyser.TAG.geyser_chlorine_gas"
+msgid "geyser_chlorine_gas"
+msgstr "氯气喷孔"
+
+#. CustomizeGeyser.TAG.geyser_methane
+msgctxt "CustomizeGeyser.TAG.geyser_methane"
+msgid "geyser_methane"
+msgstr "天然气喷孔"
+
+#. CustomizeGeyser.TAG.geyser_molten_copper
+msgctxt "CustomizeGeyser.TAG.geyser_molten_copper"
+msgid "geyser_molten_copper"
+msgstr "铜火山"
+
+#. CustomizeGeyser.TAG.geyser_molten_iron
+msgctxt "CustomizeGeyser.TAG.geyser_molten_iron"
+msgid "geyser_molten_iron"
+msgstr "铁火山"
+
+#. CustomizeGeyser.TAG.geyser_molten_gold
+msgctxt "CustomizeGeyser.TAG.geyser_molten_gold"
+msgid "geyser_molten_gold"
+msgstr "金火山"
+
+#. CustomizeGeyser.TAG.geyser_oil_drip
+msgctxt "CustomizeGeyser.TAG.geyser_oil_drip"
+msgid "geyser_oil_drip"
+msgstr "渗油裂缝"
+
+#. CustomizeGeyser.TAG.geyser_slush_salt_water
+msgctxt "CustomizeGeyser.TAG.geyser_slush_salt_water"
+msgid "geyser_slush_salt_water"
+msgstr "低温盐泥泉"
+
+#. CustomizeGeyser.TAG.geyser_molten_aluminum
+msgctxt "CustomizeGeyser.TAG.geyser_molten_aluminum"
+msgid "geyser_molten_aluminum"
+msgstr "铝火山"
+
+#. CustomizeGeyser.TAG.geyser_molten_tungsten
+msgctxt "CustomizeGeyser.TAG.geyser_molten_tungsten"
+msgid "geyser_molten_tungsten"
+msgstr "钨火山"
+
+#. CustomizeGeyser.TAG.geyser_molten_niobium
+msgctxt "CustomizeGeyser.TAG.geyser_molten_niobium"
+msgid "geyser_molten_niobium"
+msgstr "铌火山"
+
+#. CustomizeGeyser.TAG.geyser_molten_cobalt
+msgctxt "CustomizeGeyser.TAG.geyser_molten_cobalt"
+msgid "geyser_molten_cobalt"
+msgstr "钴火山"
+
+#. CustomizeGeyser.TAG.geyser_liquid_sulfur
+msgctxt "CustomizeGeyser.TAG.geyser_liquid_sulfur"
+msgid "geyser_liquid_sulfur"
+msgstr "液硫泉"
+
+#. CustomizeGeyser.TAG.geyser_molten_glass
+msgctxt "CustomizeGeyser.TAG.geyser_molten_glass"
+msgid "geyser_molten_glass"
+msgstr "玻璃火山"
+
+#. CustomizeGeyser.TAG.geyser_liquid_ethanol
+msgctxt "CustomizeGeyser.TAG.geyser_liquid_ethanol"
+msgid "geyser_liquid_ethanol"
+msgstr "乙醇泉"
+
+#. CustomizeGeyser.TAG.geyser_molten_steel
+msgctxt "CustomizeGeyser.TAG.geyser_molten_steel"
+msgid "geyser_molten_steel"
+msgstr "钢火山"
+
+#. CustomizeGeyser.TAG.geyser_liquid_coolant
+msgctxt "CustomizeGeyser.TAG.geyser_liquid_coolant"
+msgid "geyser_liquid_coolant"
+msgstr "超级冷却剂泉"
+
+#. STRINGS.CREATURES.SPECIES.GEYSER.MOLTEN_STEEL.NAME
+msgctxt "STRINGS.CREATURES.SPECIES.GEYSER.MOLTEN_STEEL.NAME"
+msgid "Steel Volcano"
+msgstr "钢火山"
+
+#. STRINGS.CREATURES.SPECIES.GEYSER.MOLTEN_STEEL.DESC
+msgctxt "STRINGS.CREATURES.SPECIES.GEYSER.MOLTEN_STEEL.DESC"
+msgid ""
+"A large volcano that periodically erupts with molten <link=\"MOLTENSTEEL"
+"\">Steel</link>."
+msgstr "大型火山，定期喷发熔化的<link=\"MOLTENALUMINUM\">钢</link>。"
+
+#. STRINGS.CREATURES.SPECIES.GEYSER.MOLTEN_GLASS.NAME
+msgctxt "STRINGS.CREATURES.SPECIES.GEYSER.MOLTEN_GLASS.NAME"
+msgid "Glass Volcano"
+msgstr "玻璃火山"
+
+#. STRINGS.CREATURES.SPECIES.GEYSER.MOLTEN_GLASS.DESC
+msgctxt "STRINGS.CREATURES.SPECIES.GEYSER.MOLTEN_GLASS.DESC"
+msgid ""
+"A large volcano that periodically erupts with molten <link=\"MOLTENGLASS"
+"\">Glass</link>."
+msgstr "大型火山，定期喷发熔化的<link=\"MOLTENALUMINUM\">玻璃</link>。"
+
+#. STRINGS.CREATURES.SPECIES.GEYSER.LIQUID_COOLANT.NAME
+msgctxt "STRINGS.CREATURES.SPECIES.GEYSER.LIQUID_COOLANT.NAME"
+msgid "Super Coolant Geyser"
+msgstr "超级冷却剂泉"
+
+#. STRINGS.CREATURES.SPECIES.GEYSER.LIQUID_COOLANT.DESC
+msgctxt "STRINGS.CREATURES.SPECIES.GEYSER.LIQUID_COOLANT.DESC"
+msgid ""
+"A highly pressurized geyser that periodically erupts with hot <link="
+"\"SUPERCOOLANT\">Super Coolant</link>."
+msgstr ""
+"一座高压间歇泉，会定期喷发灼热的<link=\"SUPERCOOLANT\">超级冷却剂</link>。"
+
+#. STRINGS.CREATURES.SPECIES.GEYSER.LIQUID_ETHANOL.NAME
+msgctxt "STRINGS.CREATURES.SPECIES.GEYSER.LIQUID_ETHANOL.NAME"
+msgid "Ethanol Geyser"
+msgstr "乙醇泉"
+
+#. STRINGS.CREATURES.SPECIES.GEYSER.LIQUID_ETHANOL.DESC
+msgctxt "STRINGS.CREATURES.SPECIES.GEYSER.LIQUID_ETHANOL.DESC"
+msgid ""
+"A highly pressurized geyser that periodically erupts with boiling <link="
+"\"ETHANOL\">Ethanol</link>."
+msgstr "一座高压间歇泉，会定期喷发灼热的<link=\"ETHANOL\">乙醇</link>。"
+
+#. CustomizeGeyser.PROPERTY.id
+msgctxt "CustomizeGeyser.PROPERTY.id"
+msgid "id"
+msgstr "ID"
+
+#. CustomizeGeyser.PROPERTY.element
+msgctxt "CustomizeGeyser.PROPERTY.element"
+msgid "element"
+msgstr "元素"
+
+#. CustomizeGeyser.PROPERTY.anim
+msgctxt "CustomizeGeyser.PROPERTY.anim"
+msgid "anim"
+msgstr "动画"
+
+#. CustomizeGeyser.PROPERTY.width
+msgctxt "CustomizeGeyser.PROPERTY.width"
+msgid "width"
+msgstr "宽"
+
+#. CustomizeGeyser.PROPERTY.height
+msgctxt "CustomizeGeyser.PROPERTY.height"
+msgid "height"
+msgstr "高"
+
+#. CustomizeGeyser.PROPERTY.temperature
+msgctxt "CustomizeGeyser.PROPERTY.temperature"
+msgid "temperature"
+msgstr "温度"
+
+#. CustomizeGeyser.PROPERTY.minRatePerCycle
+msgctxt "CustomizeGeyser.PROPERTY.minRatePerCycle"
+msgid "minRatePerCycle"
+msgstr "最小排放产量"
+
+#. CustomizeGeyser.PROPERTY.maxRatePerCycle
+msgctxt "CustomizeGeyser.PROPERTY.maxRatePerCycle"
+msgid "maxRatePerCycle"
+msgstr "最大排放产量"
+
+#. CustomizeGeyser.PROPERTY.maxPressure
+msgctxt "CustomizeGeyser.PROPERTY.maxPressure"
+msgid "maxPressure"
+msgstr "最大压力"
+
+#. CustomizeGeyser.PROPERTY.minIterationLength
+msgctxt "CustomizeGeyser.PROPERTY.minIterationLength"
+msgid "minIterationLength"
+msgstr "最小喷发循环总长"
+
+#. CustomizeGeyser.PROPERTY.maxIterationLength
+msgctxt "CustomizeGeyser.PROPERTY.maxIterationLength"
+msgid "maxIterationLength"
+msgstr "最大喷发循环总长"
+
+#. CustomizeGeyser.PROPERTY.minIterationPercent
+msgctxt "CustomizeGeyser.PROPERTY.minIterationPercent"
+msgid "minIterationPercent"
+msgstr "最小喷发期占总长百分比"
+
+#. CustomizeGeyser.PROPERTY.maxIterationPercent
+msgctxt "CustomizeGeyser.PROPERTY.maxIterationPercent"
+msgid "maxIterationPercent"
+msgstr "最大喷发期占总长百分比"
+
+#. CustomizeGeyser.PROPERTY.minYearLength
+msgctxt "CustomizeGeyser.PROPERTY.minYearLength"
+msgid "minYearLength"
+msgstr "最小活跃循环总长"
+
+#. CustomizeGeyser.PROPERTY.maxYearLength
+msgctxt "CustomizeGeyser.PROPERTY.maxYearLength"
+msgid "maxYearLength"
+msgstr "最大活跃循环总长"
+
+#. CustomizeGeyser.PROPERTY.minYearPercent
+msgctxt "CustomizeGeyser.PROPERTY.minYearPercent"
+msgid "minYearPercent"
+msgstr "最小活跃期占总长百分比"
+
+#. CustomizeGeyser.PROPERTY.maxYearPercent
+msgctxt "CustomizeGeyser.PROPERTY.maxYearPercent"
+msgid "maxYearPercent"
+msgstr "最大活跃期占总长百分比"
+
+#. CustomizeGeyser.PROPERTY.Name
+msgctxt "CustomizeGeyser.PROPERTY.Name"
+msgid "Name"
+msgstr "名称"
+
+#. CustomizeGeyser.PROPERTY.Description
+msgctxt "CustomizeGeyser.PROPERTY.Description"
+msgid "Description"
+msgstr "描述"
+
+#. CustomizeGeyser.PROPERTY.Disease
+msgctxt "CustomizeGeyser.PROPERTY.Disease"
+msgid "Disease"
+msgstr "病菌"
+
+#. CustomizeGeyser.PROPERTY.DiseaseCount
+msgctxt "CustomizeGeyser.PROPERTY.DiseaseCount"
+msgid "DiseaseCount"
+msgstr "病菌数量"
+
+#. CustomizeGeyser.PROPERTY.IsGeneric
+msgctxt "CustomizeGeyser.PROPERTY.IsGeneric"
+msgid "IsGeneric"
+msgstr "是通用的"

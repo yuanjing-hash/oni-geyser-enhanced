@@ -1,90 +1,237 @@
-"""Build the portable payload from the verified, untouched backup."""
+"""Build a complete original-art payload from versioned source data.
+
+The output must be a fresh directory. Personal backups and old third-party
+animation directories are deliberately not build inputs.
+"""
+from __future__ import annotations
+
+import argparse
 import copy
+import csv
+import hashlib
 import json
 import re
 import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-BACKUP = Path((ROOT / 'evidence/backup-path.txt').read_text(encoding='utf-8-sig').strip())
-MODS = BACKUP / 'mods'
-PAYLOAD = ROOT / 'package/payload'
-LOCAL = PAYLOAD / 'local/CustomizeGeyserComplete'
-LOCAL.mkdir(parents=True, exist_ok=True)
+REQUIRED_CLIPS = {"inactive", "shake", "erupt", "tracker"}
+UPSTREAM_FILES = (
+    "strings_zh.pot", "strings_.pot", "strings_NEW.pot", "element IDs.txt",
+    "default geyser IDs.txt", "Changelog.md", "CustomizeGeyser - README.txt",
+)
+DLL_NAMES = ("CustomizeGeyser.dll", "CustomizeGeyserPortable.dll")
+AUTHORING_FILES = ("build_animations.py", "kanim.py")
+SAFE_NAME = re.compile(r"^[a-z][a-z0-9_]*$")
 
-original = json.loads((MODS / 'CustomizeGeyser.json').read_text(encoding='utf-8-sig'))
-config = copy.deepcopy(original)
-more_ids = {p.name.removeprefix('geyser_') for p in (MODS / 'Steam/3829424242/anim/assets').iterdir()}
-assert len(config['Geysers']) == 51 and len(more_ids) == 20
 
-for geyser in config['Geysers']:
-    for field in ('minRatePerCycle', 'maxRatePerCycle'):
-        geyser[field] = round(geyser[field] * 1.2, 8)
-    for field in ('minYearLength', 'maxYearLength'):
-        geyser[field] = round(geyser[field] * 0.8, 8)
-    # Fix a pre-existing incorrect element link in the steel description.
-    if geyser['id'] == 'molten_steel':
-        geyser['Description'] = geyser['Description'].replace('MOLTENALUMINUM', 'MOLTENSTEEL')
+class BuildError(ValueError):
+    """An incomplete source tree cannot become a release payload."""
 
-templates = {entry.get('geyser'): entry for entry in original['Tunings']}
-for geyser_id in sorted(more_ids):
-    if geyser_id.endswith('_volcano'):
-        template_id = 'molten_iron'
-    elif geyser_id in ('phosphorus_spring', 'sucrose_spring'):
-        template_id = 'liquid_sulfur'
-    elif geyser_id in ('super_coolant_spring', 'liquid_methane_spring'):
-        template_id = 'liquid_co2'
-    elif geyser_id == 'oxygen_vent':
-        template_id = 'slimy_po2'
-    else:
-        template_id = 'hot_water'
-    tuning = copy.deepcopy(templates[template_id])
-    tuning['geyser'] = geyser_id
-    if geyser_id == 'sucrose_volcano':
-        tuning['temperatureModifier'] = 0.0
-    if geyser_id == 'sucrose_spring':
-        tuning['temperatureModifier'] = 5.0
-    config['Tunings'].append(tuning)
 
-(PAYLOAD / 'CustomizeGeyser.json').write_text(json.dumps(config, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-source = MODS / 'Steam/1861107947'
-for name in ('strings_zh.pot', 'strings_.pot', 'strings_NEW.pot', 'element IDs.txt', 'default geyser IDs.txt', 'Changelog.md', 'CustomizeGeyser - README.txt'):
-    shutil.copy2(source / name, LOCAL / name)
-shutil.copytree(MODS / 'Steam/3829424242/anim', LOCAL / 'anim', dirs_exist_ok=True)
-(LOCAL / 'mod.yaml').write_text('title: "自定义间歇泉·完整中文版"\ndescription: "51 种泉完整接管、中文类型切换与跨电脑配置。"\nstaticID: CustomizeGeyser\n', encoding='utf-8')
-(LOCAL / 'mod_info.yaml').write_text('supportedContent: ALL\nminimumSupportedBuild: 764025\nAPIVersion: 2\nversion: 1.0.36.1\n', encoding='utf-8')
+def read_json(path):
+    try:
+        return json.loads(path.read_text(encoding="utf-8-sig"))
+    except (OSError, json.JSONDecodeError) as error:
+        raise BuildError(f"Cannot read {path}: {error}") from error
 
-# Preserve existing translations and add missing morph label keys.
-translation = (LOCAL / 'strings_zh.pot').read_text(encoding='utf-8-sig')
-translation = translation.replace('msgctxt "CustomizeGeyser.LOCSTRINGS.Enabled_ToolTip"\nmsgid ""\nmsgstr ""', 'msgctxt "CustomizeGeyser.LOCSTRINGS.Enabled_ToolTip"\nmsgid "Enable geyser customization"\nmsgstr "启用间歇泉自定义配置"')
-for geyser in config['Geysers']:
-    key = 'CustomizeGeyser.TAG.geyser_' + geyser['id']
-    if f'msgctxt "{key}"' in translation:
-        continue
-    name = re.sub(r'<[^>]+>', '', geyser['Name'])
-    translation += '\nmsgctxt ' + json.dumps(key) + '\nmsgid ' + json.dumps('geyser_' + geyser['id']) + '\nmsgstr ' + json.dumps(name, ensure_ascii=False) + '\n'
-(LOCAL / 'strings_zh.pot').write_text(translation, encoding='utf-8')
 
-rows = ['名称\t内部 ID\t基础喷发温度（摄氏度）\t来源']
-for geyser in config['Geysers']:
-    name = re.sub(r'<[^>]+>', '', geyser['Name'])
-    origin = '已接管更多间歇泉' if geyser['id'] in more_ids else '自定义间歇泉或游戏原有'
-    rows.append(f"{name}\t{geyser['id']}\t{geyser['temperature']-273.15:.2f}\t{origin}")
-(ROOT / 'package/泉类型对照表.tsv').write_text('\n'.join(rows) + '\n', encoding='utf-8-sig')
+def sha256(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
-# Compare actual formulas across independent random rolls.
-for old, new in zip(original['Geysers'], config['Geysers']):
-    assert old['id'] == new['id'] and old['element'] == new['element']
-    for roll in (0, .13, .5, .87, 1):
-        def interpolate(row, low, high):
-            return row[low] + (row[high] - row[low]) * roll
-        rate_before = interpolate(old, 'minRatePerCycle', 'maxRatePerCycle')
-        rate_after = interpolate(new, 'minRatePerCycle', 'maxRatePerCycle')
-        season_before = interpolate(old, 'minYearLength', 'maxYearLength')
-        season_after = interpolate(new, 'minYearLength', 'maxYearLength')
-        assert abs(rate_after / rate_before - 1.2) < 1e-7
-        assert abs(season_after / season_before - .8) < 1e-7
-    if old['id'] in more_ids:
-        assert (LOCAL / 'anim/assets' / old['anim'].removesuffix('_kanim')).is_dir()
-assert more_ids <= {t.get('geyser') for t in config['Tunings']}
-print('Validated 51 IDs, 20 animation sets, 20 migrated tuning rules, rate x1.2 and seasons x0.8.')
+
+def require_file(path):
+    if not path.is_file() or path.stat().st_size == 0:
+        raise BuildError(f"Missing or empty required file: {path}")
+    return path
+
+
+def authoring_sha256(art_root):
+    # This byte contract is shared with original-art/build_animations.py.
+    # Keep the payload builder dependency-free; do not import its Pillow runtime.
+    digest = hashlib.sha256()
+    for filename in AUTHORING_FILES:
+        path = require_file(art_root / filename)
+        digest.update(filename.encode("utf-8"))
+        digest.update(path.read_bytes())
+    return digest.hexdigest()
+
+
+def child_path(root, relative):
+    path = (root / relative).resolve()
+    if not path.is_relative_to(root.resolve()):
+        raise BuildError(f"Manifest path escapes its source tree: {relative}")
+    return path
+
+
+def unique_rows(rows, key, label):
+    indexed = {}
+    for row in rows:
+        value = row.get(key)
+        if not isinstance(value, str) or not SAFE_NAME.fullmatch(value):
+            raise BuildError(f"Invalid {label} {key}: {value!r}")
+        if value in indexed:
+            raise BuildError(f"Duplicate {label} {key}: {value}")
+        indexed[value] = row
+    return indexed
+
+
+def load_sources(root, art_root, patch_root):
+    config = read_json(root / "config/CustomizeGeyser.json")
+    release = read_json(root / "config/release.json")
+    geysers = unique_rows(config["Geysers"], "id", "geyser")
+    with (root / "config/animation-coverage.tsv").open(encoding="utf-8-sig", newline="") as handle:
+        coverage = unique_rows(list(csv.DictReader(handle, delimiter="\t")), "id", "coverage")
+    if len(geysers) != 51 or geysers.keys() != coverage.keys():
+        raise BuildError("Configuration and coverage must contain the same 51 unique IDs")
+    originals = {key for key, row in coverage.items() if row["recommended_action"].startswith("Create original")}
+    if len(originals) != 25:
+        raise BuildError("Coverage must require 25 original sets and retain 26 native references")
+
+    manifest = read_json(art_root / "manifest.json")
+    if manifest.get("schema_version") != 1:
+        raise BuildError("Unsupported original-art manifest schema")
+    sets = unique_rows(manifest["sets"], "id", "original-art")
+    if sets.keys() != originals:
+        raise BuildError("Original-art manifest must cover exactly the required 25 IDs")
+    unique_rows(manifest["sets"], "asset_name", "asset")
+    validation = read_json(art_root / "build/validation.json")
+    if validation.get("schema_version") != 1 or validation.get("status") != "passed":
+        raise BuildError("The original-art pipeline has not passed resource validation")
+    if validation.get("diagnostic") is not False:
+        raise BuildError("Diagnostic placeholder art cannot be released")
+    validated = unique_rows(validation["sets"], "id", "validated-art")
+    if validated.keys() != originals:
+        raise BuildError("Validation must cover exactly the 25 original IDs")
+    authoring_hash = authoring_sha256(art_root)
+
+    resources, source_hashes = [], {}
+    for geyser_id, entry in sets.items():
+        asset = entry["asset_name"]
+        if asset != "oni_original_" + geyser_id or entry.get("animation") != asset + "_kanim":
+            raise BuildError(f"Unexpected original animation key for {geyser_id}")
+        for field in ("shape", "width", "height"):
+            if entry.get(field) != geysers[geyser_id].get(field):
+                raise BuildError(f"Original art changes {field} for {geyser_id}")
+        source = require_file(child_path(art_root, entry["source"]))
+        source_hashes[geyser_id] = sha256(source)
+        report = validated[geyser_id]
+        if report.get("asset_name") != asset:
+            raise BuildError(f"Validated asset does not match {geyser_id}")
+        if report.get("source_sha256", "").lower() != source_hashes[geyser_id]:
+            raise BuildError(f"Source sheet changed after validation: {geyser_id}")
+        spec_hash = hashlib.sha256(json.dumps(entry, sort_keys=True).encode("utf-8")).hexdigest()
+        if report.get("spec_sha256") != spec_hash:
+            raise BuildError(f"Animation specification changed after validation: {geyser_id}")
+        if report.get("authoring_sha256") != authoring_hash:
+            raise BuildError(f"Animation authoring code changed after validation: {geyser_id}")
+        if not REQUIRED_CLIPS.issubset(report.get("clips", [])):
+            raise BuildError(f"Incomplete animation lifecycle: {geyser_id}")
+        if "geotracker_target" not in report.get("symbols", []):
+            raise BuildError(f"Missing study marker anchor: {geyser_id}")
+        for suffix in (".png", "_build.bytes", "_anim.bytes"):
+            filename = asset + suffix
+            relative = f"anim/assets/{asset}/{filename}"
+            file = require_file(art_root / "build/runtime" / relative)
+            recorded = report.get("files", {}).get(filename, "")
+            if not isinstance(recorded, str) or sha256(file) != recorded.lower():
+                raise BuildError(f"Resource changed after validation: {filename}")
+            resources.append((file, relative))
+
+    upstream = root / "config/upstream"
+    provenance = read_json(upstream / "provenance.json")
+    known_hashes = {row["path"]: row["sha256"].lower() for row in provenance["files"]}
+    for filename in UPSTREAM_FILES:
+        file = require_file(upstream / filename)
+        if sha256(file) != known_hashes.get(filename):
+            raise BuildError(f"Upstream resource changed without provenance update: {filename}")
+    dlls = [require_file(patch_root / name) for name in DLL_NAMES]
+    for dll in dlls:
+        if dll.read_bytes()[:2] != b"MZ":
+            raise BuildError(f"Invalid assembly header: {dll.name}")
+    notices = [require_file(root / path) for path in (
+        "LICENSE", "THIRD_PARTY_NOTICES.md", "docs/licenses/CustomizeGeyser.LICENSE",
+    )]
+    return dict(config=config, release=release, sets=sets, resources=resources,
+                source_hashes=source_hashes, upstream=upstream, dlls=dlls, notices=notices)
+
+
+def translated_strings(source, geysers):
+    source = source.replace(
+        'msgctxt "CustomizeGeyser.LOCSTRINGS.Enabled_ToolTip"\nmsgid ""\nmsgstr ""',
+        'msgctxt "CustomizeGeyser.LOCSTRINGS.Enabled_ToolTip"\nmsgid "Enable geyser customization"\nmsgstr "启用间歇泉自定义配置"',
+    )
+    for row in geysers:
+        key = "CustomizeGeyser.TAG.geyser_" + row["id"]
+        if f'msgctxt "{key}"' in source:
+            continue
+        name = re.sub(r"<[^>]+>", "", row["Name"])
+        source += ("\nmsgctxt " + json.dumps(key) + "\nmsgid " + json.dumps("geyser_" + row["id"])
+                   + "\nmsgstr " + json.dumps(name, ensure_ascii=False) + "\n")
+    return source
+
+
+def build(root, art_root, patch_root, output):
+    output = output.resolve()
+    if output.exists():
+        raise BuildError(f"Output already exists; choose a fresh directory to prevent stale files: {output}")
+    sources = load_sources(root, art_root, patch_root)
+    config = copy.deepcopy(sources["config"])
+    for row in config["Geysers"]:
+        if row["id"] in sources["sets"]:
+            row["anim"] = sources["sets"][row["id"]]["animation"]
+    release = sources["release"]
+    if release["local_directory"] != "CustomizeGeyserComplete" or release["static_id"] != "CustomizeGeyser":
+        raise BuildError("Save-compatible directory and static ID must not change")
+    local = output / "local" / release["local_directory"]
+    local.mkdir(parents=True)
+    (output / "CustomizeGeyser.json").write_text(json.dumps(config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    for dll in sources["dlls"]:
+        shutil.copy2(dll, local / dll.name)
+    for filename in UPSTREAM_FILES:
+        shutil.copy2(sources["upstream"] / filename, local / filename)
+    (local / "strings_zh.pot").write_text(translated_strings(
+        (local / "strings_zh.pot").read_text(encoding="utf-8-sig"), config["Geysers"]), encoding="utf-8")
+    for source, relative in sources["resources"]:
+        target = local / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, target)
+    for notice in sources["notices"]:
+        target = local / notice.relative_to(root)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(notice, target)
+    (local / "mod.yaml").write_text(
+        f'title: {json.dumps(release["title"], ensure_ascii=False)}\n'
+        f'description: {json.dumps(release["description"], ensure_ascii=False)}\n'
+        f'staticID: {release["static_id"]}\n', encoding="utf-8")
+    (local / "mod_info.yaml").write_text(
+        f'supportedContent: {release["supported_content"]}\n'
+        f'minimumSupportedBuild: {release["minimum_supported_build"]}\n'
+        f'APIVersion: {release["api_version"]}\nversion: {release["version"]}\n', encoding="utf-8")
+    report = dict(schema_version=1, version=release["version"], unique_types=51,
+                  original_animation_sets=25, native_animation_references=26,
+                  runtime_acceptance=release["runtime_acceptance"],
+                  config_source_sha256=sha256(root / "config/CustomizeGeyser.json"),
+                  original_source_sha256=sources["source_hashes"],
+                  files={p.relative_to(output).as_posix(): sha256(p)
+                         for p in sorted(output.rglob("*")) if p.is_file()})
+    (output / "build-manifest.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return report
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--art-root", type=Path, default=ROOT / "original-art")
+    parser.add_argument("--patch-root", type=Path, default=ROOT / "patch")
+    parser.add_argument("--output", type=Path, default=ROOT / "build/payload")
+    args = parser.parse_args()
+    try:
+        report = build(ROOT, args.art_root.resolve(), args.patch_root.resolve(), args.output)
+    except (BuildError, KeyError, OSError) as error:
+        parser.exit(1, f"Build refused: {error}\n")
+    print(f'Built {report["version"]}: 51 types, 25 original sets, 26 native references. Runtime acceptance: {report["runtime_acceptance"]}.')
+    print(f"Payload: {args.output.resolve()}")
+
+
+if __name__ == "__main__":
+    main()

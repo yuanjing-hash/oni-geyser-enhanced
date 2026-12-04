@@ -1,0 +1,52 @@
+﻿id	display_name	animation	shape	footprint	source	recommended_action	config_line
+steam	低温蒸汽喷孔	geyser_gas_steam_kanim	Gas	2x4	Game or DLC native animation	Keep installed game reference	6
+hot_steam	蒸汽喷孔	geyser_gas_steam_hot_kanim	Gas	2x4	Game or DLC native animation	Keep installed game reference	29
+hot_water	清水泉	geyser_liquid_water_hot_kanim	Liquid	4x2	Game or DLC native animation	Keep installed game reference	52
+slush_water	低温泥浆泉	geyser_liquid_water_slush_kanim	Liquid	4x2	Game or DLC native animation	Keep installed game reference	75
+filthy_water	污水泉	geyser_liquid_water_filthy_kanim	Liquid	4x2	Game or DLC native animation	Keep installed game reference	98
+slush_salt_water	低温盐泥泉	geyser_liquid_salt_water_cool_slush_kanim	Liquid	4x2	Game or DLC native animation	Keep installed game reference	123
+salt_water	盐水泉	geyser_liquid_salt_water_kanim	Liquid	4x2	Game or DLC native animation	Keep installed game reference	146
+small_volcano	小型火山	geyser_molten_volcano_small_kanim	Molten	3x3	Game or DLC native animation	Keep installed game reference	169
+big_volcano	火山	geyser_molten_volcano_big_kanim	Molten	3x3	Game or DLC native animation	Keep installed game reference	192
+liquid_co2	二氧化碳泉	geyser_liquid_co2_kanim	Liquid	4x2	Game or DLC native animation	Keep installed game reference	215
+hot_co2	二氧化碳喷孔	geyser_gas_co2_hot_kanim	Gas	2x4	Game or DLC native animation	Keep installed game reference	238
+hot_hydrogen	氢气喷孔	geyser_gas_hydrogen_hot_kanim	Gas	2x4	Game or DLC native animation	Keep installed game reference	261
+hot_po2	高温污氧喷孔	geyser_gas_po2_hot_kanim	Gas	2x4	Game or DLC native animation	Keep installed game reference	284
+slimy_po2	含菌污氧喷孔	geyser_gas_po2_slimy_kanim	Gas	2x4	Game or DLC native animation	Keep installed game reference	307
+chlorine_gas	氯气喷孔	geyser_gas_chlorine_kanim	Gas	2x4	Game or DLC native animation	Keep installed game reference	332
+chlorine_gas_cool	低温氯气喷孔	geyser_gas_chlorine_kanim	Gas	2x4	Game native type sharing chlorine_gas animation	Create original cold-chlorine set for independent appearance	355
+methane	天然气喷孔	geyser_gas_methane_kanim	Gas	2x4	Game or DLC native animation	Keep installed game reference	378
+molten_copper	铜火山	geyser_molten_copper_kanim	Molten	3x3	Game or DLC native animation	Keep installed game reference	401
+molten_iron	铁火山	geyser_molten_iron_kanim	Molten	3x3	Game or DLC native animation	Keep installed game reference	424
+molten_gold	金火山	geyser_molten_gold_kanim	Molten	3x3	Game or DLC native animation	Keep installed game reference	447
+molten_aluminum	铝火山	geyser_molten_aluminum_kanim	Molten	3x3	Game or DLC native animation	Keep installed game reference	470
+molten_tungsten	钨火山	geyser_molten_tungsten_kanim	Molten	3x3	Game or DLC native animation	Keep installed game reference	493
+molten_niobium	铌火山	geyser_molten_niobium_kanim	Molten	3x3	Game or DLC native animation	Keep installed game reference	516
+molten_cobalt	钴火山	geyser_molten_cobalt_kanim	Molten	3x3	Game or DLC native animation	Keep installed game reference	539
+oil_drip	渗油裂缝	geyser_liquid_oil_kanim	Liquid	4x2	Game or DLC native animation	Keep installed game reference	562
+liquid_sulfur	液硫泉	geyser_liquid_sulfur_kanim	Liquid	4x2	Game or DLC native animation	Keep installed game reference	585
+murky_brine	污染浓盐泉	geyser_liquid_murkybrine_kanim	Liquid	4x2	Game or DLC native animation	Keep installed game reference	608
+glass_volcano	玻璃火山	geyser_glass_volcano_kanim	Molten	3x3	MoreGeysers custom assets	Create original full set; replace third-party files	631
+lead_volcano	铅火山	geyser_lead_volcano_kanim	Molten	3x3	MoreGeysers custom assets	Create original full set; replace third-party files	654
+salt_volcano	盐火山	geyser_salt_volcano_kanim	Molten	3x3	MoreGeysers custom assets	Create original full set; replace third-party files	677
+carbon_volcano	碳火山	geyser_carbon_volcano_kanim	Molten	3x3	MoreGeysers custom assets	Create original full set; replace third-party files	700
+steel_volcano	钢火山	geyser_steel_volcano_kanim	Molten	3x3	MoreGeysers custom assets	Create original full set; replace third-party files	723
+iridium_volcano	铱火山	geyser_iridium_volcano_kanim	Molten	3x3	MoreGeysers custom assets	Create original full set; replace third-party files	746
+zinc_volcano	锌火山	geyser_zinc_volcano_kanim	Molten	3x3	MoreGeysers custom assets	Create original full set; replace third-party files	769
+nickel_volcano	镍火山	geyser_nickel_volcano_kanim	Molten	3x3	MoreGeysers custom assets	Create original full set; replace third-party files	792
+phosphorus_spring	磷泉	geyser_phosphorus_spring_kanim	Liquid	4x2	MoreGeysers custom assets	Create original full set; replace third-party files	815
+sucrose_spring	蔗糖泉	geyser_sucrose_spring_kanim	Liquid	4x2	MoreGeysers custom assets	Create original full set; replace third-party files	838
+super_coolant_spring	超级冷却液泉	geyser_super_coolant_spring_kanim	Liquid	4x2	MoreGeysers custom assets	Create original full set; replace third-party files	861
+room_temp_water_spring	清水温泉	geyser_room_temp_water_spring_kanim	Liquid	4x2	MoreGeysers custom assets	Create original full set; replace third-party files	884
+liquid_methane_spring	液态甲烷泉	geyser_liquid_methane_spring_kanim	Liquid	4x2	MoreGeysers custom assets	Create original full set; replace third-party files	907
+sour_gas_vent	高硫天然气喷孔	geyser_sour_gas_vent_kanim	Gas	2x4	MoreGeysers custom assets	Create original full set; replace third-party files	930
+room_temp_salt_water_spring	盐水温泉	geyser_room_temp_salt_water_spring_kanim	Liquid	4x2	MoreGeysers custom assets	Create original full set; replace third-party files	953
+room_temp_brine_spring	浓盐水温泉	geyser_room_temp_brine_spring_kanim	Liquid	4x2	MoreGeysers custom assets	Create original full set; replace third-party files	976
+hot_ethanol_vent	高温乙醇喷孔	geyser_hot_ethanol_vent_kanim	Gas	2x4	MoreGeysers custom assets	Create original full set; replace third-party files	999
+oxygen_vent	氧气喷孔	geyser_oxygen_vent_kanim	Gas	2x4	MoreGeysers custom assets	Create original full set; replace third-party files	1022
+sucrose_volcano	蔗糖火山	geyser_sucrose_volcano_kanim	Molten	3x3	MoreGeysers custom assets	Create original full set; replace third-party files	1045
+uranium_volcano	铀火山	geyser_uranium_volcano_kanim	Molten	3x3	MoreGeysers custom assets	Create original full set; replace third-party files	1068
+molten_steel	钢火山	geyser_molten_iron_kanim	Molten	3x3	Customize extra borrowing a native animation	Create original full set; replace borrowed appearance	1091
+molten_glass	玻璃火山	geyser_molten_iron_kanim	Molten	3x3	Customize extra borrowing a native animation	Create original full set; replace borrowed appearance	1114
+liquid_coolant	超级冷却剂泉	geyser_liquid_water_slush_kanim	Liquid	4x2	Customize extra borrowing a native animation	Create original full set; replace borrowed appearance	1137
+liquid_ethanol	乙醇泉	geyser_liquid_water_filthy_kanim	Liquid	4x2	Customize extra borrowing a native animation	Create original full set; replace borrowed appearance	1160

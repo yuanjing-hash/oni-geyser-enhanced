@@ -78,11 +78,15 @@ if (Test-Path -LiteralPath $modsPath) {
     $modSettings = [pscustomobject]@{ version = 1; mods = @(); mod_load_in_progress = $false }
 }
 $originalCustomize = @($modSettings.mods | Where-Object { $_.label.distribution_platform -eq 1 -and $_.label.id -eq '1861107947' }) | Select-Object -First 1
+$existingLocal = @($modSettings.mods | Where-Object { $_.label.distribution_platform -eq 0 -and $_.label.id -eq 'CustomizeGeyserComplete' }) | Select-Object -First 1
 $dlcs = @('EXPANSION1_ID')
 $baseEnabled = $true
-if ($null -ne $originalCustomize) {
-    $dlcs = @($originalCustomize.enabledForDlc)
-    $baseEnabled = [bool]$originalCustomize.enabled
+# Upgrades inherit the installed local version's mode. Its Steam predecessor
+# is already disabled after the first installation and is no longer the owner.
+$activationSource = if ($null -ne $existingLocal) { $existingLocal } else { $originalCustomize }
+if ($null -ne $activationSource) {
+    $dlcs = @($activationSource.enabledForDlc)
+    $baseEnabled = [bool]$activationSource.enabled
 }
 if ($dlcs.Count -eq 0 -and !$baseEnabled) { $dlcs = @('EXPANSION1_ID') }
 
@@ -96,7 +100,7 @@ $localEntry = [pscustomobject]@{
     label = [pscustomobject]@{
         distribution_platform = 0
         id = 'CustomizeGeyserComplete'
-        title = '自定义间歇泉·完整中文接管版'
+        title = '自定义间歇泉·原创动画中文版'
         version = 0
     }
     status = 1
@@ -143,7 +147,7 @@ try {
 
 [pscustomobject]@{ installedAt = (Get-Date).ToString('o'); backup = $backupRoot; oniRoot = $OniRoot; modsSha256 = (Get-FileHash -LiteralPath $modsPath).Hash } |
     ConvertTo-Json | Set-Content -LiteralPath (Join-Path $backupRoot 'installation-complete.json') -Encoding UTF8
-Write-Host '安装完成。启动游戏后查看本地模组“自定义间歇泉·完整中文接管版”。'
+Write-Host '安装完成。启动游戏后查看本地模组“自定义间歇泉·原创动画中文版”。'
 Write-Host '读取旧存档时保留当前启用的模组组合。转换目标按钮应显示中文及序号。'
 Write-Host '恢复命令'
 Write-Host "powershell -ExecutionPolicy Bypass -File `"$PSScriptRoot\Restore.ps1`" -BackupPath `"$backupRoot`""
