@@ -1,0 +1,96 @@
+{
+  "id": "room_temp_brine_spring",
+  "source": "generated/room_temp_brine_spring.png",
+  "source_sha256": "d68238f058c1f46011790c074d814c1d36da8c60bd0acab828e2a9b7f7aa8fb6",
+  "authoring_sha256": "1c8ef3bb0e95212fc1b54e6da1d578e9b31a9e8dc0f9f682d7d975a94396260b",
+  "spec_sha256": "a3845ba40cad22289a1d9f343add712712795e13dff467c4257dc920f783122b",
+  "authoring": "independent original motion; transparent sprite extraction only",
+  "sheet_size": [
+    1254,
+    1254
+  ],
+  "separators": [
+    830,
+    617,
+    961
+  ],
+  "parts": {
+    "body": {
+      "crop": [
+        9,
+        22,
+        830,
+        1134
+      ],
+      "size": [
+        821,
+        1112
+      ],
+      "content_bbox": [
+        3,
+        480,
+        817,
+        846
+      ],
+      "sha256": "b565ad59a3cf39472c6facee2204ebf18e842d5e55add3091d33100f40b77d73"
+    },
+    "plume": {
+      "crop": [
+        865,
+        47,
+        1188,
+        617
+      ],
+      "size": [
+        323,
+        570
+      ],
+      "content_bbox": [
+        3,
+        2,
+        320,
+        568
+      ],
+      "sha256": "f857148555d891d4426e62f1562202f78bd70a9753a3659d80d09358bdcb63bd"
+    },
+    "particle": {
+      "crop": [
+        831,
+        618,
+        1076,
+        941
+      ],
+      "size": [
+        245,
+        323
+      ],
+      "content_bbox": [
+        132,
+        106,
+        240,
+        271
+      ],
+      "sha256": "ff832059ed469f65470bc0864527eef15822d5039f7873dd4f3818e0c4f86e97"
+    },
+    "marker": {
+      "crop": [
+        931,
+        982,
+        1224,
+        1223
+      ],
+      "size": [
+        293,
+        241
+      ],
+      "content_bbox": [
+        2,
+        2,
+        201,
+        239
+      ],
+      "sha256": "4636640f38f564d6cbbc93b88e4dd148b8ba6d32a43270c794adcff0fedfd590"
+    }
+  },
+  "visible_alpha_preserved": true
+}

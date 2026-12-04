@@ -1,0 +1,96 @@
+{
+  "id": "hot_ethanol_vent",
+  "source": "generated/hot_ethanol_vent.png",
+  "source_sha256": "b5e2fe3b01a3d97a34f7363ef7f194c3e4e457c076f7140b3e6d2ee11c2b35c7",
+  "authoring_sha256": "1c8ef3bb0e95212fc1b54e6da1d578e9b31a9e8dc0f9f682d7d975a94396260b",
+  "spec_sha256": "9f1b2d2571b1de43b0adda486e60e68f61cb7cb9386d654ca613cac5fcb0e904",
+  "authoring": "independent original motion; transparent sprite extraction only",
+  "sheet_size": [
+    1254,
+    1254
+  ],
+  "separators": [
+    786,
+    649,
+    931
+  ],
+  "parts": {
+    "body": {
+      "crop": [
+        43,
+        18,
+        786,
+        1236
+      ],
+      "size": [
+        743,
+        1218
+      ],
+      "content_bbox": [
+        101,
+        2,
+        597,
+        1213
+      ],
+      "sha256": "eb911367a84f4cc3d54534e4d2fc9c9e75af90957a49a6411f124154f116ea3f"
+    },
+    "plume": {
+      "crop": [
+        787,
+        20,
+        1238,
+        649
+      ],
+      "size": [
+        451,
+        629
+      ],
+      "content_bbox": [
+        13,
+        3,
+        393,
+        609
+      ],
+      "sha256": "871b8156c2b3587428bd4cf5d1072972d1bcd9f12c1846a04df96c279eb317ec"
+    },
+    "particle": {
+      "crop": [
+        799,
+        650,
+        1142,
+        915
+      ],
+      "size": [
+        343,
+        265
+      ],
+      "content_bbox": [
+        97,
+        77,
+        232,
+        208
+      ],
+      "sha256": "b17ac0247068dfd70cb7bca2e982e0726388e59ad11f10ee45250768dde36fc5"
+    },
+    "marker": {
+      "crop": [
+        837,
+        947,
+        1200,
+        1224
+      ],
+      "size": [
+        363,
+        277
+      ],
+      "content_bbox": [
+        13,
+        5,
+        262,
+        274
+      ],
+      "sha256": "628131d268137a3288ca0b1337699d6b3b0c0ebf9747ed248f72cc6f0ff0673e"
+    }
+  },
+  "visible_alpha_preserved": true
+}

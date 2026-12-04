@@ -1,0 +1,96 @@
+{
+  "id": "room_temp_water_spring",
+  "source": "generated/room_temp_water_spring.png",
+  "source_sha256": "a952827ed0f5e73f92e2ec6b209f08fdff9822ee6f850b3222d11adb205a05fe",
+  "authoring_sha256": "1c8ef3bb0e95212fc1b54e6da1d578e9b31a9e8dc0f9f682d7d975a94396260b",
+  "spec_sha256": "2026785aca43178aafabb1beb83d169c3fca92713ed0b8df4b4d2d5d7c90826c",
+  "authoring": "independent original motion; transparent sprite extraction only",
+  "sheet_size": [
+    1254,
+    1254
+  ],
+  "separators": [
+    834,
+    633,
+    953
+  ],
+  "parts": {
+    "body": {
+      "crop": [
+        0,
+        39,
+        834,
+        1150
+      ],
+      "size": [
+        834,
+        1111
+      ],
+      "content_bbox": [
+        8,
+        436,
+        830,
+        815
+      ],
+      "sha256": "590ea52f435acd30e5793f2c3479d2a2009d3e918cb83dc1585a8dab341bcb9b"
+    },
+    "plume": {
+      "crop": [
+        837,
+        25,
+        1192,
+        619
+      ],
+      "size": [
+        355,
+        594
+      ],
+      "content_bbox": [
+        43,
+        25,
+        352,
+        571
+      ],
+      "sha256": "f40d0b95584b558543c689a0ef21b3bdd04ee601709cbc3f8cb60186a388169e"
+    },
+    "particle": {
+      "crop": [
+        835,
+        648,
+        1240,
+        942
+      ],
+      "size": [
+        405,
+        294
+      ],
+      "content_bbox": [
+        138,
+        70,
+        252,
+        237
+      ],
+      "sha256": "e98381fb33b720b2ec2eb3524d8fe62056c1d92eb20626937d6613bbeefc8cf6"
+    },
+    "marker": {
+      "crop": [
+        953,
+        965,
+        1168,
+        1218
+      ],
+      "size": [
+        215,
+        253
+      ],
+      "content_bbox": [
+        5,
+        4,
+        211,
+        249
+      ],
+      "sha256": "68c6a10fcfff06e13387d6c673618ec6f76bd51ef833089ef4ea5445ebc57d95"
+    }
+  },
+  "visible_alpha_preserved": true
+}

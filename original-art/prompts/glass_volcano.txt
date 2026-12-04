@@ -1,0 +1,8 @@
+Create an ORIGINAL 2D game-animation asset sheet for a molten GLASS VOLCANO, hand-drawn underground geology, bold slightly irregular dark charcoal outlines, clean cel shading, tactile mineral shapes, restrained highlights, readable at small game scale. A low broad volcanic mound made of smoky obsidian and large translucent aquamarine glass shards with amber molten glass glowing inside a central opening. No existing game art is supplied; invent the entire design.
+
+OUTPUT: square 1024x1024 image, truly transparent background, no text, no labels, no borders, no ground plane, no shadows outside sprites. Four completely separated sprites in these exact regions, keep at least24px transparent margins inside every region:
+1 BODY: x0-639, y0-1023 (left62.5% of square). Put ONE entire broad low mound here, centered, roughly560px wide and420px high. Calm resting pose, central opening visible, absolutely no tall erupting plume attached. Include all parts of the mound with no cutoffs.
+2 ERUPTION PLUME: x640-1023,y0-511 (upper right). One detached thin rising molten amber-glass fountain, tapering irregularly with a few fused bright drops, transparent gaps, around200px wide and400px tall. No rocks or ground.
+3 PARTICLE: x640-1023,y512-767 (middle right). One single detached glowing amber molten-glass droplet, about100px, a small tapered tear shape.
+4 STUDY MARKER: x640-1023,y768-1023 (bottom right). One tiny original surveying flag on a short stake with a teal pennant and a pale checkmark-like geometric diamond (no lettering), about100px high.
+Sprites cannot overlap their region. Every area outside these four sprites is transparent. Body and effects share the same crisp hand-drawn style.

@@ -1,0 +1,96 @@
+{
+  "id": "iridium_volcano",
+  "source": "generated/iridium_volcano.png",
+  "source_sha256": "20e2ed27a65fe287a0399c1a61586723a1038e99725a56e448aad2ddbcb59bf2",
+  "authoring_sha256": "1c8ef3bb0e95212fc1b54e6da1d578e9b31a9e8dc0f9f682d7d975a94396260b",
+  "spec_sha256": "5ebe192827750c936b8c4f00d0e2774d75e6422d8e8f14fc1316be488b3caba4",
+  "authoring": "independent original motion; transparent sprite extraction only",
+  "sheet_size": [
+    1254,
+    1254
+  ],
+  "separators": [
+    822,
+    654,
+    938
+  ],
+  "parts": {
+    "body": {
+      "crop": [
+        0,
+        19,
+        822,
+        1172
+      ],
+      "size": [
+        822,
+        1153
+      ],
+      "content_bbox": [
+        10,
+        373,
+        820,
+        921
+      ],
+      "sha256": "aa9478baaf321e4b37d90b06c14210e6234d8b8bd14f9696b2c7bf7c55511ff0"
+    },
+    "plume": {
+      "crop": [
+        823,
+        30,
+        1205,
+        646
+      ],
+      "size": [
+        382,
+        616
+      ],
+      "content_bbox": [
+        39,
+        3,
+        377,
+        614
+      ],
+      "sha256": "1727ebf748dfaaef5a9d5e99f3af25babb57f4d188017635f9a36c8726af4f82"
+    },
+    "particle": {
+      "crop": [
+        837,
+        663,
+        1206,
+        900
+      ],
+      "size": [
+        369,
+        237
+      ],
+      "content_bbox": [
+        129,
+        84,
+        280,
+        228
+      ],
+      "sha256": "21f94a85a2b3995cbc84cdcacab6cb4a6fd4c9d552b4867de6eddac0d56d9606"
+    },
+    "marker": {
+      "crop": [
+        941,
+        977,
+        1238,
+        1236
+      ],
+      "size": [
+        297,
+        259
+      ],
+      "content_bbox": [
+        16,
+        3,
+        226,
+        245
+      ],
+      "sha256": "f9b0fd8642ca6b30e8bc324e2e749e782cc84c758caae392c061968e29eb847b"
+    }
+  },
+  "visible_alpha_preserved": true
+}

@@ -1,0 +1,96 @@
+{
+  "id": "molten_glass",
+  "source": "generated/molten_glass.png",
+  "source_sha256": "4dcaa5747eeaf1b8fb1a9b07d839c69ed4d631eaca3189be27b7ee47d97654e6",
+  "authoring_sha256": "1c8ef3bb0e95212fc1b54e6da1d578e9b31a9e8dc0f9f682d7d975a94396260b",
+  "spec_sha256": "0b939994b801fe37816c16ec2e62c5773f684e3797afd15b1165ec51da066ab1",
+  "authoring": "independent original motion; transparent sprite extraction only",
+  "sheet_size": [
+    1254,
+    1254
+  ],
+  "separators": [
+    821,
+    642,
+    891
+  ],
+  "parts": {
+    "body": {
+      "crop": [
+        0,
+        17,
+        817,
+        1181
+      ],
+      "size": [
+        817,
+        1164
+      ],
+      "content_bbox": [
+        13,
+        428,
+        814,
+        892
+      ],
+      "sha256": "54cdec65a262221090db97848ac42c4ad463edccc86e32ccd11bc69b84ce16a4"
+    },
+    "plume": {
+      "crop": [
+        825,
+        39,
+        1209,
+        595
+      ],
+      "size": [
+        384,
+        556
+      ],
+      "content_bbox": [
+        9,
+        2,
+        381,
+        548
+      ],
+      "sha256": "3d51b821f78b286bc2b41c2e6b18ee98ef65848fabf9837bee69a43002a67157"
+    },
+    "particle": {
+      "crop": [
+        965,
+        689,
+        1238,
+        844
+      ],
+      "size": [
+        273,
+        155
+      ],
+      "content_bbox": [
+        5,
+        3,
+        119,
+        150
+      ],
+      "sha256": "b0495405341b7fb6d3e9b775a2d36abb14f3478c8f6036ee2a40f528a6af0804"
+    },
+    "marker": {
+      "crop": [
+        917,
+        939,
+        1168,
+        1211
+      ],
+      "size": [
+        251,
+        272
+      ],
+      "content_bbox": [
+        36,
+        2,
+        249,
+        270
+      ],
+      "sha256": "6d576676082e22d88a37e4de119e47a29815e8c2f3125082007a8354fccf572e"
+    }
+  },
+  "visible_alpha_preserved": true
+}

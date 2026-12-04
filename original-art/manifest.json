@@ -1,0 +1,397 @@
+{
+  "schema_version": 1,
+  "authoring_contract": {
+    "canvas": "square, arbitrary pixel size; normalized crop regions",
+    "body": [
+      0,
+      0,
+      0.625,
+      1
+    ],
+    "plume": [
+      0.625,
+      0,
+      1,
+      0.5
+    ],
+    "particle": [
+      0.625,
+      0.5,
+      1,
+      0.75
+    ],
+    "tracker": [
+      0.625,
+      0.75,
+      1,
+      1
+    ],
+    "required_clips": [
+      "inactive",
+      "shake",
+      "erupt",
+      "tracker"
+    ],
+    "required_symbols": [
+      "geotracker_target"
+    ],
+    "native_retained_count": 26,
+    "simulation_outlet": [
+      0,
+      1
+    ],
+    "visual_outlet": "Per-type visual alignment only; must be finite and within footprint; does not change simulation"
+  },
+  "sets": [
+    {
+      "id": "chlorine_gas_cool",
+      "display_name": "低温氯气喷孔",
+      "shape": "Gas",
+      "width": 2,
+      "height": 4,
+      "animation": "oni_original_chlorine_gas_cool_kanim",
+      "asset_name": "oni_original_chlorine_gas_cool",
+      "source": "generated/chlorine_gas_cool.png",
+      "visual_outlet": [
+        0.03,
+        0.29
+      ]
+    },
+    {
+      "id": "glass_volcano",
+      "display_name": "玻璃火山",
+      "shape": "Molten",
+      "width": 3,
+      "height": 3,
+      "animation": "oni_original_glass_volcano_kanim",
+      "asset_name": "oni_original_glass_volcano",
+      "source": "generated/glass_volcano.png",
+      "visual_outlet": [
+        0,
+        1.05
+      ]
+    },
+    {
+      "id": "lead_volcano",
+      "display_name": "铅火山",
+      "shape": "Molten",
+      "width": 3,
+      "height": 3,
+      "animation": "oni_original_lead_volcano_kanim",
+      "asset_name": "oni_original_lead_volcano",
+      "source": "generated/lead_volcano.png",
+      "visual_outlet": [
+        0,
+        1.32
+      ]
+    },
+    {
+      "id": "salt_volcano",
+      "display_name": "盐火山",
+      "shape": "Molten",
+      "width": 3,
+      "height": 3,
+      "animation": "oni_original_salt_volcano_kanim",
+      "asset_name": "oni_original_salt_volcano",
+      "source": "generated/salt_volcano.png",
+      "visual_outlet": [
+        0.06,
+        0.63
+      ]
+    },
+    {
+      "id": "carbon_volcano",
+      "display_name": "碳火山",
+      "shape": "Molten",
+      "width": 3,
+      "height": 3,
+      "animation": "oni_original_carbon_volcano_kanim",
+      "asset_name": "oni_original_carbon_volcano",
+      "source": "generated/carbon_volcano.png",
+      "visual_outlet": [
+        0.06,
+        1.26
+      ]
+    },
+    {
+      "id": "steel_volcano",
+      "display_name": "钢火山",
+      "shape": "Molten",
+      "width": 3,
+      "height": 3,
+      "animation": "oni_original_steel_volcano_kanim",
+      "asset_name": "oni_original_steel_volcano",
+      "source": "generated/steel_volcano.png",
+      "visual_outlet": [
+        0,
+        1.29
+      ]
+    },
+    {
+      "id": "iridium_volcano",
+      "display_name": "铱火山",
+      "shape": "Molten",
+      "width": 3,
+      "height": 3,
+      "animation": "oni_original_iridium_volcano_kanim",
+      "asset_name": "oni_original_iridium_volcano",
+      "source": "generated/iridium_volcano.png",
+      "visual_outlet": [
+        0,
+        0.83
+      ]
+    },
+    {
+      "id": "zinc_volcano",
+      "display_name": "锌火山",
+      "shape": "Molten",
+      "width": 3,
+      "height": 3,
+      "animation": "oni_original_zinc_volcano_kanim",
+      "asset_name": "oni_original_zinc_volcano",
+      "source": "generated/zinc_volcano.png",
+      "visual_outlet": [
+        0,
+        1.09
+      ]
+    },
+    {
+      "id": "nickel_volcano",
+      "display_name": "镍火山",
+      "shape": "Molten",
+      "width": 3,
+      "height": 3,
+      "animation": "oni_original_nickel_volcano_kanim",
+      "asset_name": "oni_original_nickel_volcano",
+      "source": "generated/nickel_volcano.png",
+      "visual_outlet": [
+        0,
+        1.34
+      ]
+    },
+    {
+      "id": "phosphorus_spring",
+      "display_name": "磷泉",
+      "shape": "Liquid",
+      "width": 4,
+      "height": 2,
+      "animation": "oni_original_phosphorus_spring_kanim",
+      "asset_name": "oni_original_phosphorus_spring",
+      "source": "generated/phosphorus_spring.png",
+      "visual_outlet": [
+        0,
+        0.61
+      ]
+    },
+    {
+      "id": "sucrose_spring",
+      "display_name": "蔗糖泉",
+      "shape": "Liquid",
+      "width": 4,
+      "height": 2,
+      "animation": "oni_original_sucrose_spring_kanim",
+      "asset_name": "oni_original_sucrose_spring",
+      "source": "generated/sucrose_spring.png",
+      "visual_outlet": [
+        0,
+        0.75
+      ]
+    },
+    {
+      "id": "super_coolant_spring",
+      "display_name": "超级冷却液泉",
+      "shape": "Liquid",
+      "width": 4,
+      "height": 2,
+      "animation": "oni_original_super_coolant_spring_kanim",
+      "asset_name": "oni_original_super_coolant_spring",
+      "source": "generated/super_coolant_spring.png",
+      "visual_outlet": [
+        0,
+        0.54
+      ]
+    },
+    {
+      "id": "room_temp_water_spring",
+      "display_name": "清水温泉",
+      "shape": "Liquid",
+      "width": 4,
+      "height": 2,
+      "animation": "oni_original_room_temp_water_spring_kanim",
+      "asset_name": "oni_original_room_temp_water_spring",
+      "source": "generated/room_temp_water_spring.png",
+      "visual_outlet": [
+        0,
+        0.49
+      ]
+    },
+    {
+      "id": "liquid_methane_spring",
+      "display_name": "液态甲烷泉",
+      "shape": "Liquid",
+      "width": 4,
+      "height": 2,
+      "animation": "oni_original_liquid_methane_spring_kanim",
+      "asset_name": "oni_original_liquid_methane_spring",
+      "source": "generated/liquid_methane_spring.png",
+      "visual_outlet": [
+        0,
+        0.46
+      ]
+    },
+    {
+      "id": "sour_gas_vent",
+      "display_name": "高硫天然气喷孔",
+      "shape": "Gas",
+      "width": 2,
+      "height": 4,
+      "animation": "oni_original_sour_gas_vent_kanim",
+      "asset_name": "oni_original_sour_gas_vent",
+      "source": "generated/sour_gas_vent.png",
+      "visual_outlet": [
+        0,
+        0.28
+      ]
+    },
+    {
+      "id": "room_temp_salt_water_spring",
+      "display_name": "盐水温泉",
+      "shape": "Liquid",
+      "width": 4,
+      "height": 2,
+      "animation": "oni_original_room_temp_salt_water_spring_kanim",
+      "asset_name": "oni_original_room_temp_salt_water_spring",
+      "source": "generated/room_temp_salt_water_spring.png",
+      "visual_outlet": [
+        0,
+        0.79
+      ]
+    },
+    {
+      "id": "room_temp_brine_spring",
+      "display_name": "浓盐水温泉",
+      "shape": "Liquid",
+      "width": 4,
+      "height": 2,
+      "animation": "oni_original_room_temp_brine_spring_kanim",
+      "asset_name": "oni_original_room_temp_brine_spring",
+      "source": "generated/room_temp_brine_spring.png",
+      "visual_outlet": [
+        0,
+        0.81
+      ]
+    },
+    {
+      "id": "hot_ethanol_vent",
+      "display_name": "高温乙醇喷孔",
+      "shape": "Gas",
+      "width": 2,
+      "height": 4,
+      "animation": "oni_original_hot_ethanol_vent_kanim",
+      "asset_name": "oni_original_hot_ethanol_vent",
+      "source": "generated/hot_ethanol_vent.png",
+      "visual_outlet": [
+        0,
+        0.44
+      ]
+    },
+    {
+      "id": "oxygen_vent",
+      "display_name": "氧气喷孔",
+      "shape": "Gas",
+      "width": 2,
+      "height": 4,
+      "animation": "oni_original_oxygen_vent_kanim",
+      "asset_name": "oni_original_oxygen_vent",
+      "source": "generated/oxygen_vent.png",
+      "visual_outlet": [
+        0.06,
+        0.94
+      ]
+    },
+    {
+      "id": "sucrose_volcano",
+      "display_name": "蔗糖火山",
+      "shape": "Molten",
+      "width": 3,
+      "height": 3,
+      "animation": "oni_original_sucrose_volcano_kanim",
+      "asset_name": "oni_original_sucrose_volcano",
+      "source": "generated/sucrose_volcano.png",
+      "visual_outlet": [
+        0,
+        1.39
+      ]
+    },
+    {
+      "id": "uranium_volcano",
+      "display_name": "铀火山",
+      "shape": "Molten",
+      "width": 3,
+      "height": 3,
+      "animation": "oni_original_uranium_volcano_kanim",
+      "asset_name": "oni_original_uranium_volcano",
+      "source": "generated/uranium_volcano.png",
+      "visual_outlet": [
+        0,
+        1.26
+      ]
+    },
+    {
+      "id": "molten_steel",
+      "display_name": "钢火山",
+      "shape": "Molten",
+      "width": 3,
+      "height": 3,
+      "animation": "oni_original_molten_steel_kanim",
+      "asset_name": "oni_original_molten_steel",
+      "source": "generated/molten_steel.png",
+      "visual_outlet": [
+        0,
+        1.46
+      ]
+    },
+    {
+      "id": "molten_glass",
+      "display_name": "玻璃火山",
+      "shape": "Molten",
+      "width": 3,
+      "height": 3,
+      "animation": "oni_original_molten_glass_kanim",
+      "asset_name": "oni_original_molten_glass",
+      "source": "generated/molten_glass.png",
+      "visual_outlet": [
+        0,
+        1.32
+      ]
+    },
+    {
+      "id": "liquid_coolant",
+      "display_name": "超级冷却剂泉",
+      "shape": "Liquid",
+      "width": 4,
+      "height": 2,
+      "animation": "oni_original_liquid_coolant_kanim",
+      "asset_name": "oni_original_liquid_coolant",
+      "source": "generated/liquid_coolant.png",
+      "visual_outlet": [
+        0.02,
+        0.59
+      ]
+    },
+    {
+      "id": "liquid_ethanol",
+      "display_name": "乙醇泉",
+      "shape": "Liquid",
+      "width": 4,
+      "height": 2,
+      "animation": "oni_original_liquid_ethanol_kanim",
+      "asset_name": "oni_original_liquid_ethanol",
+      "source": "generated/liquid_ethanol.png",
+      "visual_outlet": [
+        0,
+        0.57
+      ]
+    }
+  ]
+}

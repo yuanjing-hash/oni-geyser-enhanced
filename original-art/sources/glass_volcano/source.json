@@ -1,0 +1,96 @@
+{
+  "id": "glass_volcano",
+  "source": "generated/glass_volcano.png",
+  "source_sha256": "4b68c8a070466d2c63861832ccae4446dd1278c80c3949cc1fb0ba97f2cf0461",
+  "authoring_sha256": "1c8ef3bb0e95212fc1b54e6da1d578e9b31a9e8dc0f9f682d7d975a94396260b",
+  "spec_sha256": "a4b55ad29712c138e08b1b3f6a136d0d45fda6dadaef816f3e18d95eddc10bf6",
+  "authoring": "independent original motion; transparent sprite extraction only",
+  "sheet_size": [
+    1254,
+    1254
+  ],
+  "separators": [
+    868,
+    621,
+    952
+  ],
+  "parts": {
+    "body": {
+      "crop": [
+        0,
+        10,
+        868,
+        1230
+      ],
+      "size": [
+        868,
+        1220
+      ],
+      "content_bbox": [
+        19,
+        428,
+        865,
+        886
+      ],
+      "sha256": "b15a5fdae0fe9dfdb26788d34b12189148d2469fc2c47becc5abe184b1f5c3d9"
+    },
+    "plume": {
+      "crop": [
+        869,
+        17,
+        1218,
+        621
+      ],
+      "size": [
+        349,
+        604
+      ],
+      "content_bbox": [
+        81,
+        2,
+        284,
+        568
+      ],
+      "sha256": "bb77d06b77df24f728ef95789ad10b775cf33c32e9c1e757ac03d12c83d0b2d1"
+    },
+    "particle": {
+      "crop": [
+        875,
+        622,
+        1234,
+        925
+      ],
+      "size": [
+        359,
+        303
+      ],
+      "content_bbox": [
+        124,
+        60,
+        225,
+        245
+      ],
+      "sha256": "01a369ded86b21135b418bfccbb56d101f90a664ce1057d8a447bb7bcb0185d2"
+    },
+    "marker": {
+      "crop": [
+        987,
+        980,
+        1238,
+        1206
+      ],
+      "size": [
+        251,
+        226
+      ],
+      "content_bbox": [
+        3,
+        8,
+        185,
+        220
+      ],
+      "sha256": "ff7758322e66df19c6ff178af52481fe5bf3b612644609c5a93f383227c280e3"
+    }
+  },
+  "visible_alpha_preserved": true
+}

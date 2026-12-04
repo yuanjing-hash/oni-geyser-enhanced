@@ -1,0 +1,96 @@
+{
+  "id": "lead_volcano",
+  "source": "generated/lead_volcano.png",
+  "source_sha256": "93239431b2dd95ed58f462ede4ed12e54d92eac8120c3231ab74b2bf07029064",
+  "authoring_sha256": "1c8ef3bb0e95212fc1b54e6da1d578e9b31a9e8dc0f9f682d7d975a94396260b",
+  "spec_sha256": "88bf69ae8ea029657b5e226d8d4be9679404d9421c0cc90f66fe589cf8ac1484",
+  "authoring": "independent original motion; transparent sprite extraction only",
+  "sheet_size": [
+    1254,
+    1254
+  ],
+  "separators": [
+    833,
+    651,
+    915
+  ],
+  "parts": {
+    "body": {
+      "crop": [
+        16,
+        128,
+        822,
+        1182
+      ],
+      "size": [
+        806,
+        1054
+      ],
+      "content_bbox": [
+        3,
+        293,
+        803,
+        771
+      ],
+      "sha256": "1bdc6bf5a4dd40644557ba0e51371599a0028191f17a24625195593f6105d221"
+    },
+    "plume": {
+      "crop": [
+        845,
+        46,
+        1222,
+        611
+      ],
+      "size": [
+        377,
+        565
+      ],
+      "content_bbox": [
+        18,
+        2,
+        373,
+        555
+      ],
+      "sha256": "8e7538f261c11f7441b4d2532af9c20f814de7c46cbd393f0090f9664eba3830"
+    },
+    "particle": {
+      "crop": [
+        957,
+        691,
+        1087,
+        880
+      ],
+      "size": [
+        130,
+        189
+      ],
+      "content_bbox": [
+        2,
+        2,
+        127,
+        184
+      ],
+      "sha256": "6f99851c194e574090d0723dd79103e69769c2be69e9f2a969b132a94a8a5206"
+    },
+    "marker": {
+      "crop": [
+        931,
+        951,
+        1156,
+        1210
+      ],
+      "size": [
+        225,
+        259
+      ],
+      "content_bbox": [
+        2,
+        3,
+        221,
+        257
+      ],
+      "sha256": "ddc94ba140dea7fa0eee91c3582560df9465ac63feae70259a6db9c2067b6ec3"
+    }
+  },
+  "visible_alpha_preserved": true
+}

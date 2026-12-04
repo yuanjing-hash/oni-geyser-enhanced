@@ -1,0 +1,96 @@
+{
+  "id": "salt_volcano",
+  "source": "generated/salt_volcano.png",
+  "source_sha256": "514a299f1e90fbcd78ac620cc4c3cbe01cbce48f41b50fcac0eef5f4ea7e0094",
+  "authoring_sha256": "1c8ef3bb0e95212fc1b54e6da1d578e9b31a9e8dc0f9f682d7d975a94396260b",
+  "spec_sha256": "d18f5abdc0f1d59f0ce08ae2c903828a9793fc474c7b0b60c30eac44fb9fc078",
+  "authoring": "independent original motion; transparent sprite extraction only",
+  "sheet_size": [
+    1254,
+    1254
+  ],
+  "separators": [
+    794,
+    629,
+    919
+  ],
+  "parts": {
+    "body": {
+      "crop": [
+        17,
+        19,
+        794,
+        1254
+      ],
+      "size": [
+        777,
+        1235
+      ],
+      "content_bbox": [
+        59,
+        401,
+        772,
+        870
+      ],
+      "sha256": "a3ea3785da8ba026019a253675d70e0f079546d77f5dcdbebb25a3a21685cfc1"
+    },
+    "plume": {
+      "crop": [
+        795,
+        55,
+        1240,
+        629
+      ],
+      "size": [
+        445,
+        574
+      ],
+      "content_bbox": [
+        45,
+        96,
+        352,
+        564
+      ],
+      "sha256": "f7efaa7ec8f7912b5abd149f4087d4109f2b45712ada10954893e354efbbcb4b"
+    },
+    "particle": {
+      "crop": [
+        807,
+        630,
+        1222,
+        912
+      ],
+      "size": [
+        415,
+        282
+      ],
+      "content_bbox": [
+        118,
+        103,
+        214,
+        199
+      ],
+      "sha256": "4b23b92adba0b5573c144e756031bac571613e8c1cd0c2596ba4b6c4a4ae76eb"
+    },
+    "marker": {
+      "crop": [
+        805,
+        926,
+        1210,
+        1238
+      ],
+      "size": [
+        405,
+        312
+      ],
+      "content_bbox": [
+        105,
+        2,
+        260,
+        209
+      ],
+      "sha256": "cd7ec595e22f6ae62f7d5dfcb3e7de75ff265bf9a0504d0de0d56bc0c1fd082b"
+    }
+  },
+  "visible_alpha_preserved": true
+}

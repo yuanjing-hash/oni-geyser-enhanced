@@ -1,0 +1,96 @@
+{
+  "id": "steel_volcano",
+  "source": "generated/steel_volcano.png",
+  "source_sha256": "b4fd3732f1c0d8fd91b5bde273de1ec41619abd092ca4e1eda7638dfcc5a67ec",
+  "authoring_sha256": "1c8ef3bb0e95212fc1b54e6da1d578e9b31a9e8dc0f9f682d7d975a94396260b",
+  "spec_sha256": "2105ad660d055f2f08b620e1ffb94a50c0da2f87e1262ab12faa6cbf3b4d64cf",
+  "authoring": "independent original motion; transparent sprite extraction only",
+  "sheet_size": [
+    1254,
+    1254
+  ],
+  "separators": [
+    851,
+    680,
+    910
+  ],
+  "parts": {
+    "body": {
+      "crop": [
+        0,
+        37,
+        850,
+        1152
+      ],
+      "size": [
+        850,
+        1115
+      ],
+      "content_bbox": [
+        13,
+        349,
+        847,
+        895
+      ],
+      "sha256": "579057ff95b09a1391b99e101febbf4cf904a0b4ad9a2e967ea0a0233e87677a"
+    },
+    "plume": {
+      "crop": [
+        853,
+        42,
+        1226,
+        625
+      ],
+      "size": [
+        373,
+        583
+      ],
+      "content_bbox": [
+        3,
+        3,
+        349,
+        575
+      ],
+      "sha256": "baabaee44ceb3e33851c376f570a04cd1f5c876af5655ee2e711192c0c1e7697"
+    },
+    "particle": {
+      "crop": [
+        972,
+        735,
+        1091,
+        852
+      ],
+      "size": [
+        119,
+        117
+      ],
+      "content_bbox": [
+        2,
+        3,
+        114,
+        115
+      ],
+      "sha256": "fe1a7a82ebed97375d87f90a4319eeb19830f2036644ebbc448fb040326e9f5c"
+    },
+    "marker": {
+      "crop": [
+        956,
+        969,
+        1153,
+        1217
+      ],
+      "size": [
+        197,
+        248
+      ],
+      "content_bbox": [
+        2,
+        2,
+        194,
+        245
+      ],
+      "sha256": "86f3441b022f8b8c8f6f12f474c2b51e3f97522ff03df31eab9600acb833da94"
+    }
+  },
+  "visible_alpha_preserved": true
+}

@@ -1,0 +1,96 @@
+{
+  "id": "sucrose_spring",
+  "source": "generated/sucrose_spring.png",
+  "source_sha256": "df3beb3f2e39574960878e6a13e629742bb6a1fab9193b11ff7a8bbe967f9986",
+  "authoring_sha256": "1c8ef3bb0e95212fc1b54e6da1d578e9b31a9e8dc0f9f682d7d975a94396260b",
+  "spec_sha256": "7b42be8640f5d0d9be8aa4c9f1ec4d46183bcad2300379135762484042424f3d",
+  "authoring": "independent original motion; transparent sprite extraction only",
+  "sheet_size": [
+    1254,
+    1254
+  ],
+  "separators": [
+    856,
+    643,
+    917
+  ],
+  "parts": {
+    "body": {
+      "crop": [
+        0,
+        35,
+        831,
+        1131
+      ],
+      "size": [
+        831,
+        1096
+      ],
+      "content_bbox": [
+        20,
+        431,
+        827,
+        794
+      ],
+      "sha256": "ec2380f0392f45f06210f43e306005cff294ce0f34a4de6083cafe5c85d07916"
+    },
+    "plume": {
+      "crop": [
+        882,
+        29,
+        1218,
+        611
+      ],
+      "size": [
+        336,
+        582
+      ],
+      "content_bbox": [
+        4,
+        3,
+        333,
+        578
+      ],
+      "sha256": "7a9e6a028084fe8a84f720c7c31c67daf10ead3d81843c3af5197e3b14fd8efd"
+    },
+    "particle": {
+      "crop": [
+        970,
+        676,
+        1210,
+        878
+      ],
+      "size": [
+        240,
+        202
+      ],
+      "content_bbox": [
+        4,
+        38,
+        110,
+        198
+      ],
+      "sha256": "138abceeab89293ddbc8ccf04265e3faea6d26af4b873b6d4494cd65b0c2596b"
+    },
+    "marker": {
+      "crop": [
+        960,
+        956,
+        1234,
+        1218
+      ],
+      "size": [
+        274,
+        262
+      ],
+      "content_bbox": [
+        2,
+        3,
+        198,
+        257
+      ],
+      "sha256": "2d2115390b95e580046cbf971f9955a9e65462de8326c88c0f18ea20d51e55c4"
+    }
+  },
+  "visible_alpha_preserved": true
+}

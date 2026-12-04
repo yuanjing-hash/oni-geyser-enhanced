@@ -1,0 +1,96 @@
+{
+  "id": "oxygen_vent",
+  "source": "generated/oxygen_vent.png",
+  "source_sha256": "5cde4d194f99156f52576f0fa97c475678af951fa767bc136ff317b6a0c0a614",
+  "authoring_sha256": "1c8ef3bb0e95212fc1b54e6da1d578e9b31a9e8dc0f9f682d7d975a94396260b",
+  "spec_sha256": "32b42231cc327336ff5b21b9a6f504df7d647cc63c402328bebc765ea6d81746",
+  "authoring": "independent original motion; transparent sprite extraction only",
+  "sheet_size": [
+    1254,
+    1254
+  ],
+  "separators": [
+    729,
+    689,
+    959
+  ],
+  "parts": {
+    "body": {
+      "crop": [
+        0,
+        31,
+        728,
+        1230
+      ],
+      "size": [
+        728,
+        1199
+      ],
+      "content_bbox": [
+        96,
+        29,
+        720,
+        1185
+      ],
+      "sha256": "1d81b010f2d4b3c51a6ebb10d10189f4bdf388ed225452c84605df3957f495c7"
+    },
+    "plume": {
+      "crop": [
+        730,
+        23,
+        1224,
+        689
+      ],
+      "size": [
+        494,
+        666
+      ],
+      "content_bbox": [
+        88,
+        41,
+        407,
+        581
+      ],
+      "sha256": "5bcc15487964e08c1675f7157d0e0efc0c0c0be75494a8bc5cbfcbe4cbe429f0"
+    },
+    "particle": {
+      "crop": [
+        738,
+        690,
+        1174,
+        951
+      ],
+      "size": [
+        436,
+        261
+      ],
+      "content_bbox": [
+        177,
+        55,
+        305,
+        189
+      ],
+      "sha256": "18cabe0d91264139f953a5adec75191bdfefcea77bb3c7a5c5e367d80e46c905"
+    },
+    "marker": {
+      "crop": [
+        740,
+        968,
+        1232,
+        1230
+      ],
+      "size": [
+        492,
+        262
+      ],
+      "content_bbox": [
+        188,
+        5,
+        384,
+        244
+      ],
+      "sha256": "f5b4b8a897f1e4462e0c12ab988cd527299c73f1293ad3c53e1eb864bfc9d449"
+    }
+  },
+  "visible_alpha_preserved": true
+}

@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "sets": [
+    {
+      "id": "carbon_volcano",
+      "source_sha256": "4ade4f66856339358012824525461ee68fac7f3c44671901d3dcaf02ebf27758",
+      "generator": "image_gen",
+      "prompt_file": "prompts/carbon_volcano.txt",
+      "reviewed": true
+    },
+    {
+      "id": "chlorine_gas_cool",
+      "source_sha256": "471d56a712017136efa5123225908157ecc5d334b05bbc6b40dbd43a22242f67",
+      "generator": "image_gen",
+      "prompt_file": "prompts/chlorine_gas_cool.txt",
+      "reviewed": true
+    },
+    {
+      "id": "glass_volcano",
+      "source_sha256": "4b68c8a070466d2c63861832ccae4446dd1278c80c3949cc1fb0ba97f2cf0461",
+      "generator": "image_gen",
+      "prompt_file": "prompts/glass_volcano.txt",
+      "reviewed": true
+    },
+    {
+      "id": "hot_ethanol_vent",
+      "source_sha256": "b5e2fe3b01a3d97a34f7363ef7f194c3e4e457c076f7140b3e6d2ee11c2b35c7",
+      "generator": "image_gen",
+      "prompt_file": "prompts/hot_ethanol_vent.txt",
+      "reviewed": true
+    },
+    {
+      "id": "iridium_volcano",
+      "source_sha256": "20e2ed27a65fe287a0399c1a61586723a1038e99725a56e448aad2ddbcb59bf2",
+      "generator": "image_gen",
+      "prompt_file": "prompts/iridium_volcano.txt",
+      "reviewed": true
+    },
+    {
+      "id": "lead_volcano",
+      "source_sha256": "93239431b2dd95ed58f462ede4ed12e54d92eac8120c3231ab74b2bf07029064",
+      "generator": "image_gen",
+      "prompt_file": "prompts/lead_volcano.txt",
+      "reviewed": true
+    },
+    {
+      "id": "liquid_coolant",
+      "source_sha256": "76dcde3ca6c63475d32e0215a0411fb5533253b163e127beba339299ad63d121",
+      "generator": "image_gen",
+      "prompt_file": "prompts/liquid_coolant.txt",
+      "reviewed": true
+    },
+    {
+      "id": "liquid_ethanol",
+      "source_sha256": "de085b2a6c5eac60f2fb8883b88c26891f4276c66b90c4325bec5ea2968fa92a",
+      "generator": "image_gen",
+      "prompt_file": "prompts/liquid_ethanol.txt",
+      "reviewed": true
+    },
+    {
+      "id": "liquid_methane_spring",
+      "source_sha256": "1801eeb827adce5ef70b28fff5c8c58ec29877579bf8cb70d87e4d03123018b4",
+      "generator": "image_gen",
+      "prompt_file": "prompts/liquid_methane_spring.txt",
+      "reviewed": true
+    },
+    {
+      "id": "molten_glass",
+      "source_sha256": "4dcaa5747eeaf1b8fb1a9b07d839c69ed4d631eaca3189be27b7ee47d97654e6",
+      "generator": "image_gen",
+      "prompt_file": "prompts/molten_glass.txt",
+      "reviewed": true
+    },
+    {
+      "id": "molten_steel",
+      "source_sha256": "8c40285f69edad23e940f59043ca50507f638bf17fa8c77b23c80d753cc8b230",
+      "generator": "image_gen",
+      "prompt_file": "prompts/molten_steel.txt",
+      "reviewed": true
+    },
+    {
+      "id": "nickel_volcano",
+      "source_sha256": "8501279222adf22e14f4eeedb2d663951a1a4c01efcca9e680787f334dbfd096",
+      "generator": "image_gen",
+      "prompt_file": "prompts/nickel_volcano.txt",
+      "reviewed": true
+    },
+    {
+      "id": "oxygen_vent",
+      "source_sha256": "5cde4d194f99156f52576f0fa97c475678af951fa767bc136ff317b6a0c0a614",
+      "generator": "image_gen",
+      "prompt_file": "prompts/oxygen_vent.txt",
+      "reviewed": true
+    },
+    {
+      "id": "phosphorus_spring",
+      "source_sha256": "215bfe9936f7725adc61f45749da32c60bbccfa8f14707c886ada731421640cc",
+      "generator": "image_gen",
+      "prompt_file": "prompts/phosphorus_spring.txt",
+      "reviewed": true
+    },
+    {
+      "id": "room_temp_brine_spring",
+      "source_sha256": "d68238f058c1f46011790c074d814c1d36da8c60bd0acab828e2a9b7f7aa8fb6",
+      "generator": "image_gen",
+      "prompt_file": "prompts/room_temp_brine_spring.txt",
+      "reviewed": true
+    },
+    {
+      "id": "room_temp_salt_water_spring",
+      "source_sha256": "04c1e1476fc101932cea04a21970e3d57c5fffd86b6106ef0bc158c59a6913a0",
+      "generator": "image_gen",
+      "prompt_file": "prompts/room_temp_salt_water_spring.txt",
+      "reviewed": true
+    },
+    {
+      "id": "room_temp_water_spring",
+      "source_sha256": "a952827ed0f5e73f92e2ec6b209f08fdff9822ee6f850b3222d11adb205a05fe",
+      "generator": "image_gen",
+      "prompt_file": "prompts/room_temp_water_spring.txt",
+      "reviewed": true
+    },
+    {
+      "id": "salt_volcano",
+      "source_sha256": "514a299f1e90fbcd78ac620cc4c3cbe01cbce48f41b50fcac0eef5f4ea7e0094",
+      "generator": "image_gen",
+      "prompt_file": "prompts/salt_volcano.txt",
+      "reviewed": true
+    },
+    {
+      "id": "sour_gas_vent",
+      "source_sha256": "f425c4eb11dbffd969021377b2846b66003fb4f3de4d9cfde41b6f5a9f557c99",
+      "generator": "image_gen",
+      "prompt_file": "prompts/sour_gas_vent.txt",
+      "reviewed": true
+    },
+    {
+      "id": "steel_volcano",
+      "source_sha256": "b4fd3732f1c0d8fd91b5bde273de1ec41619abd092ca4e1eda7638dfcc5a67ec",
+      "generator": "image_gen",
+      "prompt_file": "prompts/steel_volcano.txt",
+      "reviewed": true
+    },
+    {
+      "id": "sucrose_spring",
+      "source_sha256": "df3beb3f2e39574960878e6a13e629742bb6a1fab9193b11ff7a8bbe967f9986",
+      "generator": "image_gen",
+      "prompt_file": "prompts/sucrose_spring.txt",
+      "reviewed": true
+    },
+    {
+      "id": "sucrose_volcano",
+      "source_sha256": "ef487734836b9e00911438b2da86113848c403a831efd4f41c7a95c4b93dce55",
+      "generator": "image_gen",
+      "prompt_file": "prompts/sucrose_volcano.txt",
+      "reviewed": true
+    },
+    {
+      "id": "super_coolant_spring",
+      "source_sha256": "a96ac83ca2560a7e1fff6cf8784c523f7303ff8654c99fad2732cc55a45c35b9",
+      "generator": "image_gen",
+      "prompt_file": "prompts/super_coolant_spring.txt",
+      "reviewed": true
+    },
+    {
+      "id": "uranium_volcano",
+      "source_sha256": "09720cc512914b4f51fb46263a93c91c0c00abdad7a3d852d570c39348322aa1",
+      "generator": "image_gen",
+      "prompt_file": "prompts/uranium_volcano.txt",
+      "reviewed": true
+    },
+    {
+      "id": "zinc_volcano",
+      "source_sha256": "6e0fdab7e41442c2c16627c21e25e6fdb62aeef1a7f2880aebff869b2052dfac",
+      "generator": "image_gen",
+      "prompt_file": "prompts/zinc_volcano.txt",
+      "reviewed": true
+    }
+  ]
+}

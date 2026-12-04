@@ -1,0 +1,96 @@
+{
+  "id": "phosphorus_spring",
+  "source": "generated/phosphorus_spring.png",
+  "source_sha256": "215bfe9936f7725adc61f45749da32c60bbccfa8f14707c886ada731421640cc",
+  "authoring_sha256": "1c8ef3bb0e95212fc1b54e6da1d578e9b31a9e8dc0f9f682d7d975a94396260b",
+  "spec_sha256": "18a03d3f8c66237ddc40d5039c17fade578c8695274bae464f8984c5c35afaed",
+  "authoring": "independent original motion; transparent sprite extraction only",
+  "sheet_size": [
+    1254,
+    1254
+  ],
+  "separators": [
+    828,
+    652,
+    901
+  ],
+  "parts": {
+    "body": {
+      "crop": [
+        12,
+        89,
+        828,
+        1212
+      ],
+      "size": [
+        816,
+        1123
+      ],
+      "content_bbox": [
+        3,
+        405,
+        812,
+        761
+      ],
+      "sha256": "2f655c3069ab45195b2a335644d564d9afd6b92b472200e7805efe01e8e82cd2"
+    },
+    "plume": {
+      "crop": [
+        837,
+        30,
+        1168,
+        595
+      ],
+      "size": [
+        331,
+        565
+      ],
+      "content_bbox": [
+        87,
+        2,
+        329,
+        552
+      ],
+      "sha256": "c8a7079068d77116320c848c3befca114475b9067d132b20e5d5f4924b87edd7"
+    },
+    "particle": {
+      "crop": [
+        991,
+        710,
+        1093,
+        853
+      ],
+      "size": [
+        102,
+        143
+      ],
+      "content_bbox": [
+        2,
+        2,
+        96,
+        141
+      ],
+      "sha256": "3f7841c500d0b849c364312456d9d6f4332e2c03725a35c651ff4d99ae29c8f8"
+    },
+    "marker": {
+      "crop": [
+        829,
+        950,
+        1184,
+        1223
+      ],
+      "size": [
+        355,
+        273
+      ],
+      "content_bbox": [
+        97,
+        4,
+        352,
+        269
+      ],
+      "sha256": "0111ac972436ba1226fcb27e2548dcf156b466aecc10709a22ac1f0f53902b43"
+    }
+  },
+  "visible_alpha_preserved": true
+}

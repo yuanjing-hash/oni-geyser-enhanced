@@ -1,0 +1,96 @@
+{
+  "id": "liquid_ethanol",
+  "source": "generated/liquid_ethanol.png",
+  "source_sha256": "de085b2a6c5eac60f2fb8883b88c26891f4276c66b90c4325bec5ea2968fa92a",
+  "authoring_sha256": "1c8ef3bb0e95212fc1b54e6da1d578e9b31a9e8dc0f9f682d7d975a94396260b",
+  "spec_sha256": "5c60a88a524696c2acfb3fdfdb53746c9365f6ce04821026b47bad36124de904",
+  "authoring": "independent original motion; transparent sprite extraction only",
+  "sheet_size": [
+    1254,
+    1254
+  ],
+  "separators": [
+    858,
+    638,
+    920
+  ],
+  "parts": {
+    "body": {
+      "crop": [
+        0,
+        31,
+        858,
+        1236
+      ],
+      "size": [
+        858,
+        1205
+      ],
+      "content_bbox": [
+        10,
+        444,
+        839,
+        804
+      ],
+      "sha256": "054a12abf984396f0378cd730c1e5d93154c5d7cf7b60d5388090006730431f4"
+    },
+    "plume": {
+      "crop": [
+        859,
+        17,
+        1210,
+        635
+      ],
+      "size": [
+        351,
+        618
+      ],
+      "content_bbox": [
+        7,
+        8,
+        277,
+        576
+      ],
+      "sha256": "65236052515adc600711b55957b8526ef7642e65943805609b441594b2cf13f9"
+    },
+    "particle": {
+      "crop": [
+        869,
+        642,
+        1222,
+        900
+      ],
+      "size": [
+        353,
+        258
+      ],
+      "content_bbox": [
+        96,
+        77,
+        195,
+        218
+      ],
+      "sha256": "38dafc61cde2123bac311ada668c2d793de6ab917dbd791a9a0be3095bb78d47"
+    },
+    "marker": {
+      "crop": [
+        929,
+        941,
+        1230,
+        1228
+      ],
+      "size": [
+        301,
+        287
+      ],
+      "content_bbox": [
+        3,
+        4,
+        212,
+        284
+      ],
+      "sha256": "2510b9bdc79f367432268a22a5d8a8cd30bae8e4e47783b85514af46ab70ee10"
+    }
+  },
+  "visible_alpha_preserved": true
+}

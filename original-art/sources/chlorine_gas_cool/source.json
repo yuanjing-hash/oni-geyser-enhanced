@@ -1,0 +1,96 @@
+{
+  "id": "chlorine_gas_cool",
+  "source": "generated/chlorine_gas_cool.png",
+  "source_sha256": "471d56a712017136efa5123225908157ecc5d334b05bbc6b40dbd43a22242f67",
+  "authoring_sha256": "1c8ef3bb0e95212fc1b54e6da1d578e9b31a9e8dc0f9f682d7d975a94396260b",
+  "spec_sha256": "7b94cb27d7eacc58c62dbe95a23fc478320617678da075063a3b6e0ca17f43f3",
+  "authoring": "independent original motion; transparent sprite extraction only",
+  "sheet_size": [
+    1254,
+    1254
+  ],
+  "separators": [
+    782,
+    630,
+    920
+  ],
+  "parts": {
+    "body": {
+      "crop": [
+        0,
+        31,
+        782,
+        1254
+      ],
+      "size": [
+        782,
+        1223
+      ],
+      "content_bbox": [
+        98,
+        5,
+        713,
+        1203
+      ],
+      "sha256": "801cf411a40027e4e4df50162a3457d1ce2926f0e814d18807dd15ceb4d1a7e6"
+    },
+    "plume": {
+      "crop": [
+        783,
+        0,
+        1240,
+        628
+      ],
+      "size": [
+        457,
+        628
+      ],
+      "content_bbox": [
+        42,
+        50,
+        382,
+        589
+      ],
+      "sha256": "8b94954bd025fb6681f229574db0fcbe90b16a69e073b24689273a33c58f9544"
+    },
+    "particle": {
+      "crop": [
+        783,
+        632,
+        1246,
+        920
+      ],
+      "size": [
+        463,
+        288
+      ],
+      "content_bbox": [
+        92,
+        71,
+        288,
+        215
+      ],
+      "sha256": "2064389c6ecd8b112cf1fcc11cd2a126e94db9e529fd676391162c58dc5a25a9"
+    },
+    "marker": {
+      "crop": [
+        783,
+        921,
+        1238,
+        1230
+      ],
+      "size": [
+        455,
+        309
+      ],
+      "content_bbox": [
+        98,
+        13,
+        318,
+        293
+      ],
+      "sha256": "8f3f2e0dc7f9e30161a7557bc26134421bc7d31f4337bee1d355510ce843d611"
+    }
+  },
+  "visible_alpha_preserved": true
+}

@@ -1,0 +1,102 @@
+{
+  "id": "sour_gas_vent",
+  "source": "generated/sour_gas_vent.png",
+  "source_sha256": "f425c4eb11dbffd969021377b2846b66003fb4f3de4d9cfde41b6f5a9f557c99",
+  "authoring_sha256": "1c8ef3bb0e95212fc1b54e6da1d578e9b31a9e8dc0f9f682d7d975a94396260b",
+  "spec_sha256": "f943a076a5b188e14a0b5de7c859427b076f91b8dbfa1878b547a99617c47800",
+  "authoring": "independent original motion; transparent sprite extraction only",
+  "sheet_size": [
+    1254,
+    1254
+  ],
+  "separators": [
+    {
+      "kind": "faint-alpha-seam",
+      "coordinate": 779
+    },
+    654,
+    {
+      "kind": "faint-alpha-seam",
+      "coordinate": 884
+    }
+  ],
+  "parts": {
+    "body": {
+      "crop": [
+        0,
+        0,
+        779,
+        1254
+      ],
+      "size": [
+        779,
+        1254
+      ],
+      "content_bbox": [
+        26,
+        33,
+        767,
+        1227
+      ],
+      "sha256": "0b7ce4cc812a5cbfb21b4ca1d3e2758a4a590510f0acfc75cbd2b3b47c980152"
+    },
+    "plume": {
+      "crop": [
+        779,
+        0,
+        1254,
+        654
+      ],
+      "size": [
+        475,
+        654
+      ],
+      "content_bbox": [
+        12,
+        21,
+        441,
+        625
+      ],
+      "sha256": "a94c9b339bddb7cba131d96453b96f265b9b8fe617cd1cf62bfbe0db6467a3e4"
+    },
+    "particle": {
+      "crop": [
+        779,
+        655,
+        1240,
+        884
+      ],
+      "size": [
+        461,
+        229
+      ],
+      "content_bbox": [
+        115,
+        45,
+        305,
+        183
+      ],
+      "sha256": "4ec53ef7147e58190b53a750dbdb49d197450948f91a55dcc9fb05c646da053d"
+    },
+    "marker": {
+      "crop": [
+        779,
+        884,
+        1253,
+        1228
+      ],
+      "size": [
+        474,
+        344
+      ],
+      "content_bbox": [
+        133,
+        47,
+        341,
+        328
+      ],
+      "sha256": "cd52f3285e1f0a32ee99df9d371a9638774425e6f0a53ddeefa83a89b0692a6d"
+    }
+  },
+  "visible_alpha_preserved": true
+}

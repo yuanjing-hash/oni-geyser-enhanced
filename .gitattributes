@@ -8,3 +8,4 @@
 *.scml text eol=lf
 *.png binary
 *.bytes binary
+config/upstream/** -text

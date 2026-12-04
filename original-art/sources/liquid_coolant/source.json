@@ -1,0 +1,99 @@
+{
+  "id": "liquid_coolant",
+  "source": "generated/liquid_coolant.png",
+  "source_sha256": "76dcde3ca6c63475d32e0215a0411fb5533253b163e127beba339299ad63d121",
+  "authoring_sha256": "1c8ef3bb0e95212fc1b54e6da1d578e9b31a9e8dc0f9f682d7d975a94396260b",
+  "spec_sha256": "4b1ff4062f965e37539e263661bd321124d7888e3f0fcb0f01c7515f911a84fb",
+  "authoring": "independent original motion; transparent sprite extraction only",
+  "sheet_size": [
+    1254,
+    1254
+  ],
+  "separators": [
+    {
+      "kind": "faint-alpha-seam",
+      "coordinate": 829
+    },
+    625,
+    927
+  ],
+  "parts": {
+    "body": {
+      "crop": [
+        0,
+        7,
+        829,
+        1254
+      ],
+      "size": [
+        829,
+        1247
+      ],
+      "content_bbox": [
+        15,
+        479,
+        805,
+        818
+      ],
+      "sha256": "0f0f2917eb815b4063de22dfbb811b51d5de01bbb2af0a4c580b8d1052b87923"
+    },
+    "plume": {
+      "crop": [
+        829,
+        21,
+        1248,
+        624
+      ],
+      "size": [
+        419,
+        603
+      ],
+      "content_bbox": [
+        25,
+        38,
+        365,
+        577
+      ],
+      "sha256": "55ef3f60a789e47aa4fc2428fcb07733045d011723b3ed991de41ebb8347eada"
+    },
+    "particle": {
+      "crop": [
+        829,
+        626,
+        1238,
+        915
+      ],
+      "size": [
+        409,
+        289
+      ],
+      "content_bbox": [
+        118,
+        100,
+        260,
+        236
+      ],
+      "sha256": "5a402e6e8f05174421da2b84278dde74da18b1270e924fcdb09dafcdcecd7d81"
+    },
+    "marker": {
+      "crop": [
+        833,
+        939,
+        1224,
+        1254
+      ],
+      "size": [
+        391,
+        315
+      ],
+      "content_bbox": [
+        100,
+        26,
+        322,
+        279
+      ],
+      "sha256": "5859e705ecd8b49ff79adc9eb3aa827453b756bea613b0010de18fbf799f0ff3"
+    }
+  },
+  "visible_alpha_preserved": true
+}
