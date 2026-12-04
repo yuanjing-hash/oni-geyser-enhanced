@@ -1,4 +1,4 @@
-param()
+param([string]$PackageRoot)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 $repo = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
@@ -19,17 +19,39 @@ function New-Mod([int]$platform, [string]$id, [bool]$enabled, [string[]]$dlcs) {
     }
 }
 
-$bundle = Join-Path $scratch 'bundle'
-$mod = Join-Path $bundle 'payload\local\CustomizeGeyserComplete'
-New-Item -ItemType Directory -Path $mod -Force | Out-Null
-foreach ($file in @('Install.ps1', 'Restore.ps1')) {
-    Copy-Item -LiteralPath (Join-Path $repo ('package\' + $file)) -Destination (Join-Path $bundle $file)
+$expectedRelease = Get-Content -LiteralPath (Join-Path $repo 'config\release.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+if ($PackageRoot) {
+    # The real package is read-only input. Install/restore targets remain unique
+    # synthetic colonies under this repository's ignored build/tests directory.
+    $bundle = (Resolve-Path -LiteralPath $PackageRoot).Path
+    $payload = Join-Path $bundle 'payload'
+    $report = Get-Content -LiteralPath (Join-Path $payload 'build-manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+    Assert-True ($report.version -eq $expectedRelease.version) 'Package version differs from release metadata.'
+    Assert-True ($report.unique_types -eq 51 -and $report.original_animation_sets -eq 25 -and $report.native_animation_references -eq 26) 'Package coverage differs from the 51/25/26 contract.'
+    foreach ($file in $report.files.PSObject.Properties) {
+        $source = Join-Path $payload $file.Name
+        Assert-True ((Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash -eq $file.Value) ('Package manifest hash mismatch: ' + $file.Name)
+    }
+    foreach ($file in @('Install.ps1', 'Restore.ps1')) {
+        Assert-True ((Get-FileHash -LiteralPath (Join-Path $bundle $file) -Algorithm SHA256).Hash -eq
+                     (Get-FileHash -LiteralPath (Join-Path $repo ('package\' + $file)) -Algorithm SHA256).Hash) ('Staged installer differs from current source: ' + $file)
+    }
+} else {
+    $bundle = Join-Path $scratch 'bundle'
+    $mod = Join-Path $bundle 'payload\local\CustomizeGeyserComplete'
+    New-Item -ItemType Directory -Path $mod -Force | Out-Null
+    foreach ($file in @('Install.ps1', 'Restore.ps1')) {
+        Copy-Item -LiteralPath (Join-Path $repo ('package\' + $file)) -Destination (Join-Path $bundle $file)
+    }
+    Copy-Item -LiteralPath (Join-Path $repo 'config\CustomizeGeyser.json') -Destination (Join-Path $bundle 'payload\CustomizeGeyser.json')
+    foreach ($file in @('CustomizeGeyser.dll', 'CustomizeGeyserPortable.dll', 'mod.yaml', 'mod_info.yaml')) {
+        [IO.File]::WriteAllText((Join-Path $mod $file), 'Isolated installer fixture; not a playable mod.')
+    }
 }
-Copy-Item -LiteralPath (Join-Path $repo 'config\CustomizeGeyser.json') -Destination (Join-Path $bundle 'payload\CustomizeGeyser.json')
-foreach ($file in @('CustomizeGeyser.dll', 'CustomizeGeyserPortable.dll', 'mod.yaml', 'mod_info.yaml')) {
-    [IO.File]::WriteAllText((Join-Path $mod $file), 'Isolated installer fixture; not a playable mod.')
-}
-$expectedTitle = (Get-Content -LiteralPath (Join-Path $repo 'config\release.json') -Raw -Encoding UTF8 | ConvertFrom-Json).title
+$sourceMod = Join-Path $bundle 'payload\local\CustomizeGeyserComplete'
+$sourceFiles = @(Get-ChildItem -LiteralPath $sourceMod -Recurse -File)
+$sourceConfigHash = (Get-FileHash -LiteralPath (Join-Path $bundle 'payload\CustomizeGeyser.json') -Algorithm SHA256).Hash
+$expectedTitle = $expectedRelease.title
 
 foreach ($mode in @('base', 'dlc')) {
     $oni = Join-Path $scratch $mode
@@ -38,6 +60,9 @@ foreach ($mode in @('base', 'dlc')) {
     New-Item -ItemType Directory -Path $local, $saves -Force | Out-Null
     [IO.File]::WriteAllText((Join-Path $local 'previous.txt'), 'previous local version')
     [IO.File]::WriteAllText((Join-Path $saves 'colony.sav'), 'original save fixture')
+    $configPath = Join-Path $oni 'mods\CustomizeGeyser.json'
+    [IO.File]::WriteAllText($configPath, '{"fixture":"previous configuration"}')
+    $originalConfigHash = (Get-FileHash -LiteralPath $configPath -Algorithm SHA256).Hash
     $base = $mode -eq 'base'
     $dlcs = @()
     if (!$base) { $dlcs = @('EXPANSION1_ID') }
@@ -53,6 +78,13 @@ foreach ($mode in @('base', 'dlc')) {
     $originalSettings = [IO.File]::ReadAllBytes($modsPath)
 
     & (Join-Path $bundle 'Install.ps1') -OniRoot $oni
+    Assert-True ((Get-FileHash -LiteralPath (Join-Path $oni 'mods\CustomizeGeyser.json') -Algorithm SHA256).Hash -eq $sourceConfigHash) 'Installed config differs from the package.'
+    Assert-True (@(Get-ChildItem -LiteralPath $local -Recurse -File).Count -eq $sourceFiles.Count) 'Installed mod file count differs from the package.'
+    foreach ($source in $sourceFiles) {
+        $relative = $source.FullName.Substring($sourceMod.Length + 1)
+        Assert-True ((Get-FileHash -LiteralPath (Join-Path $local $relative) -Algorithm SHA256).Hash -eq
+                     (Get-FileHash -LiteralPath $source.FullName -Algorithm SHA256).Hash) ('Installed mod differs from the package: ' + $relative)
+    }
     $installed = Get-Content -LiteralPath $modsPath -Raw -Encoding UTF8 | ConvertFrom-Json
     $entry = @($installed.mods | Where-Object { $_.label.distribution_platform -eq 0 -and $_.label.id -eq 'CustomizeGeyserComplete' })
     Assert-True ($entry.Count -eq 1) 'Upgrade duplicated the local entry.'
@@ -70,8 +102,9 @@ foreach ($mode in @('base', 'dlc')) {
     $backup = $backups[0]
     & (Join-Path $bundle 'Restore.ps1') -BackupPath $backup.FullName
     Assert-True (([Convert]::ToBase64String([IO.File]::ReadAllBytes($modsPath))) -eq ([Convert]::ToBase64String($originalSettings))) 'Default restore did not restore exact original activation bytes.'
+    Assert-True ((Get-FileHash -LiteralPath $configPath -Algorithm SHA256).Hash -eq $originalConfigHash) 'Default restore did not restore the previous configuration.'
     Assert-True ([IO.File]::ReadAllText((Join-Path $saves 'colony.sav')) -eq 'later save fixture') 'Default restore rolled back a later save.'
     Assert-True ([IO.File]::ReadAllText((Join-Path $local 'previous.txt')) -eq 'previous local version') 'Previous local folder was not restored.'
-    Write-Output ('PASS upgrade/restore ' + $mode + ' activation, title, IDs, unrelated mod and later save')
+    Write-Output ('PASS upgrade/restore ' + $mode + ': ' + $sourceFiles.Count + ' mod file hashes, config hash, activation, title, IDs, unrelated mod and later save')
 }
 Write-Output ('Fixture artifacts retained at ' + $scratch)

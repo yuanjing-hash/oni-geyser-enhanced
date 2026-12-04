@@ -2,26 +2,35 @@
 
 This record distinguishes source/package checks from actual gameplay. Do not mark a new version accepted solely because an older version loaded successfully.
 
+Current candidate: **1.0.36.3 (V2 art)**. Its actual-game acceptance is pending. V1 observations below remain attributed to **1.0.36.2**.
+
 | Check | Scope | Current status |
 | --- | --- | --- |
 | Existing 51-ID configuration and Chinese menu | Previous installed migration version | User observed 52 menu entries / 51 unique IDs, all Chinese |
 | Saved older objects | Previous installed migration version | Save copy loaded; all configured prefabs registered |
 | Mod Manager stale UI crash | Captured log and inspected code | Root callback mechanism identified; new compatibility code has separate offline tests |
-| New helper/IL hook | New version | Cecil/IL checks and 22 real-Harmony fixture assertions pass; actual game logs confirm disposed-UI guard installed |
-| Payload builder | New version | Ten fixture regressions pass; these use synthetic metadata, not real game animations |
+| New helper/IL hook | Version 1.0.36.2 | Cecil/IL checks and 22 real-Harmony fixture assertions pass; actual game logs confirm disposed-UI guard installed |
+| Payload builder | Current source, including V2 provenance checks | Fifteen fixture regressions pass; these use synthetic metadata, not real game animations. Accepted refinement chains, prototype isolation and stale authoring/source/spec/resource checks are covered |
 | Installer upgrade/restore | Isolated synthetic payloads | Base-game and DLC mode preservation, title/identity, unrelated mods and newer saves pass in PowerShell 7 and Windows PowerShell 5.1 |
-| 25 original animation sets | New version | All 25 compiled and visually reviewed; 2,925 frames, 9,250 elements and 75 resources pass independent audit; six pipeline regressions pass |
-| Real game load | Build 766087, Spaced Out active | All 51 configuration IDs and 25 new animation keys processed; existing test-save copy loaded; no Exception or ERROR entries at the captured checkpoint |
-| Old volcano selection after fix | New version, actual game | Pending |
-| Morph, save and reload | New version, actual game | Pending |
-| Original animation lifecycle and study indicator | New version, actual game | Pending |
-| Portable install/restore | Exact staged runtime payload | All 89 mod files and config hash-match after isolated installation; activation and previous local folder restore; later save remains intact. Archive verification is recorded with delivery |
+| 25 original animation sets | Version 1.0.36.2, V1 art | All 25 compiled; 2,925 frames, 9,250 elements and 75 resources passed independent audit; six pipeline regressions passed. User later rejected the visual style and scale |
+| V2 art revision | Version 1.0.36.3, canonical resources | All 25 source sheets accepted and promoted; complete build, independent validation/pixel/hash/bounds audit and 10 pipeline regressions pass. 2,925 frames, 9,250 elements and 75 runtime resources verified; actual-game acceptance is pending |
+| Real game load | Version 1.0.36.2, build 766087, Spaced Out active | All 51 configuration IDs and 25 new animation keys processed; existing test-save copy loaded; no Exception or ERROR entries at the captured checkpoint |
+| Old volcano selection after fix | Version 1.0.36.2, actual game | Pending |
+| Morph, save and reload | Version 1.0.36.2, actual game | Pending |
+| Original animation lifecycle and study indicator | Version 1.0.36.2, actual game | Pending |
+| Portable install/restore | Version 1.0.36.2, exact staged runtime payload | All 89 mod files and config hash-matched after isolated installation; activation and previous local folder restored; later save remained intact. Historical archive verification was recorded with delivery |
+| V2 payload and install/restore | Version 1.0.36.3, exact staged runtime payload | Fresh payload/preflight verifies 51 IDs, 25 original sets, 26 native references and 25 provenance chains. All 89 mod files and config hash-match under Windows PowerShell 5.1 and PowerShell 7 in isolated base-game/DLC colonies. Previous configuration, activation bytes and local folder restore; later saves remain intact |
+| V2 host installation | Version 1.0.36.3, installed files only | Verified backup of 321 files / 251,904,017 bytes before installation; 124 save-file hashes match their backup. All 89 installed Mod files and configuration match staging. Configuration values, unrelated mod entries and local activation preserved. No game launch/control performed |
 
 ## Current live handoff
 
-On 2026-12-04 the new version was installed after a 303-file verified host backup. The game requested one restart for an unrelated More Large Plants Workshop update, then loaded the test-save copy. The original colony save was unchanged at the handoff checkpoint. The user chose to perform the remaining interactive tests. Old-volcano clicks, transformation/save/reload, complete animation lifecycle, research indicators and sound remain pending until their results are recorded; successful load alone does not close them.
+On 2026-12-04 version 1.0.36.2 was installed after a 303-file verified host backup. The game requested one restart for an unrelated More Large Plants Workshop update, then loaded the test-save copy. The original colony save was unchanged at the handoff checkpoint. The user chose to perform the remaining interactive tests and subsequently confirmed the resources loaded but rejected the art style/scale. The V2 revision therefore remains separate from this historical load result. Old-volcano clicks, transformation/save/reload, complete animation lifecycle, research indicators and sound remain pending until their results are recorded; successful load alone does not close them.
 
 Private captured logs and backup manifests stay outside Git. All 25 texture atlases are 2048 by 2048 (400 MiB aggregate uncompressed RGBA); actual gameplay performance and audio have not been benchmarked. The payload includes no new sound files or explicit native-sound remapping.
+
+The 1.0.36.3 canonical build uses authoring SHA-256 `384cf358d8f9c06ec776cd70562ad6d5377b09f94485ca772eee33ec661340bd`. Its installed configuration is byte-identical to the 1.0.36.2 payload configuration, and both DLLs are unchanged. These source/package checks do not establish host installation or actual-game behavior for V2.
+
+The main session subsequently completed the separate V2 host installation and post-install hash checks recorded above. It retained the verified pre-install backup and all 124 save files, with no change to configuration values or unrelated mod entries. No game was launched or controlled during that installation. Actual-game loading, scale/style in the colony, old-object selection, transformation/save/reload and animation/research behavior remain pending for 1.0.36.3.
 
 Upstream text files are preserved byte-for-byte against their source hashes. Their inherited CRLF/trailing whitespace is exempted from whitespace lint through `config/upstream/** -text -whitespace`; authored code and documentation remain checked.
 

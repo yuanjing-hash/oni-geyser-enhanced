@@ -9,6 +9,7 @@ import argparse
 import copy
 import csv
 import hashlib
+import importlib.util
 import json
 import re
 import shutil
@@ -55,6 +56,18 @@ def authoring_sha256(art_root):
         digest.update(filename.encode("utf-8"))
         digest.update(path.read_bytes())
     return digest.hexdigest()
+
+
+def provenance_verifier(art_root):
+    # Share the authoring pipeline's stdlib-only checks; importing the animation
+    # compiler here would also require its image-rendering dependencies.
+    path = require_file(art_root / "provenance.py")
+    spec = importlib.util.spec_from_file_location("oni_art_provenance", path)
+    if spec is None or spec.loader is None:
+        raise BuildError("Cannot load the original-art provenance verifier")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.inspect
 
 
 def child_path(root, relative):
@@ -104,8 +117,9 @@ def load_sources(root, art_root, patch_root):
     if validated.keys() != originals:
         raise BuildError("Validation must cover exactly the 25 original IDs")
     authoring_hash = authoring_sha256(art_root)
+    inspect_provenance = provenance_verifier(art_root)
 
-    resources, source_hashes = [], {}
+    resources, source_hashes, provenance_hashes = [], {}, {}
     for geyser_id, entry in sets.items():
         asset = entry["asset_name"]
         if asset != "oni_original_" + geyser_id or entry.get("animation") != asset + "_kanim":
@@ -125,6 +139,13 @@ def load_sources(root, art_root, patch_root):
             raise BuildError(f"Animation specification changed after validation: {geyser_id}")
         if report.get("authoring_sha256") != authoring_hash:
             raise BuildError(f"Animation authoring code changed after validation: {geyser_id}")
+        provenance = inspect_provenance(art_root, entry)
+        if provenance.get("verified") is not True:
+            raise BuildError(f"Original-art provenance is invalid for {geyser_id}: {provenance.get('error')}")
+        if (report.get("provenance_verified") is not True or
+                report.get("provenance_sha256") != provenance["sha256"]):
+            raise BuildError(f"Original-art provenance changed after validation: {geyser_id}")
+        provenance_hashes[geyser_id] = provenance["sha256"]
         if not REQUIRED_CLIPS.issubset(report.get("clips", [])):
             raise BuildError(f"Incomplete animation lifecycle: {geyser_id}")
         if "geotracker_target" not in report.get("symbols", []):
@@ -153,7 +174,8 @@ def load_sources(root, art_root, patch_root):
         "LICENSE", "THIRD_PARTY_NOTICES.md", "docs/licenses/CustomizeGeyser.LICENSE",
     )]
     return dict(config=config, release=release, sets=sets, resources=resources,
-                source_hashes=source_hashes, upstream=upstream, dlls=dlls, notices=notices)
+                source_hashes=source_hashes, provenance_hashes=provenance_hashes,
+                upstream=upstream, dlls=dlls, notices=notices)
 
 
 def translated_strings(source, geysers):
@@ -213,6 +235,7 @@ def build(root, art_root, patch_root, output):
                   runtime_acceptance=release["runtime_acceptance"],
                   config_source_sha256=sha256(root / "config/CustomizeGeyser.json"),
                   original_source_sha256=sources["source_hashes"],
+                  original_provenance_sha256=sources["provenance_hashes"],
                   files={p.relative_to(output).as_posix(): sha256(p)
                          for p in sorted(output.rglob("*")) if p.is_file()})
     (output / "build-manifest.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

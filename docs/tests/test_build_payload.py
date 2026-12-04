@@ -42,6 +42,9 @@ class PayloadTests(unittest.TestCase):
             (self.patch / name).write_bytes(b"MZ synthetic packaging fixture")
         self.art = self.root / "original-art"
         (self.art / "generated").mkdir(parents=True)
+        (self.art / "prompts").mkdir()
+        shutil.copy2(REPO / "original-art/provenance.py", self.art / "provenance.py")
+        self.inspect_provenance = BUILDER.provenance_verifier(self.art)
         for filename in BUILDER.AUTHORING_FILES:
             (self.art / filename).write_text("# synthetic authoring fixture\n", encoding="utf-8")
         authoring_hash = BUILDER.authoring_sha256(self.art)
@@ -51,11 +54,15 @@ class PayloadTests(unittest.TestCase):
         with (self.root / "config/animation-coverage.tsv").open(encoding="utf-8-sig", newline="") as handle:
             originals = [row["id"] for row in csv.DictReader(handle, delimiter="\t")
                          if row["recommended_action"].startswith("Create original")]
-        sets, reports = [], []
+        sets, reports, provenance_entries = [], [], []
         for geyser_id in originals:
             asset = "oni_original_" + geyser_id
             source = self.art / "generated" / (geyser_id + ".png")
             source.write_bytes(("synthetic fixture " + geyser_id).encode())
+            prompt = "prompts/" + geyser_id + ".txt"
+            (self.art / prompt).write_text("Synthetic source prompt " + geyser_id, encoding="utf-8")
+            provenance_entries.append(dict(id=geyser_id, generator="image_gen", reviewed=True,
+                                           source_sha256=BUILDER.sha256(source), prompt_file=prompt))
             row = configs[geyser_id]
             sets.append(dict(id=geyser_id, asset_name=asset, animation=asset + "_kanim",
                              source="generated/" + source.name,
@@ -75,7 +82,16 @@ class PayloadTests(unittest.TestCase):
                                 symbols=["body", "geotracker_target"]))
         self.manifest = dict(schema_version=1, sets=sets)
         self.validation = dict(schema_version=1, status="passed", diagnostic=False, sets=reports)
+        self.provenance = dict(schema_version=1, sets=provenance_entries)
+        self.save_provenance()
+        for entry, report in zip(sets, reports):
+            provenance = self.inspect_provenance(self.art, entry)
+            self.assertTrue(provenance["verified"], provenance["error"])
+            report.update(provenance_verified=True, provenance_sha256=provenance["sha256"])
         self.save_metadata()
+
+    def save_provenance(self):
+        (self.art / "generated/provenance.json").write_text(json.dumps(self.provenance), encoding="utf-8")
 
     def save_metadata(self):
         (self.art / "manifest.json").write_text(json.dumps(self.manifest), encoding="utf-8")
@@ -89,10 +105,33 @@ class PayloadTests(unittest.TestCase):
             self.build()
         self.assertFalse((self.root / "payload").exists())
 
+    def add_reviewed_refinement(self):
+        entry = self.provenance["sets"][0]
+        prompt = "prompts/" + entry["id"] + "-refine.txt"
+        (self.art / prompt).write_text("Accepted refinement prompt", encoding="utf-8")
+        parent = "generated/" + entry["id"] + "-draft.png"
+        (self.art / parent).write_bytes(b"accepted refinement input")
+        entry.update(prompt_files=[entry["prompt_file"], prompt], parent_source=parent,
+                     parent_source_sha256=BUILDER.sha256(self.art / parent))
+        self.save_provenance()
+        provenance = self.inspect_provenance(self.art, self.manifest["sets"][0])
+        self.assertTrue(provenance["verified"], provenance["error"])
+        self.validation["sets"][0]["provenance_sha256"] = provenance["sha256"]
+        self.save_metadata()
+        return self.art / prompt, self.art / parent
+
     def test_complete_build_preserves_balance_and_excludes_unlisted_resources(self):
         stale = self.art / "build/runtime/anim/assets/old_third_party"
         stale.mkdir()
         (stale / "old.png").write_bytes(b"must not be copied")
+        asset = self.manifest["sets"][0]["asset_name"]
+        for relative in (
+                f"build/prototypes/v2/build/runtime/anim/assets/{asset}/{asset}.png",
+                f"revisions/v2/generated/{asset}.png",
+                f"previews/{asset}/native-comparison.png"):
+            candidate = self.art / relative
+            candidate.parent.mkdir(parents=True, exist_ok=True)
+            candidate.write_bytes(b"prototype or native reference: must not be copied")
         before = (self.root / "config/CustomizeGeyser.json").read_bytes()
         report = self.build()
         first = self.root / "payload"
@@ -104,9 +143,47 @@ class PayloadTests(unittest.TestCase):
         local = first / "local/CustomizeGeyserComplete"
         self.assertEqual(75, len(list((local / "anim").rglob("*.*"))))
         self.assertFalse((local / "anim/assets/old_third_party").exists())
+        self.assertEqual(
+            (self.art / "build/runtime/anim/assets" / asset / (asset + ".png")).read_bytes(),
+            (local / "anim/assets" / asset / (asset + ".png")).read_bytes())
+        self.assertFalse(any(name in ("prototypes", "previews", "revisions")
+                             for path in first.rglob("*") for name in path.relative_to(first).parts))
         self.assertTrue((local / "docs/licenses/CustomizeGeyser.LICENSE").is_file())
         self.assertEqual("pending-test", report["runtime_acceptance"])
+        self.assertEqual(25, len(report["original_provenance_sha256"]))
         self.assertEqual(report["files"], self.build("payload-again")["files"])
+
+    def test_incomplete_prototype_validation_cannot_be_released(self):
+        self.validation["status"] = "incomplete"
+        self.validation["sets"] = self.validation["sets"][:3]
+        self.save_metadata()
+        self.assert_refused_without_output("pipeline has not passed")
+
+    def test_unverified_or_missing_provenance_report_cannot_be_released(self):
+        report = self.validation["sets"][0]
+        for field, value in (("provenance_verified", False), ("provenance_sha256", None)):
+            with self.subTest(field=field):
+                previous = report[field]
+                report[field] = value
+                self.save_metadata()
+                self.assert_refused_without_output("provenance changed after validation")
+                report[field] = previous
+
+    def test_accepted_refinement_prompt_change_requires_revalidation(self):
+        prompt, _ = self.add_reviewed_refinement()
+        self.build("valid-refinement-payload")
+        prompt.write_text("Changed accepted prompt", encoding="utf-8")
+        self.assert_refused_without_output("provenance changed after validation")
+
+    def test_missing_accepted_refinement_prompt_cannot_be_released(self):
+        prompt, _ = self.add_reviewed_refinement()
+        prompt.unlink()
+        self.assert_refused_without_output("Missing provenance dependency")
+
+    def test_changed_refinement_parent_cannot_be_released(self):
+        _, parent = self.add_reviewed_refinement()
+        parent.write_bytes(b"unreviewed replacement input")
+        self.assert_refused_without_output("Refinement input source hash changed")
 
     def test_missing_original_does_not_leave_partial_payload(self):
         self.manifest["sets"].pop()
