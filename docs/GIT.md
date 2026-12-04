@@ -4,7 +4,8 @@ The local installation is now 1.0.36.5 (“模型修改增强版”), installed 
 user authorization with verified backups and file hashes on 2026-12-04.
 Actual-game acceptance remains pending. `main` retains the previous V2 source
 baseline at `182088c`; V3 development uses `art/v3-steel-study` and provides
-manual copy/paste delivery. Existing ZIPs and Git bundles retain their export-time
+manual copy/paste delivery. Workshop preparation now continues separately on
+`workshop/1.0.36.6` from `9117bcd`, with no change to the installed version. Existing ZIPs and Git bundles retain their export-time
 state, before this local installation. Previous commits and 1.0.36.2/3/4 archives
 remain historical evidence. Nothing has been pushed to GitHub or uploaded to Workshop.
 
@@ -32,7 +33,8 @@ Staging does not itself create the ZIP or bundle. Main exports them after the
 source commit, checks archive hashes and verifies actual Git recovery. Preserve
 prior exports and the previous baseline's `main` branch.
 
-Before future publication, complete [VALIDATION.md](VALIDATION.md), decide the
-independent-contribution license and Workshop configuration delivery described
-in [WORKSHOP.md](WORKSHOP.md), then add the intended remote. No remote URL or
+Before public publication, complete the private-subscription and gameplay steps
+in [VALIDATION.md](VALIDATION.md). The Workshop candidate includes configuration
+initialization/migration described in [WORKSHOP.md](WORKSHOP.md). Decide any
+additional independent-contribution open-source license before adding the intended remote. No remote URL or
 publication identity is assumed here.

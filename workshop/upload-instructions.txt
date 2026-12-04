@@ -1,0 +1,23 @@
+模型修改增强版 1.0.36.6 — 创意工坊创建条目
+
+在 Steam 库中显示“工具”，安装并打开 Oxygen Not Included Uploader。
+
+需要填写的内容：
+  数据目录 / Content：选择本说明旁边的 content 文件夹。
+  封面 / Preview：选择本说明旁边的 preview.jpg。
+  标题 / Title：复制 title.txt 的一行文字。
+  介绍 / Description：复制 description.bbcode.txt 全文。
+  更新说明：复制 release-notes.txt。
+  DLC 要求：Spaced Out!（眼冒金星），EXPANSION1_ID；在眼冒金星模式下使用。
+  可见性：首次选择私人（Private），完成订阅测试后再公开。
+
+不要选择本说明所在的上级整包目录，也不要选择原手动补丁的 mods 文件夹。
+不要填写原 Customize Geyser 或 More Geysers 的条目 ID；创建属于自己的新条目，后续更新保留该条目 ID。
+工具界面细节可能随版本变化；具体字段和选项以实际界面为准。
+
+本候选的资源依赖已检查，要求 Spaced Out!（眼冒金星），本体模式不可启用。兼容标签只填写实际测试过的范围；release-report.json 保留离线检查与实际订阅验收的边界。
+首次订阅测试时停用本地“模型修改增强版”、原 Customize Geyser 与 More Geysers，然后启用自己的新工坊条目并重启。
+验证：干净配置自动初始化；已有配置保留自定义；旧火山可点选；中文切换、实际改造、保存再读档；完整动画与产量/休眠参数。
+实际订阅下载与游戏验收只能在你创建私人条目后完成；本目录未包含任何预先创建的 Workshop ID。
+
+本目录没有安装到本地，也没有上传。当前本地运行文件仍是此前安装的 1.0.36.5。

@@ -1,7 +1,9 @@
 param(
     [string]$SourceMod,
     [Parameter(Mandatory = $true)][string]$GameManaged,
-    [Parameter(Mandatory = $true)][string]$CecilPath
+    [Parameter(Mandatory = $true)][string]$CecilPath,
+    [switch]$Workshop,
+    [string]$OutputDirectory
 )
 $ErrorActionPreference = 'Stop'
 if (!$SourceMod) {
@@ -16,12 +18,25 @@ if ((Get-FileHash -LiteralPath $SourceMod -Algorithm SHA256).Hash -ne $expected)
 }
 
 $compiler = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
-$helperPath = Join-Path $PSScriptRoot 'CustomizeGeyserPortable.dll'
+$outputRoot = $PSScriptRoot
+if ($OutputDirectory) {
+    $outputRoot = [IO.Path]::GetFullPath($OutputDirectory)
+    if (Test-Path -LiteralPath $outputRoot) { throw 'OutputDirectory must be fresh; existing builds are preserved.' }
+    New-Item -ItemType Directory -Path $outputRoot | Out-Null
+} elseif ($Workshop) {
+    throw 'Workshop builds require a fresh -OutputDirectory; the installed/manual binaries must not be overwritten.'
+}
+$helperPath = Join-Path $outputRoot 'CustomizeGeyserPortable.dll'
 $compileReferences = @("/reference:$(Join-Path $GameManaged '0Harmony.dll')", "/reference:$(Join-Path $GameManaged 'UnityEngine.CoreModule.dll')")
+$compileSources = @((Join-Path $PSScriptRoot 'MorphLabels.cs'), (Join-Path $PSScriptRoot 'ModManagerCompatibility.cs'))
+if ($Workshop) {
+    $compileReferences += @("/reference:$(Join-Path $GameManaged 'Assembly-CSharp.dll')", "/reference:$(Join-Path $GameManaged 'Assembly-CSharp-firstpass.dll')", "/reference:$(Join-Path $GameManaged 'Newtonsoft.Json.dll')")
+    $compileSources += @((Join-Path $PSScriptRoot 'WorkshopBootstrap.cs'), (Join-Path $PSScriptRoot 'WorkshopEntry.cs'))
+}
 if (Test-Path -LiteralPath (Join-Path $GameManaged 'netstandard.dll')) {
     $compileReferences += "/reference:$(Join-Path $GameManaged 'netstandard.dll')"
 }
-& $compiler /nologo /target:library /optimize+ "/out:$helperPath" @compileReferences (Join-Path $PSScriptRoot 'MorphLabels.cs') (Join-Path $PSScriptRoot 'ModManagerCompatibility.cs')
+& $compiler /nologo /target:library /optimize+ "/out:$helperPath" @compileReferences @compileSources
 if ($LASTEXITCODE -ne 0) { throw 'Failed to build the label helper.' }
 
 Add-Type -Path $CecilPath
@@ -126,7 +141,26 @@ $il.Emit($op::Ldarg_1)
 $il.Emit($op::Call, $install)
 $il.Emit($op::Ret)
 
-$outputPath = Join-Path $PSScriptRoot 'CustomizeGeyser.dll'
+if ($Workshop) {
+    # BaseSettings<T> is beforefieldinit. OnLoad alone is too late on runtimes
+    # that eagerly initialize its singleton while JIT-compiling the entry.
+    $settings = $module.Types | Where-Object FullName -eq 'Shared.BaseSettings`1'
+    $cctor = $settings.Methods | Where-Object Name -eq '.cctor'
+    if (!$cctor -or @($cctor.Body.Instructions | Where-Object { $_.Operand.Name -eq 'TryLoad' }).Count -ne 1) {
+        throw 'The original settings singleton initializer no longer matches the reviewed shape.'
+    }
+    $state = $module.Types | Where-Object FullName -eq 'CustomizeGeyser.CustomizeGeyserState'
+    $defaultPath = $state.Methods | Where-Object Name -eq 'get_DefaultPath'
+    $rootFolder = @($defaultPath.Body.Instructions | Where-Object { $_.Operand.Name -eq 'RootFolder' })
+    if ($rootFolder.Count -ne 1) { throw 'The original configuration root-folder API changed.' }
+    $bootstrap = $helper.MainModule.Types | Where-Object FullName -eq 'CustomizeGeyserPortable.WorkshopEntry'
+    $ensure = $module.ImportReference(($bootstrap.Methods | Where-Object Name -eq 'Ensure'))
+    $first = $cctor.Body.Instructions[0]
+    $cctor.Body.GetILProcessor().InsertBefore($first, [Mono.Cecil.Cil.Instruction]::Create($op::Call, $rootFolder[0].Operand))
+    $cctor.Body.GetILProcessor().InsertBefore($first, [Mono.Cecil.Cil.Instruction]::Create($op::Call, $ensure))
+}
+
+$outputPath = Join-Path $outputRoot 'CustomizeGeyser.dll'
 $original.Write($outputPath)
 $original.Dispose()
 $helper.Dispose()
@@ -142,6 +176,15 @@ $report = foreach ($name in @('OnSpawn', 'NextGeyser', 'UpdateButton')) {
 $entryHook = ($patched.MainModule.Types | Where-Object FullName -eq 'CustomizeGeyser.FumiKMod').Methods | Where-Object Name -eq 'OnAllModsLoaded'
 $report += "METHOD $($entryHook.FullName)"
 $report += $entryHook.Body.Instructions | ForEach-Object ToString
-$report | Set-Content -LiteralPath (Join-Path $PSScriptRoot 'patched-methods.txt') -Encoding utf8
+if ($Workshop) {
+    $settingsHook = ($patched.MainModule.Types | Where-Object FullName -eq 'Shared.BaseSettings`1').Methods | Where-Object Name -eq '.cctor'
+    $report += "METHOD $($settingsHook.FullName)"
+    $report += $settingsHook.Body.Instructions | ForEach-Object ToString
+}
+$report | Set-Content -LiteralPath (Join-Path $outputRoot 'patched-methods.txt') -Encoding utf8
 $patched.Dispose()
 Get-FileHash -LiteralPath $outputPath, $helperPath -Algorithm SHA256 | Format-Table -AutoSize
+if ($Workshop) {
+    & (Join-Path $PSScriptRoot 'verify-workshop.ps1') -CecilPath $CecilPath -PatchRoot $outputRoot
+    if ($LASTEXITCODE -ne 0) { throw 'Workshop binary verification failed.' }
+}

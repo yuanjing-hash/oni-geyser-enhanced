@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "kind": "promotional illustration, not a gameplay screenshot",
+  "generation": "built-in image_gen",
+  "prompt_file": "preview-prompt.txt",
+  "prompt_sha256": "e386fb427fcea88b58fc76469eba5cb10a0dddaa67112276fde4d2e5e183be6a",
+  "source": "preview.png",
+  "source_sha256": "226f3eda5a27bfe77f56c009e3cf0baf09a0077344a19d037c2fc21a30104494",
+  "upload_preview": "preview.jpg",
+  "upload_sha256": "fc78305284cd13666dde2f01ddd62c56db5996321b1cb62957e70886987ded6b",
+  "dimensions": [
+    1254,
+    1254
+  ],
+  "upload_bytes": 447362,
+  "format_conversion": "PNG re-encoded as JPEG quality 90 with System.Drawing, original dimensions; no visual composition or text edits",
+  "references": [
+    {
+      "path": "original-art/generated/molten_steel.png",
+      "sha256": "ff1986fa7eb1eb0b163122359de188d8dfa1fae032a1ad8d8f557bdf918cecb4",
+      "role": "approved original mod model reference"
+    },
+    {
+      "path": "original-art/generated/room_temp_water_spring.png",
+      "sha256": "6e486ad23766c15b965cb66842ba7aff4d14082c06edd12967bb699d836191ee",
+      "role": "approved original mod model reference"
+    },
+    {
+      "path": "original-art/generated/oxygen_vent.png",
+      "sha256": "019083aa9408a293ff9ea6c403e87c119acde93d0490490acdd6372fdd97fc60",
+      "role": "approved original mod model reference"
+    }
+  ]
+}

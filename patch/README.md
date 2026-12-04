@@ -1,5 +1,60 @@
 # Reproducible Customize Geyser patch
 
+## Workshop bootstrap (1.0.36.6)
+
+Workshop builds are separate from the retained manual 1.0.36.5 binaries:
+
+```powershell
+pwsh ./patch/build-patch.ps1 -Workshop -OutputDirectory ./build/workshop-runtime -GameManaged '<game>/OxygenNotIncluded_Data/Managed' -CecilPath '<tools>/Mono.Cecil.dll'
+pwsh ./patch/verify-patch.ps1 -PatchRoot ./build/workshop-runtime -CecilPath '<tools>/Mono.Cecil.dll'
+pwsh ./patch/test-workshop.ps1 -GameManaged '<game>/OxygenNotIncluded_Data/Managed' -DefaultConfig '<staging>/content/defaults/CustomizeGeyser.json'
+pwsh ./patch/test-workshop-upstream.ps1 -GameManaged '<game>/OxygenNotIncluded_Data/Managed' -CecilPath '<tools>/Mono.Cecil.dll' -PatchRoot ./build/workshop-runtime -DefaultsDirectory '<staging>/content/defaults'
+pwsh ./patch/test-compatibility.ps1 -GameManaged '<game>/OxygenNotIncluded_Data/Managed' -HelperPath ./build/workshop-runtime/CustomizeGeyserPortable.dll -OutputDirectory ./patch/test-results/workshop-compatibility
+```
+
+`-OutputDirectory` must be fresh. `-Workshop` requires it and does not overwrite
+the manual helper/patched DLLs in `patch/`. Its validation report records the two
+DLL hashes and verifies identity, retained label/compatibility hooks and the
+bootstrap-before-config ordering. The Workshop builder checks this report.
+
+The original generic `Shared.BaseSettings<T>` is `beforefieldinit`, so its
+singleton can initialize before `FumiKMod.OnLoad` runs. The Workshop patch
+prepends `WorkshopEntry.Ensure(Util.RootFolder())` directly to its static
+constructor before the original `TryLoad`. The helper locates the physical
+mod content directory, checks current-DLC enabled duplicates, and reads bundled
+`defaults/CustomizeGeyser.json` plus `defaults/workshop-manifest.json`. These
+inputs must have schema 1, package version 1.0.36.6, the exact default-file
+SHA-256 and explicit per-ID historical animation names. No game DLL is packaged.
+
+Missing configuration receives the exact built 51-type defaults. Existing valid
+JSON retains user values, unknown fields and extra type IDs; missing fields/IDs
+are filled, and only explicitly listed obsolete animation references migrate.
+No balance multiplier runs at startup. Legacy schema versions up to 13 normalize
+to 13 so the upstream typed loader does not rewrite away unknown fields; future
+versions are rejected before current-schema validation. Case-insensitive known
+keys retain their values. Ambiguous duplicate aliases stop without writing.
+Known field types include nullable Int32/Single and the actual shape enum, plus
+nested RNG/Tuning settings; malformed current-schema input is backed up before
+recovery. Every changed original is retained byte-for-byte under
+`mods/CustomizeGeyserWorkshopBackups/CustomizeGeyser-<UTC timestamp>-<GUID>.json`,
+then replaced atomically. Failed backup/replacement leaves the old file intact.
+Repeated startup of an already complete configuration performs no write.
+
+The runtime conflict check runs before configuration changes and uses
+`IsEnabledForActiveDlc()`. It does not edit global activation. Users must still
+disable the original Customize Geyser, More Geysers and local duplicate before
+enabling this Workshop item: assembly `LoadFrom` can unify same-identity DLLs
+before this helper executes, so no guard can promise to handle every load order.
+
+Tests use explicit isolated roots only. The upstream integration test rewrites
+the test copy's root-folder calls before execution, preserves the actual
+`BaseSettings` singleton/`TryLoad`/`JsonTool` and typed state, substitutes only
+constructor UI formatting/hash services, and makes `TrySave`/`OnError` fail the
+test rather than silently falling back. It runs under PowerShell 7/CoreCLR
+because the current game DLLs contain default interface methods unsupported by
+the .NET Framework test host. This checks configuration integration, not a
+running game or a real Steam subscription.
+
 The patch keeps CustomizeGeyser's assembly and component identities so existing saves can still resolve their components. It modifies Chinese target labels, saved-selection normalization and immediate target-button refresh, then adds an optional disposed-UI guard for Mod Manager's delayed sorting callback.
 
 ## Build inputs

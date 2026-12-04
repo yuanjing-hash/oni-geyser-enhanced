@@ -2,7 +2,7 @@
 
 This record distinguishes source/package checks from actual gameplay. Do not mark a new version accepted solely because an older version loaded successfully.
 
-Current version: **1.0.36.5 (模型修改增强版, manual-copy package)** on `art/v3-steel-study`. The user approved the full V3 appearance and subsequently authorized local installation on 2026-12-04. The exact payload is **locally installed with verified backups and hashes**; actual-game acceptance remains pending. The previous installed 1.0.36.3 files are backed up; `main` still retains its old source baseline (`182088c`). Historical observations and exported archives retain their version and export-time attribution.
+Installed version: **1.0.36.5 (模型修改增强版, manual-copy package)** on `art/v3-steel-study`. The user approved the full V3 appearance and subsequently authorized local installation on 2026-12-04. The exact payload is **locally installed with verified backups and hashes**; actual-game acceptance remains pending. The previous installed 1.0.36.3 files are backed up; `main` still retains its old source baseline (`182088c`). Historical observations and exported archives retain their version and export-time attribution.
 
 | Check | Scope | Current status |
 | --- | --- | --- |
@@ -94,3 +94,38 @@ and version cache changed in activation settings; its DLC mode and all other
 entries were preserved. Existing exported ZIP/source/bundle files were not
 rebuilt or overwritten. No game was launched, and actual gameplay remains
 unverified. Historical installer results retain their original versions.
+
+
+## Workshop candidate 1.0.36.6
+
+This is a separate candidate on `workshop/1.0.36.6`; installed 1.0.36.5 and its
+activation/configuration remain unchanged. The Workshop profile requires Spaced
+Out mode (`EXPANSION1_ID`) based on local game-data inspection of all 39 referenced
+elements and 26 native animations. Only MoltenUranium and five native animations
+require the expansion resources; no additional mandatory DLC was found in this
+resource audit. This is not proof of every optional-DLC gameplay combination.
+
+The isolated runtime patch and staging add early default-configuration bootstrap,
+existing-setting preservation, known-animation migration and active-mode conflict
+checks. The Workshop builder requires the verified new patch report and exact DLL
+hashes rather than accepting the legacy manual DLLs. Nine packaging regressions
+cover the 93-file runtime boundary, exact default/migration agreement, old or stale
+DLL refusal, profile/DLC audit guards, preview framing and preservation of existing
+output. Existing canonical art/provenance validation is reused and checked; game
+art is not regenerated for this packaging change.
+
+The staged candidate contains 93 runtime files, 100 files overall and 99 checked
+SHA-256 entries. The full Python packaging/balance suite passed 34 tests; after
+the subscriber README and DLC guard changes, all nine affected Workshop tests
+passed again independently. The final `-d` runtime passes 57 bootstrap assertions, 14 actual-upstream
+configuration/deserialization assertions and 22 real-Harmony compatibility
+assertions, plus the preserved label/normalization and IL checks. The actual
+upstream fixture uses isolated paths and bounded game-type seams; it is not a
+game launch or real subscription test. The final stage is
+`build/workshop-1.0.36.6-review-d`; the earlier stage is retained but superseded.
+Final complete review is recorded separately before delivery. Actual
+Uploader operation, subscription download, configuration initialization in the
+real game, old-save interaction, transformation/save/reload, animation lifecycle
+and all selected DLC combinations remain pending. No Workshop item or account
+state has been created by these scripts. A private upload lets the user perform
+those remaining tests before changing visibility to public.

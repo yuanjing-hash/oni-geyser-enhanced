@@ -51,7 +51,7 @@ namespace CustomizeGeyserPortable
                 if (!unsupportedReported)
                 {
                     unsupportedReported = true;
-                    Debug.LogWarning("[CustomizeGeyserPortable] Mod Manager UI guard not installed: unsupported member signatures in " + builder.Assembly.FullName);
+                    UnityEngine.Debug.LogWarning("[CustomizeGeyserPortable] Mod Manager UI guard not installed: unsupported member signatures in " + builder.Assembly.FullName);
                 }
                 return;
             }
@@ -62,7 +62,7 @@ namespace CustomizeGeyserPortable
             MethodInfo prefix = typeof(ModManagerCompatibility).GetMethod("BeforeSortButtons", BindingFlags.Static | BindingFlags.NonPublic);
             harmony.Patch(sort, new HarmonyMethod(prefix));
             installed = true;
-            Debug.Log("[CustomizeGeyserPortable] Mod Manager disposed-UI guard installed.");
+            UnityEngine.Debug.Log("[CustomizeGeyserPortable] Mod Manager disposed-UI guard installed.");
         }
 
         private static bool BeforeSortButtons(object __instance)
@@ -84,7 +84,7 @@ namespace CustomizeGeyserPortable
             if (!staleReported)
             {
                 staleReported = true;
-                Debug.Log("[CustomizeGeyserPortable] Skipped delayed Mod Manager sort for disposed UI.");
+                UnityEngine.Debug.Log("[CustomizeGeyserPortable] Skipped delayed Mod Manager sort for disposed UI.");
             }
             return false;
         }

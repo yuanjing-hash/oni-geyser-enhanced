@@ -1,10 +1,11 @@
 param(
     [Parameter(Mandatory = $true)][string]$CecilPath,
-    [string]$ModManagerDll
+    [string]$ModManagerDll,
+    [string]$PatchRoot = $PSScriptRoot
 )
 $ErrorActionPreference = 'Stop'
 Add-Type -Path $CecilPath
-Add-Type -Path (Join-Path $PSScriptRoot 'CustomizeGeyserPortable.dll')
+Add-Type -Path (Join-Path $PatchRoot 'CustomizeGeyserPortable.dll')
 $fixture = Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot 'label-fixture.json') | ConvertFrom-Json
 $items = @($fixture.PSObject.Properties)
 $labels = [Collections.Generic.HashSet[string]]::new()
@@ -27,7 +28,7 @@ if ($labels.Count -ne 51) { throw "Expected 51 distinct targets, got $($labels.C
 if ([CustomizeGeyserPortable.MorphLabels]::Format('future_type', '未来类型', 51, 52) -ne '[52/52] 未来类型') {
     throw 'Additional runtime types lost their fallback label.'
 }
-$assembly = [Mono.Cecil.AssemblyDefinition]::ReadAssembly((Join-Path $PSScriptRoot 'CustomizeGeyser.dll'))
+$assembly = [Mono.Cecil.AssemblyDefinition]::ReadAssembly((Join-Path $PatchRoot 'CustomizeGeyser.dll'))
 $morph = $assembly.MainModule.Types | Where-Object FullName -eq 'CustomizeGeyser.GeyserMorph'
 foreach ($pair in @(@('OnSpawn', 'Normalize'), @('OnSpawn', 'Audit'), @('UpdateButton', 'Format'), @('NextGeyser', 'Refresh'))) {
     $method = $morph.Methods | Where-Object Name -eq $pair[0]
@@ -50,7 +51,7 @@ foreach ($target in @('System.Void KMod.UserMod2::OnAllModsLoaded(HarmonyLib.Har
         throw "Missing or repeated post-load hook: $target"
     }
 }
-$helper = [Mono.Cecil.AssemblyDefinition]::ReadAssembly((Join-Path $PSScriptRoot 'CustomizeGeyserPortable.dll'))
+$helper = [Mono.Cecil.AssemblyDefinition]::ReadAssembly((Join-Path $PatchRoot 'CustomizeGeyserPortable.dll'))
 $compat = $helper.MainModule.Types | Where-Object FullName -eq 'CustomizeGeyserPortable.ModManagerCompatibility'
 $prefix = $compat.Methods | Where-Object Name -eq 'BeforeSortButtons'
 if (!$prefix.IsStatic -or $prefix.ReturnType.FullName -ne 'System.Boolean' -or $prefix.Parameters.Count -ne 1 -or $prefix.Parameters[0].Name -ne '__instance') {

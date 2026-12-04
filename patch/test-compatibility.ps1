@@ -1,12 +1,16 @@
-param([Parameter(Mandatory = $true)][string]$GameManaged)
+param(
+    [Parameter(Mandatory = $true)][string]$GameManaged,
+    [string]$HelperPath = (Join-Path $PSScriptRoot 'CustomizeGeyserPortable.dll'),
+    [string]$OutputDirectory = (Join-Path $PSScriptRoot 'test-results\compatibility')
+)
 $ErrorActionPreference = 'Stop'
 $compiler = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
-$testDir = Join-Path $PSScriptRoot 'test-results\compatibility'
+$testDir = $OutputDirectory
 New-Item -ItemType Directory -Path $testDir -Force | Out-Null
 $unity = Join-Path $testDir 'UnityEngine.CoreModule.dll'
 $helper = Join-Path $testDir 'CustomizeGeyserPortable.dll'
 $harmony = Join-Path $testDir '0Harmony.dll'
-Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'CustomizeGeyserPortable.dll') -Destination $helper -Force
+Copy-Item -LiteralPath $HelperPath -Destination $helper -Force
 Copy-Item -LiteralPath (Join-Path $GameManaged '0Harmony.dll') -Destination $harmony -Force
 & $compiler /nologo /target:library "/out:$unity" (Join-Path $PSScriptRoot 'tests\UnityEngineFixture.cs')
 if ($LASTEXITCODE -ne 0) { throw 'Unity lifetime fixture compilation failed.' }

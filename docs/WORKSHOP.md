@@ -1,57 +1,55 @@
-# 模型修改增强版：创意工坊发布准备
+# 模型修改增强版：创意工坊上传目录
 
-核查日期：2026-12-04。当前 1.0.36.5 已经备份并安装到本地，真实游戏验收仍待完成；Steam 创意工坊和 GitHub 均未发布。本文是发布操作指南和页面草稿，不表示已上传，也不会更改本地配置。
+版本 **1.0.36.6**，工作分支 `workshop/1.0.36.6`。本版是供作者创建私人条目的工坊候选，新增配置初始化与迁移；它未安装、未上传，也没有进行真实工坊订阅下载。当前本地仍是已备份安装的 **1.0.36.5**。旧复制包、源码包及 Git 历史包保持原样。
 
-## 使用什么工具发布
+## Uploader 直接选择什么
 
-使用独立的 **Oxygen Not Included Uploader**。在准备作为作者的账号中登录 Steam，进入“库”，筛选“工具”，找到并安装它。Klei 开发者明确指定该入口；它不是游戏模组列表中的一个发布按钮。本机已检查的 Steam 库内尚未发现该工具，账号所有权和上传权限未核实。[Klei 开发者公告](https://kleiforums.com/forums/topic/104533-modding-system-now-in-testing/)
+最终交付目录：`dist/模型修改增强版-1.0.36.6-创意工坊上传/`。
 
-发布操作顺序：
+| Uploader 字段 | 选择或复制的内容 |
+| --- | --- |
+| 数据目录 / Content | 交付目录中的 `content` 文件夹 |
+| 封面 / Preview | 同级 `preview.jpg`，1254×1254，约 437 KiB；这是宣传插画，不是游戏截图 |
+| 标题 / Title | `title.txt`：模型修改增强版 |
+| 介绍 / Description | `description.bbcode.txt` 全文 |
+| 更新说明 | `release-notes.txt` |
+| DLC 要求 | Spaced Out!（眼冒金星）；在眼冒金星模式下使用 |
+| 初始可见性 | 私人 / Private，完成实际订阅和旧档测试后再公开 |
 
-1. 先完成下面的工坊适配，生成单独的上传目录。目录根部应直接包含 DLL、`mod.yaml`、`mod_info.yaml`、`anim/`、许可证以及最终配置资源。不要选择复制补丁 ZIP 的根目录、整个 `mods`、源码仓库或游戏目录。
-2. 准备封面、中文标题“模型修改增强版”、功能说明、冲突说明、实测兼容标签和版本日志。可先制作 512×512 的 PNG/JPG 封面，但当前上传工具的尺寸限制尚未实测；另备 2–4 张实际游戏截图。
-3. 打开上传工具，新增条目（Add），指定上传目录和封面，填写标题、说明、标签，再发布（Publish）。这些动作来自模组开发文档维护者的[发布教程](https://github.com/Cairath/Oxygen-Not-Included-Modding/wiki/Publishing)；本轮没有运行上传器，按钮布局未作现场核对。
-4. 首次贡献可能需要接受 Workshop 协议。未接受时条目会保持隐藏，但已接受协议的账号不能依赖这一点：首次上传前应明确确认私人可见性。完成私人条目的实际订阅下载测试后再公开。[Valve 协议和条目规则](https://partner.steamgames.com/doc/features/workshop/implementation#Legal)
-5. 保存自己的新 Workshop 条目 ID。后续更新继续使用该条目，不要删除重建，也不能使用原作者的条目 ID。Workshop 条目 ID 与游戏内部 `staticID`、程序集身份、存档类型 ID 是不同概念。[Valve 创建和更新说明](https://partner.steamgames.com/doc/features/workshop/implementation)
+只选择 `content`，不要选择包含封面和说明的上级目录、旧复制补丁的 `mods` 文件夹、源码仓库或游戏目录。工坊资源根部直接是两个 DLL、两个 YAML、`anim/`、`defaults/` 与许可/翻译文件。上传目录不含存档、日志、安装脚本、原游戏 DLL 或 More Geysers 资源。
 
-优先使用 Klei 指定的 ONI Uploader。本次没有验证通用 SteamCMD 上传路径在 ONI 中的实际订阅兼容性，因此不提供未经验证的替代上传命令。
+在 Steam“库”中显示“工具”，安装 **Oxygen Not Included Uploader**。这是 Klei 指定的工具入口；本轮没有安装或运行该工具，也没有检查账号上传权限。[Klei 开发者公告](https://kleiforums.com/forums/topic/104533-modding-system-now-in-testing/)
 
-## 当前复制包还需要哪些适配
+打开工具新增条目，填写上表，确认私人可见性，再发布。按钮布局以实际工具为准，流程参考模组开发文档维护者的[发布教程](https://github.com/Cairath/Oxygen-Not-Included-Modding/wiki/Publishing)。首次贡献可能需要接受 Workshop 协议；不要依赖协议尚未接受而自动隐藏。创建成功后保留自己的条目 ID，后续更新同一条目，不能使用两个前身的 Workshop ID。[Valve 条目和协议规则](https://partner.steamgames.com/doc/features/workshop/implementation)
 
-| 项目 | 当前状态 | 工坊发布前需要完成 |
-| --- | --- | --- |
-| 首次订阅配置 | 51 泉配置由复制包放到 `mods/CustomizeGeyser.json`，不在模组目录内 | 把只读默认配置随 Mod 携带，并在原配置读取之前初始化或按版本迁移；保留用户已有设置，重复启动不得重复提高产量。直接上传本地 Mod 文件夹不会自动复制该配置 |
-| 版本与存档身份 | 保留 `CustomizeGeyser` 静态 ID、原程序集身份及 51 个泉 ID | 申请自己的新 Workshop 条目，同时验证内部身份与冲突策略。不要为了新发布盲目重命名存档组件 |
-| 重复启用 | 本地版替代原 Customize Geyser 和 More Geysers | 工坊版测试时停用本地副本及两个前身，并给出清楚的冲突提示；不要把两个前身列为需要订阅的依赖 |
-| DLC 与最低构建 | 当前资源含游戏/DLC 元素和 26 个原生动画引用 | 审计实际依赖、选择 DLC 限制或按环境过滤，并测试对应组合；不能把 `ALL` 当作已经支持所有组合 |
-| 资源与许可 | 25 套独立动画；不分发 More Geysers 贴图/动画或游戏 DLL；上游许可已保留 | 只上传构建白名单资源；确定独立新增贡献的公开许可与维护者署名，补全源码仓库链接 |
-| 游戏验收 | 安装文件和离线检查通过 | 私人订阅后验证干净配置、旧配置升级、重复启动、损坏配置、旧火山选择、类型切换、保存读档、动画阶段及产量周期 |
+## 工坊配置现在怎样工作
 
-Klei 新版 metadata 文档将 `supportedContent` 自 U55 起列为弃用但兼容的字段，改用可选的 `requiredDlcIds` / `forbiddenDlcIds`；混合可选 DLC 内容还需由代码判断安装和当前存档状态。DLL Mod 使用 `APIVersion: 2`，`mod_info.yaml` 使用 UTF-8 无 BOM。当前 1.0.36.5 的旧字段仍可被读取，这里是未来工坊版要完成的兼容审计，不是本轮修改已安装 metadata 的理由。[Klei metadata 指南](https://kleiforums.com/forums/topic/158363-setting-up-mod_infoyaml-and-archived_versions/)
+工坊目录携带 `defaults/CustomizeGeyser.json`，包含最终动画引用和全部 51 种泉。构建器同时生成带精确配置哈希的 `defaults/workshop-manifest.json`，只列出已知的旧动画名称迁移，不匹配任意玩家自定义名称。
 
-建议先做配置初始化与迁移，再处理工坊身份和 DLC 边界，最后进行订阅测试、准备页面并上传。当前复制包及历史导出物保持原样。
+- 首次没有全局配置时，初始化“文档/Klei/OxygenNotIncluded/mods/CustomizeGeyser.json”。默认预设包含流率 +20%、休眠 -20%、活跃延长约 5%–30%。
+- 已有有效配置时，保留玩家数值、未知字段和额外泉 ID，补齐缺少的泉/字段，只替换清单中已知的旧动画引用；不会每次启动再次乘产量。
+- 老用户保留已有自定义值，因此上述增益是新安装默认预设，不是强行覆盖所有老配置。
+- 迁移或恢复损坏配置前保留原文件备份，写入失败不得破坏原件；遇到高于当前支持范围的未来配置版本，停止并给出提示，不把它降级覆盖。
+- 本版初始化执行时检查当前 DLC 模式下启用的冲突副本；启用了本地同名版本或两个前身时，在配置写入前停止并提示。测试工坊条目时先停用本地副本、原 Customize Geyser 与 More Geysers，再启用自己的新条目。此检测不能替代手动停用重复版本；相同程序集的加载顺序可能使另一个版本先被采用。
 
-## 许可和来源说明
+前置钩子位于原配置静态初始化路径，在上游首次读取配置前执行。内部静态 ID、原程序集/存档组件身份和 51 个泉 ID 保留；Steam 新条目 ID 是另一层身份。这些行为须由离线测试及最终订阅测试分别验证，见 [验证记录](VALIDATION.md)。
 
-原 Customize Geyser 作者是 **Truinto**。其 **MIT NON-AI License** 明确允许修改与分发，同时要求保留完整版权和许可声明；额外条款限制用于训练或改进机器学习及相关数据集，不能简称为无附加条件的普通 MIT。许可文本没有写“禁止用 AI 辅助制作独立图片”。这只是对原文的范围说明，不是对所有素材权利的保证。[原作者完整许可](https://raw.githubusercontent.com/Truinto/ONI-Modloader-SimpleMods/master/LICENSE)
+## DLC 范围和测试边界
 
-发布包须保留上游完整许可，并注明派生来源。独立新增代码、美术和运动数据的许可与维护者署名尚需确定；AI 辅助素材的输入、提示词和来源哈希保留在项目中。Klei 要求改编上传在没有既有授权时取得许可并按要求署名；本项目已有上游明确的分发许可，不应仅因 NON-AI 名称就自行推断必须再次联系作者。[Klei 模组规范](https://kleiforums.com/forums/topic/116697-modding-guidelines/)
+完整 51 类型引用 39 个不同元素。当前游戏数据中的 MoltenUranium 标记为 `EXPANSION1_ID`；26 个原生动画中，铝、钨、铌、钴、液硫的五个动画由 `expansion1_bundle` 提供，加载路径受眼冒金星模式控制。为了保留全部类型而不静默删减，本候选明确要求 **Spaced Out!（眼冒金星）**，不支持本体模式。检查到的这些资源没有其他 DLC 必需项，但不表示所有附加 DLC 组合已完成实际游戏测试。
 
-旧个人迁移包可能含历史借用资源，不能作为公开上传来源。当前原创资源版不包含 More Geysers 的 DLL、贴图或动画数据；它只保留兼容旧存档的内部类型和配置。其余 26 种动画引用用户游戏已有资源，不随包分发游戏资源文件。
+工坊 profile 使用 `requiredDlcIds: [EXPANSION1_ID]`、空 `forbiddenDlcIds`、`APIVersion: 2`、最低构建 `766087`，YAML 为 UTF-8 无 BOM。旧复制版的 `supportedContent: ALL` 没有被改动。Klei 自 U55 起弃用但仍兼容该旧字段；新 profile 使用现代字段。[Klei metadata 指南](https://kleiforums.com/forums/topic/158363-setting-up-mod_infoyaml-and-archived_versions/)
 
-## 创意工坊页面草稿
+创建私人条目后再验证：实际订阅下载、干净配置、已有自定义配置、重复启动、旧火山点选、中文类型切换与实际改造、保存再读档、完整动画及研究装置、喷发/休眠参数。工具和离线 fixture 不能替代这一步。
 
-**名称：模型修改增强版**
+## 许可与来源
 
-基于 Truinto 的 Customize Geyser 扩展，提供中文类型切换与 51 种间歇泉配置，保留已有泉的内部类型 ID。
+原 Customize Geyser 作者为 **Truinto**，完整 **MIT NON-AI License**、版权声明与第三方来源文件随 `content` 保留。该许可不是无附加条件的标准 MIT；其附加条款针对训练/改进机器学习及相关数据集。[原作者完整许可](https://raw.githubusercontent.com/Truinto/ONI-Modloader-SimpleMods/master/LICENSE)
 
-- 中文改造目标及序号显示，同名火山按参数区分。
-- 25 套独立动画，覆盖火山、液体泉和气体喷孔；其余类型使用游戏已有资源。
-- 基础喷发流率提高 20%，休眠缩短 20%，节省时间转入活跃期。相同随机参数下，活跃时间增加约 5%–30%，包含休眠的长期平均产量增加约 26%–56%，不计超压等停喷因素。
-- 修正读档后的目标选择匹配，并对已知 Mod Manager 延迟按钮排序问题提供可选兼容处理。
+25 套新增动画使用独立素材和运动数据，部分栅格图像由 AI 辅助制作，提示词和来源哈希保留在源码。本项目不据此宣称生成图像的排他版权。新独立贡献没有被自动改授 MIT、GPL 或 Creative Commons 许可，说明见随包 `CONTRIBUTIONS-NOTICE.txt`；公开源码仓库及其额外许可可在维护者确定后补充。没有虚构 GitHub 链接、作者名字或 Workshop ID。
 
-**冲突说明：**使用工坊版时停用本地副本、原 Customize Geyser 和 More Geysers；更新前备份存档与配置。
+不分发 More Geysers 的 DLL、贴图、动画或游戏原生资源文件。旧个人迁移包不应作为公开上传来源。改编分发的既有授权与署名要求见 [Klei 模组规范](https://kleiforums.com/forums/topic/116697-modding-guidelines/)。
 
-**来源与致谢：**原 Customize Geyser 由 Truinto 制作，完整版权与许可随包保留。新动画使用独立源素材和运动数据，AI 辅助生成过程及可编辑来源随项目记录。
+## 可重复生成
 
-发布前补全：实际配置初始化方式、实测游戏构建及 DLC 列表、GitHub 链接、独立贡献许可、维护者署名和截图。不要把这些尚未完成的内容写成已支持或已验收。
+参考 [BUILD.md](BUILD.md) 的独立工坊流程。构建只接受完成验证的 Workshop DLL、完整 V3 资源、已审核 DLC profile 和完整封面；拒绝覆盖旧输出。`release-report.json` 与 `SHA256SUMS.txt` 在 `content` 外，供上传前检查。构建本身不安装、不创建条目、不上传。
