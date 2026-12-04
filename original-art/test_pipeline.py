@@ -1,5 +1,6 @@
 """Regression tests use geometric fixtures only, never as deliverable artwork."""
 import copy
+import json
 import sys
 import tempfile
 import unittest
@@ -8,6 +9,7 @@ from unittest.mock import patch
 
 import build_animations as pipeline
 import kanim
+import provenance
 from PIL import Image, ImageDraw
 
 
@@ -84,21 +86,92 @@ class SheetTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"touches the sheet edge"):
             pipeline.extract_parts(source,self.root/"parts")
 
+    def test_squat_source_cannot_silently_fill_tall_body_contract(self):
+        spec={"id":"diagnostic_fit","shape":"Molten","visual_body":{
+            "max_size":[3.47,3.615],"min_size":[3.0,3.3],"offset":[0,-.568]}}
+        with self.assertRaisesRegex(ValueError,"Source aspect ratio cannot meet"):
+            pipeline.body_geometry(spec,(0,0,846,458))
+        fitted=pipeline.body_geometry(spec,(0,0,740,800))
+        self.assertAlmostEqual(fitted["size"][1],3.615)
+        self.assertAlmostEqual(fitted["size"][0]/fitted["size"][1],740/800)
+        self.assertAlmostEqual(fitted["bounds"][1],-.568)
+
+    def test_invalid_visual_pivot_and_size_are_rejected(self):
+        for controls in ({"pivot":[1.1,0]},{"offset":[float("nan"),0]},
+                         {"max_size":[0,3]},{"min_size":[5,0]}):
+            with self.subTest(controls=controls),self.assertRaises(ValueError):
+                pipeline.visual_body({"id":"diagnostic_controls","shape":"Molten","visual_body":controls})
+
+    def test_alternate_manifest_requires_isolated_output(self):
+        with patch.object(sys,"argv",["build_animations.py","build","--manifest","alternate.json"]):
+            with self.assertRaisesRegex(ValueError,"require --work-dir"):
+                pipeline.main()
+        with patch.object(sys,"argv",["build_animations.py","build","--manifest","alternate.json","--work-dir","."]):
+            with self.assertRaisesRegex(ValueError,"must be under"):
+                pipeline.main()
+
+    def test_refinement_provenance_guards_actual_chain_inputs(self):
+        source=self.root/"source.png"; self.sheet().save(source)
+        parent=self.root/"draft.png"; parent.write_bytes(source.read_bytes())
+        (self.root/"initial.txt").write_text("Initial diagnostic generation.",encoding="utf-8")
+        (self.root/"refine.txt").write_text("Refinement diagnostic generation.",encoding="utf-8")
+        spec={"id":"diagnostic_provenance","source":"source.png"}
+        entry={"id":spec["id"],"generator":"image_gen","reviewed":True,
+               "source_sha256":pipeline.sha256(source),"prompt_file":"initial.txt"}
+        path=self.root/"provenance.json"
+        def save():
+            path.write_text(json.dumps({"schema_version":1,"sets":[entry]}),encoding="utf-8")
+        save()
+        self.assertTrue(provenance.inspect(self.root,spec)["verified"])  # V1 single-prompt compatibility
+        entry.update(prompt_files=["initial.txt","refine.txt"],parent_source="draft.png",parent_source_sha256=pipeline.sha256(parent))
+        save()
+        baseline=provenance.inspect(self.root,spec)
+        self.assertTrue(baseline["verified"])
+        (self.root/"refine.txt").write_text("Changed refinement.",encoding="utf-8")
+        self.assertNotEqual(provenance.inspect(self.root,spec)["sha256"],baseline["sha256"])
+        parent.write_bytes(b"changed parent")
+        self.assertFalse(provenance.inspect(self.root,spec)["verified"])
+        parent.write_bytes(source.read_bytes())
+        (self.root/"refine.txt").unlink()
+        self.assertFalse(provenance.inspect(self.root,spec)["verified"])
+        entry["prompt_files"]=["initial.txt","../outside.txt"]; save()
+        self.assertIn("escapes",provenance.inspect(self.root,spec)["error"])
+
     @unittest.skipUnless(pipeline.CONVERTER.is_file(),"Run setup-tools.ps1 for converter integration test")
     def test_compiler_roundtrip_requires_states_and_truthful_bounds(self):
         source=self.root/"fixture.png"; self.sheet().save(source)
         spec={"id":"diagnostic_fixture","asset_name":"diagnostic_fixture","source":"fixture.png",
-              "shape":"Molten","width":3,"height":3}
-        with patch.object(pipeline,"ROOT",self.root),patch.object(pipeline,"ASSETS",self.root/"runtime"):
+              "shape":"Molten","width":3,"height":3,
+              "visual_body":{"max_size":[2.6,3.2],"min_size":[2.5,2.8],"pivot":[.4,0],"offset":[.15,-.55]},
+              "visual_tracker":[.9,1.05]}
+        isolated=self.root/"isolated"
+        with (patch.object(pipeline,"ROOT",self.root),patch.object(pipeline,"WORK_DIR",isolated),
+              patch.object(pipeline,"ASSETS",isolated/"runtime")):
             result=pipeline.compile_set(spec,preview=False)
             self.assertFalse(result["provenance_verified"])
             self.assertIn("geotracker_target",result["symbols"])
             self.assertGreater(result["frames"],80)
-            folder=self.root/"runtime/diagnostic_fixture"
+            self.assertAlmostEqual(result["body_visible_bounds"][0],-.89,places=3)
+            self.assertAlmostEqual(result["body_visible_bounds"][1],-.55,places=3)
+            self.assertAlmostEqual(result["body_visible_bounds"][2],1.71,places=3)
+            self.assertAlmostEqual(result["study_anchor"][1],1.05,places=3)
+            self.assertTrue((isolated/"sources/diagnostic_fixture/source.json").is_file())
+            self.assertFalse((self.root/"sources").exists())
+            with self.assertRaisesRegex(ValueError,"specification changed"):
+                pipeline.validate_set({**spec,"visual_outlet":[0,1.1]})
+            folder=isolated/"runtime/diagnostic_fixture"
             build=kanim.read_build(folder/"diagnostic_fixture_build.bytes")
             anim=kanim.read_anim(folder/"diagnostic_fixture_anim.bytes")
             with Image.open(folder/"diagnostic_fixture.png") as atlas:
                 atlas_size=atlas.size
+                rendered=pipeline.render_at_game_scale(build,anim["clips"]["inactive"]["frames"][0],atlas.convert("RGBA"),spec)
+            # A 2.6-cell body must occupy ~166 pixels at the shared 64 px/cell
+            # review scale, irrespective of how much empty space surrounds it.
+            body_mask=Image.new("L",rendered.size)
+            body_mask.putdata([255 if color==(160,80,20) else 0 for color in rendered.getdata()])
+            body_box=body_mask.getbbox()
+            self.assertAlmostEqual(body_box[2]-body_box[0],2.6*64,delta=3)
+            self.assertAlmostEqual(body_box[3],448+.55*64,delta=3)
             missing=copy.deepcopy(anim); del missing["clips"]["tracker"]
             with self.assertRaisesRegex(ValueError,"Missing required clips"):
                 kanim.validate(build,missing,atlas_size)

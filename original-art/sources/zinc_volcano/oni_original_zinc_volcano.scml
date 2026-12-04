@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='utf-8'?>
 <spriter_data scml_version="1.0" generator="OriginalGeyserAuthor" generator_version="1">
   <folder id="0">
-    <file id="0" name="body_0.png" width="849" height="1135" pivot_x="0.50883392" pivot_y="0.29074890" />
-    <file id="1" name="plume_0.png" width="357" height="596" pivot_x="0.49019608" pivot_y="0.00671141" />
-    <file id="2" name="particle_0.png" width="321" height="260" pivot_x="0.46105919" pivot_y="0.15000000" />
-    <file id="3" name="marker_0.png" width="276" height="287" pivot_x="0.60688406" pivot_y="0.01393728" />
+    <file id="0" name="body_0.png" width="685" height="1195" pivot_x="0.51094891" pivot_y="0.16317992" />
+    <file id="1" name="plume_0.png" width="274" height="605" pivot_x="0.68248175" pivot_y="0.00165289" />
+    <file id="2" name="particle_0.png" width="232" height="168" pivot_x="0.84482759" pivot_y="0.33333333" />
+    <file id="3" name="marker_0.png" width="318" height="348" pivot_x="0.72327044" pivot_y="0.35919540" />
     <file id="4" name="geotracker_target_0.png" width="1" height="1" pivot_x="0.50000000" pivot_y="0.00000000" />
   </folder>
   <entity id="0" name="oni_original_zinc_volcano">
@@ -141,198 +141,198 @@
       </mainline>
       <timeline id="0" name="body_0" object_type="sprite">
         <key id="0" time="0" spin="1">
-          <object folder="0" file="0" x="0.00000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.00000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="1" time="50" spin="1">
-          <object folder="0" file="0" x="0.00000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.00000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="2" time="100" spin="1">
-          <object folder="0" file="0" x="0.00000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.00000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="3" time="150" spin="1">
-          <object folder="0" file="0" x="0.00000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.00000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="4" time="200" spin="1">
-          <object folder="0" file="0" x="0.00000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.00000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="5" time="250" spin="1">
-          <object folder="0" file="0" x="0.00000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.00000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="6" time="300" spin="1">
-          <object folder="0" file="0" x="0.00000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.00000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="7" time="350" spin="1">
-          <object folder="0" file="0" x="0.00000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.00000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="8" time="400" spin="1">
-          <object folder="0" file="0" x="0.00000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.00000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="9" time="450" spin="1">
-          <object folder="0" file="0" x="0.00000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.00000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="10" time="500" spin="1">
-          <object folder="0" file="0" x="0.00000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.00000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="11" time="550" spin="1">
-          <object folder="0" file="0" x="0.00000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.00000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="12" time="600" spin="1">
-          <object folder="0" file="0" x="0.00000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.00000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="13" time="650" spin="1">
-          <object folder="0" file="0" x="0.00000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.00000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="14" time="700" spin="1">
-          <object folder="0" file="0" x="0.00000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.00000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="15" time="750" spin="1">
-          <object folder="0" file="0" x="0.00000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.00000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="16" time="800" spin="1">
-          <object folder="0" file="0" x="0.00000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.00000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="17" time="850" spin="1">
-          <object folder="0" file="0" x="0.00000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.00000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="18" time="900" spin="1">
-          <object folder="0" file="0" x="0.00000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.00000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="19" time="950" spin="1">
-          <object folder="0" file="0" x="0.00000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.00000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="20" time="1000" spin="1">
-          <object folder="0" file="0" x="0.00000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.00000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="21" time="1050" spin="1">
-          <object folder="0" file="0" x="0.00000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.00000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="22" time="1100" spin="1">
-          <object folder="0" file="0" x="0.00000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.00000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="23" time="1150" spin="1">
-          <object folder="0" file="0" x="0.00000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.00000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="24" time="1200" spin="1">
-          <object folder="0" file="0" x="0.00000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.00000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="25" time="1250" spin="1">
-          <object folder="0" file="0" x="0.00000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.00000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="26" time="1300" spin="1">
-          <object folder="0" file="0" x="0.00000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.00000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="27" time="1350" spin="1">
-          <object folder="0" file="0" x="0.00000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.00000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="28" time="1400" spin="1">
-          <object folder="0" file="0" x="0.00000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.00000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="29" time="1450" spin="1">
-          <object folder="0" file="0" x="0.00000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.00000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="30" time="1500" spin="1">
-          <object folder="0" file="0" x="0.00000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.00000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="31" time="1550" spin="1">
-          <object folder="0" file="0" x="0.00000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.00000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
       </timeline>
       <timeline id="1" name="geotracker_target_0" object_type="sprite">
         <key id="0" time="0" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="1" time="50" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="2" time="100" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="3" time="150" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="4" time="200" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="5" time="250" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="6" time="300" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="7" time="350" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="8" time="400" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="9" time="450" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="10" time="500" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="11" time="550" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="12" time="600" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="13" time="650" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="14" time="700" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="15" time="750" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="16" time="800" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="17" time="850" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="18" time="900" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="19" time="950" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="20" time="1000" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="21" time="1050" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="22" time="1100" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="23" time="1150" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="24" time="1200" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="25" time="1250" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="26" time="1300" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="27" time="1350" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="28" time="1400" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="29" time="1450" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="30" time="1500" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="31" time="1550" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
       </timeline>
     </animation>
@@ -421,126 +421,126 @@
       </mainline>
       <timeline id="0" name="body_0" object_type="sprite">
         <key id="0" time="0" spin="1">
-          <object folder="0" file="0" x="0.00000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.00000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="1" time="50" spin="1">
-          <object folder="0" file="0" x="1.72360680" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.18000000" />
+          <object folder="0" file="0" x="1.72360680" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.18000000" />
         </key>
         <key id="2" time="100" spin="1">
-          <object folder="0" file="0" x="0.38042261" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.38042261" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="3" time="150" spin="1">
-          <object folder="0" file="0" x="-1.27639320" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="-0.18000000" />
+          <object folder="0" file="0" x="-1.27639320" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="-0.18000000" />
         </key>
         <key id="4" time="200" spin="1">
-          <object folder="0" file="0" x="-0.23511410" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="-0.00000000" />
+          <object folder="0" file="0" x="-0.23511410" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="-0.00000000" />
         </key>
         <key id="5" time="250" spin="1">
-          <object folder="0" file="0" x="1.00000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.18000000" />
+          <object folder="0" file="0" x="1.00000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.18000000" />
         </key>
         <key id="6" time="300" spin="1">
-          <object folder="0" file="0" x="-0.23511410" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="-0.23511410" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="7" time="350" spin="1">
-          <object folder="0" file="0" x="-1.27639320" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="-0.18000000" />
+          <object folder="0" file="0" x="-1.27639320" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="-0.18000000" />
         </key>
         <key id="8" time="400" spin="1">
-          <object folder="0" file="0" x="0.38042261" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="-0.00000000" />
+          <object folder="0" file="0" x="0.38042261" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="-0.00000000" />
         </key>
         <key id="9" time="450" spin="1">
-          <object folder="0" file="0" x="1.72360680" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.18000000" />
+          <object folder="0" file="0" x="1.72360680" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.18000000" />
         </key>
         <key id="10" time="500" spin="1">
-          <object folder="0" file="0" x="0.00000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.00000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="11" time="550" spin="1">
-          <object folder="0" file="0" x="-1.72360680" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="-0.18000000" />
+          <object folder="0" file="0" x="-1.72360680" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="-0.18000000" />
         </key>
         <key id="12" time="600" spin="1">
-          <object folder="0" file="0" x="-0.38042261" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="-0.00000000" />
+          <object folder="0" file="0" x="-0.38042261" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="-0.00000000" />
         </key>
         <key id="13" time="650" spin="1">
-          <object folder="0" file="0" x="1.27639320" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.18000000" />
+          <object folder="0" file="0" x="1.27639320" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.18000000" />
         </key>
         <key id="14" time="700" spin="1">
-          <object folder="0" file="0" x="0.23511410" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.23511410" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="15" time="750" spin="1">
-          <object folder="0" file="0" x="-1.00000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="-0.18000000" />
+          <object folder="0" file="0" x="-1.00000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="-0.18000000" />
         </key>
         <key id="16" time="800" spin="1">
-          <object folder="0" file="0" x="0.23511410" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="-0.00000000" />
+          <object folder="0" file="0" x="0.23511410" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="-0.00000000" />
         </key>
         <key id="17" time="850" spin="1">
-          <object folder="0" file="0" x="1.27639320" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.18000000" />
+          <object folder="0" file="0" x="1.27639320" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.18000000" />
         </key>
         <key id="18" time="900" spin="1">
-          <object folder="0" file="0" x="-0.38042261" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="-0.38042261" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="19" time="950" spin="1">
-          <object folder="0" file="0" x="-1.72360680" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="-0.18000000" />
+          <object folder="0" file="0" x="-1.72360680" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="-0.18000000" />
         </key>
       </timeline>
       <timeline id="1" name="geotracker_target_0" object_type="sprite">
         <key id="0" time="0" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="1" time="50" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="2" time="100" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="3" time="150" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="4" time="200" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="5" time="250" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="6" time="300" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="7" time="350" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="8" time="400" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="9" time="450" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="10" time="500" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="11" time="550" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="12" time="600" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="13" time="650" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="14" time="700" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="15" time="750" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="16" time="800" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="17" time="850" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="18" time="900" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="19" time="950" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
       </timeline>
     </animation>
@@ -869,734 +869,734 @@
       </mainline>
       <timeline id="0" name="body_0" object_type="sprite">
         <key id="0" time="0" spin="1">
-          <object folder="0" file="0" x="0.00000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.00000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="1" time="50" spin="1">
-          <object folder="0" file="0" x="0.38890873" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.38890873" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="2" time="100" spin="1">
-          <object folder="0" file="0" x="0.55000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.55000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="3" time="150" spin="1">
-          <object folder="0" file="0" x="0.38890873" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.38890873" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="4" time="200" spin="1">
-          <object folder="0" file="0" x="0.00000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.00000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="5" time="250" spin="1">
-          <object folder="0" file="0" x="-0.38890873" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="-0.38890873" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="6" time="300" spin="1">
-          <object folder="0" file="0" x="-0.55000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="-0.55000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="7" time="350" spin="1">
-          <object folder="0" file="0" x="-0.38890873" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="-0.38890873" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="8" time="400" spin="1">
-          <object folder="0" file="0" x="-0.00000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="-0.00000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="9" time="450" spin="1">
-          <object folder="0" file="0" x="0.38890873" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.38890873" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="10" time="500" spin="1">
-          <object folder="0" file="0" x="0.55000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.55000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="11" time="550" spin="1">
-          <object folder="0" file="0" x="0.38890873" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.38890873" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="12" time="600" spin="1">
-          <object folder="0" file="0" x="0.00000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.00000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="13" time="650" spin="1">
-          <object folder="0" file="0" x="-0.38890873" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="-0.38890873" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="14" time="700" spin="1">
-          <object folder="0" file="0" x="-0.55000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="-0.55000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="15" time="750" spin="1">
-          <object folder="0" file="0" x="-0.38890873" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="-0.38890873" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="16" time="800" spin="1">
-          <object folder="0" file="0" x="-0.00000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="-0.00000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="17" time="850" spin="1">
-          <object folder="0" file="0" x="0.38890873" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.38890873" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="18" time="900" spin="1">
-          <object folder="0" file="0" x="0.55000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.55000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="19" time="950" spin="1">
-          <object folder="0" file="0" x="0.38890873" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.38890873" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="20" time="1000" spin="1">
-          <object folder="0" file="0" x="0.00000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.00000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="21" time="1050" spin="1">
-          <object folder="0" file="0" x="-0.38890873" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="-0.38890873" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="22" time="1100" spin="1">
-          <object folder="0" file="0" x="-0.55000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="-0.55000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="23" time="1150" spin="1">
-          <object folder="0" file="0" x="-0.38890873" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="-0.38890873" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="24" time="1200" spin="1">
-          <object folder="0" file="0" x="-0.00000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="-0.00000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="25" time="1250" spin="1">
-          <object folder="0" file="0" x="0.38890873" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.38890873" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="26" time="1300" spin="1">
-          <object folder="0" file="0" x="0.55000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.55000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="27" time="1350" spin="1">
-          <object folder="0" file="0" x="0.38890873" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.38890873" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="28" time="1400" spin="1">
-          <object folder="0" file="0" x="0.00000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.00000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="29" time="1450" spin="1">
-          <object folder="0" file="0" x="-0.38890873" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="-0.38890873" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="30" time="1500" spin="1">
-          <object folder="0" file="0" x="-0.55000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="-0.55000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="31" time="1550" spin="1">
-          <object folder="0" file="0" x="-0.38890873" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="-0.38890873" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="32" time="1600" spin="1">
-          <object folder="0" file="0" x="-0.00000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="-0.00000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="33" time="1650" spin="1">
-          <object folder="0" file="0" x="0.38890873" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.38890873" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="34" time="1700" spin="1">
-          <object folder="0" file="0" x="0.55000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.55000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="35" time="1750" spin="1">
-          <object folder="0" file="0" x="0.38890873" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.38890873" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="36" time="1800" spin="1">
-          <object folder="0" file="0" x="0.00000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.00000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="37" time="1850" spin="1">
-          <object folder="0" file="0" x="-0.38890873" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="-0.38890873" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="38" time="1900" spin="1">
-          <object folder="0" file="0" x="-0.55000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="-0.55000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
         <key id="39" time="1950" spin="1">
-          <object folder="0" file="0" x="-0.38890873" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="-0.38890873" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
       </timeline>
       <timeline id="1" name="geotracker_target_0" object_type="sprite">
         <key id="0" time="0" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="1" time="50" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="2" time="100" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="3" time="150" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="4" time="200" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="5" time="250" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="6" time="300" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="7" time="350" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="8" time="400" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="9" time="450" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="10" time="500" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="11" time="550" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="12" time="600" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="13" time="650" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="14" time="700" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="15" time="750" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="16" time="800" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="17" time="850" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="18" time="900" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="19" time="950" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="20" time="1000" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="21" time="1050" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="22" time="1100" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="23" time="1150" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="24" time="1200" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="25" time="1250" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="26" time="1300" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="27" time="1350" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="28" time="1400" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="29" time="1450" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="30" time="1500" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="31" time="1550" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="32" time="1600" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="33" time="1650" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="34" time="1700" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="35" time="1750" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="36" time="1800" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="37" time="1850" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="38" time="1900" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
         <key id="39" time="1950" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
       </timeline>
       <timeline id="2" name="plume_0" object_type="sprite">
         <key id="0" time="0" spin="1">
-          <object folder="0" file="1" x="0.00000000" y="109.00000000" scale_x="0.36440678" scale_y="0.36440678" angle="0.00000000" />
+          <object folder="0" file="1" x="32.69000000" y="262.04000000" scale_x="0.40642722" scale_y="0.40642722" angle="0.00000000" />
         </key>
         <key id="1" time="50" spin="1">
-          <object folder="0" file="1" x="0.92705098" y="109.00000000" scale_x="0.38327742" scale_y="0.38327742" angle="0.61803399" />
+          <object folder="0" file="1" x="33.61705098" y="262.04000000" scale_x="0.42747387" scale_y="0.42747387" angle="0.61803399" />
         </key>
         <key id="2" time="100" spin="1">
-          <object folder="0" file="1" x="1.76335576" y="109.00000000" scale_x="0.39093979" scale_y="0.39093979" angle="1.17557050" />
+          <object folder="0" file="1" x="34.45335576" y="262.04000000" scale_x="0.43601981" scale_y="0.43601981" angle="1.17557050" />
         </key>
         <key id="3" time="150" spin="1">
-          <object folder="0" file="1" x="2.42705098" y="109.00000000" scale_x="0.38637646" scale_y="0.38637646" angle="1.61803399" />
+          <object folder="0" file="1" x="35.11705098" y="262.04000000" scale_x="0.43093026" scale_y="0.43093026" angle="1.61803399" />
         </key>
         <key id="4" time="200" spin="1">
-          <object folder="0" file="1" x="2.85316955" y="109.00000000" scale_x="0.37826964" scale_y="0.37826964" angle="1.90211303" />
+          <object folder="0" file="1" x="35.54316955" y="262.04000000" scale_x="0.42188863" scale_y="0.42188863" angle="1.90211303" />
         </key>
         <key id="5" time="250" spin="1">
-          <object folder="0" file="1" x="3.00000000" y="109.00000000" scale_x="0.37471376" scale_y="0.37471376" angle="2.00000000" />
+          <object folder="0" file="1" x="35.69000000" y="262.04000000" scale_x="0.41792272" scale_y="0.41792272" angle="2.00000000" />
         </key>
         <key id="6" time="300" spin="1">
-          <object folder="0" file="1" x="2.85316955" y="109.00000000" scale_x="0.37454149" scale_y="0.37454149" angle="1.90211303" />
+          <object folder="0" file="1" x="35.54316955" y="262.04000000" scale_x="0.41773058" scale_y="0.41773058" angle="1.90211303" />
         </key>
         <key id="7" time="350" spin="1">
-          <object folder="0" file="1" x="2.42705098" y="109.00000000" scale_x="0.36969941" scale_y="0.36969941" angle="1.61803399" />
+          <object folder="0" file="1" x="35.11705098" y="262.04000000" scale_x="0.41233016" scale_y="0.41233016" angle="1.61803399" />
         </key>
         <key id="8" time="400" spin="1">
-          <object folder="0" file="1" x="1.76335576" y="109.00000000" scale_x="0.35583906" scale_y="0.35583906" angle="1.17557050" />
+          <object folder="0" file="1" x="34.45335576" y="262.04000000" scale_x="0.39687154" scale_y="0.39687154" angle="1.17557050" />
         </key>
         <key id="9" time="450" spin="1">
-          <object folder="0" file="1" x="0.92705098" y="109.00000000" scale_x="0.33916608" scale_y="0.33916608" angle="0.61803399" />
+          <object folder="0" file="1" x="33.61705098" y="262.04000000" scale_x="0.37827596" scale_y="0.37827596" angle="0.61803399" />
         </key>
         <key id="10" time="500" spin="1">
-          <object folder="0" file="1" x="0.00000000" y="109.00000000" scale_x="0.33161017" scale_y="0.33161017" angle="0.00000000" />
+          <object folder="0" file="1" x="32.69000000" y="262.04000000" scale_x="0.36984877" scale_y="0.36984877" angle="0.00000000" />
         </key>
         <key id="11" time="550" spin="1">
-          <object folder="0" file="1" x="-0.92705098" y="109.00000000" scale_x="0.33916608" scale_y="0.33916608" angle="-0.61803399" />
+          <object folder="0" file="1" x="31.76294902" y="262.04000000" scale_x="0.37827596" scale_y="0.37827596" angle="-0.61803399" />
         </key>
         <key id="12" time="600" spin="1">
-          <object folder="0" file="1" x="-1.76335576" y="109.00000000" scale_x="0.35583906" scale_y="0.35583906" angle="-1.17557050" />
+          <object folder="0" file="1" x="30.92664424" y="262.04000000" scale_x="0.39687154" scale_y="0.39687154" angle="-1.17557050" />
         </key>
         <key id="13" time="650" spin="1">
-          <object folder="0" file="1" x="-2.42705098" y="109.00000000" scale_x="0.36969941" scale_y="0.36969941" angle="-1.61803399" />
+          <object folder="0" file="1" x="30.26294902" y="262.04000000" scale_x="0.41233016" scale_y="0.41233016" angle="-1.61803399" />
         </key>
         <key id="14" time="700" spin="1">
-          <object folder="0" file="1" x="-2.85316955" y="109.00000000" scale_x="0.37454149" scale_y="0.37454149" angle="-1.90211303" />
+          <object folder="0" file="1" x="29.83683045" y="262.04000000" scale_x="0.41773058" scale_y="0.41773058" angle="-1.90211303" />
         </key>
         <key id="15" time="750" spin="1">
-          <object folder="0" file="1" x="-3.00000000" y="109.00000000" scale_x="0.37471376" scale_y="0.37471376" angle="-2.00000000" />
+          <object folder="0" file="1" x="29.69000000" y="262.04000000" scale_x="0.41792272" scale_y="0.41792272" angle="-2.00000000" />
         </key>
         <key id="16" time="800" spin="1">
-          <object folder="0" file="1" x="-2.85316955" y="109.00000000" scale_x="0.37826964" scale_y="0.37826964" angle="-1.90211303" />
+          <object folder="0" file="1" x="29.83683045" y="262.04000000" scale_x="0.42188863" scale_y="0.42188863" angle="-1.90211303" />
         </key>
         <key id="17" time="850" spin="1">
-          <object folder="0" file="1" x="-2.42705098" y="109.00000000" scale_x="0.38637646" scale_y="0.38637646" angle="-1.61803399" />
+          <object folder="0" file="1" x="30.26294902" y="262.04000000" scale_x="0.43093026" scale_y="0.43093026" angle="-1.61803399" />
         </key>
         <key id="18" time="900" spin="1">
-          <object folder="0" file="1" x="-1.76335576" y="109.00000000" scale_x="0.39093979" scale_y="0.39093979" angle="-1.17557050" />
+          <object folder="0" file="1" x="30.92664424" y="262.04000000" scale_x="0.43601981" scale_y="0.43601981" angle="-1.17557050" />
         </key>
         <key id="19" time="950" spin="1">
-          <object folder="0" file="1" x="-0.92705098" y="109.00000000" scale_x="0.38327742" scale_y="0.38327742" angle="-0.61803399" />
+          <object folder="0" file="1" x="31.76294902" y="262.04000000" scale_x="0.42747387" scale_y="0.42747387" angle="-0.61803399" />
         </key>
         <key id="20" time="1000" spin="1">
-          <object folder="0" file="1" x="-0.00000000" y="109.00000000" scale_x="0.36440678" scale_y="0.36440678" angle="-0.00000000" />
+          <object folder="0" file="1" x="32.69000000" y="262.04000000" scale_x="0.40642722" scale_y="0.40642722" angle="-0.00000000" />
         </key>
         <key id="21" time="1050" spin="1">
-          <object folder="0" file="1" x="0.92705098" y="109.00000000" scale_x="0.34553614" scale_y="0.34553614" angle="0.61803399" />
+          <object folder="0" file="1" x="33.61705098" y="262.04000000" scale_x="0.38538057" scale_y="0.38538057" angle="0.61803399" />
         </key>
         <key id="22" time="1100" spin="1">
-          <object folder="0" file="1" x="1.76335576" y="109.00000000" scale_x="0.33787376" scale_y="0.33787376" angle="1.17557050" />
+          <object folder="0" file="1" x="34.45335576" y="262.04000000" scale_x="0.37683463" scale_y="0.37683463" angle="1.17557050" />
         </key>
         <key id="23" time="1150" spin="1">
-          <object folder="0" file="1" x="2.42705098" y="109.00000000" scale_x="0.34243710" scale_y="0.34243710" angle="1.61803399" />
+          <object folder="0" file="1" x="35.11705098" y="262.04000000" scale_x="0.38192418" scale_y="0.38192418" angle="1.61803399" />
         </key>
         <key id="24" time="1200" spin="1">
-          <object folder="0" file="1" x="2.85316955" y="109.00000000" scale_x="0.35054392" scale_y="0.35054392" angle="1.90211303" />
+          <object folder="0" file="1" x="35.54316955" y="262.04000000" scale_x="0.39096581" scale_y="0.39096581" angle="1.90211303" />
         </key>
         <key id="25" time="1250" spin="1">
-          <object folder="0" file="1" x="3.00000000" y="109.00000000" scale_x="0.35409980" scale_y="0.35409980" angle="2.00000000" />
+          <object folder="0" file="1" x="35.69000000" y="262.04000000" scale_x="0.39493172" scale_y="0.39493172" angle="2.00000000" />
         </key>
         <key id="26" time="1300" spin="1">
-          <object folder="0" file="1" x="2.85316955" y="109.00000000" scale_x="0.35427207" scale_y="0.35427207" angle="1.90211303" />
+          <object folder="0" file="1" x="35.54316955" y="262.04000000" scale_x="0.39512386" scale_y="0.39512386" angle="1.90211303" />
         </key>
         <key id="27" time="1350" spin="1">
-          <object folder="0" file="1" x="2.42705098" y="109.00000000" scale_x="0.35911415" scale_y="0.35911415" angle="1.61803399" />
+          <object folder="0" file="1" x="35.11705098" y="262.04000000" scale_x="0.40052429" scale_y="0.40052429" angle="1.61803399" />
         </key>
         <key id="28" time="1400" spin="1">
-          <object folder="0" file="1" x="1.76335576" y="109.00000000" scale_x="0.37297450" scale_y="0.37297450" angle="1.17557050" />
+          <object folder="0" file="1" x="34.45335576" y="262.04000000" scale_x="0.41598290" scale_y="0.41598290" angle="1.17557050" />
         </key>
         <key id="29" time="1450" spin="1">
-          <object folder="0" file="1" x="0.92705098" y="109.00000000" scale_x="0.38964748" scale_y="0.38964748" angle="0.61803399" />
+          <object folder="0" file="1" x="33.61705098" y="262.04000000" scale_x="0.43457848" scale_y="0.43457848" angle="0.61803399" />
         </key>
         <key id="30" time="1500" spin="1">
-          <object folder="0" file="1" x="0.00000000" y="109.00000000" scale_x="0.39720339" scale_y="0.39720339" angle="0.00000000" />
+          <object folder="0" file="1" x="32.69000000" y="262.04000000" scale_x="0.44300567" scale_y="0.44300567" angle="0.00000000" />
         </key>
         <key id="31" time="1550" spin="1">
-          <object folder="0" file="1" x="-0.92705098" y="109.00000000" scale_x="0.38964748" scale_y="0.38964748" angle="-0.61803399" />
+          <object folder="0" file="1" x="31.76294902" y="262.04000000" scale_x="0.43457848" scale_y="0.43457848" angle="-0.61803399" />
         </key>
         <key id="32" time="1600" spin="1">
-          <object folder="0" file="1" x="-1.76335576" y="109.00000000" scale_x="0.37297450" scale_y="0.37297450" angle="-1.17557050" />
+          <object folder="0" file="1" x="30.92664424" y="262.04000000" scale_x="0.41598290" scale_y="0.41598290" angle="-1.17557050" />
         </key>
         <key id="33" time="1650" spin="1">
-          <object folder="0" file="1" x="-2.42705098" y="109.00000000" scale_x="0.35911415" scale_y="0.35911415" angle="-1.61803399" />
+          <object folder="0" file="1" x="30.26294902" y="262.04000000" scale_x="0.40052429" scale_y="0.40052429" angle="-1.61803399" />
         </key>
         <key id="34" time="1700" spin="1">
-          <object folder="0" file="1" x="-2.85316955" y="109.00000000" scale_x="0.35427207" scale_y="0.35427207" angle="-1.90211303" />
+          <object folder="0" file="1" x="29.83683045" y="262.04000000" scale_x="0.39512386" scale_y="0.39512386" angle="-1.90211303" />
         </key>
         <key id="35" time="1750" spin="1">
-          <object folder="0" file="1" x="-3.00000000" y="109.00000000" scale_x="0.35409980" scale_y="0.35409980" angle="-2.00000000" />
+          <object folder="0" file="1" x="29.69000000" y="262.04000000" scale_x="0.39493172" scale_y="0.39493172" angle="-2.00000000" />
         </key>
         <key id="36" time="1800" spin="1">
-          <object folder="0" file="1" x="-2.85316955" y="109.00000000" scale_x="0.35054392" scale_y="0.35054392" angle="-1.90211303" />
+          <object folder="0" file="1" x="29.83683045" y="262.04000000" scale_x="0.39096581" scale_y="0.39096581" angle="-1.90211303" />
         </key>
         <key id="37" time="1850" spin="1">
-          <object folder="0" file="1" x="-2.42705098" y="109.00000000" scale_x="0.34243710" scale_y="0.34243710" angle="-1.61803399" />
+          <object folder="0" file="1" x="30.26294902" y="262.04000000" scale_x="0.38192418" scale_y="0.38192418" angle="-1.61803399" />
         </key>
         <key id="38" time="1900" spin="1">
-          <object folder="0" file="1" x="-1.76335576" y="109.00000000" scale_x="0.33787376" scale_y="0.33787376" angle="-1.17557050" />
+          <object folder="0" file="1" x="30.92664424" y="262.04000000" scale_x="0.37683463" scale_y="0.37683463" angle="-1.17557050" />
         </key>
         <key id="39" time="1950" spin="1">
-          <object folder="0" file="1" x="-0.92705098" y="109.00000000" scale_x="0.34553614" scale_y="0.34553614" angle="-0.61803399" />
+          <object folder="0" file="1" x="31.76294902" y="262.04000000" scale_x="0.38538057" scale_y="0.38538057" angle="-0.61803399" />
         </key>
       </timeline>
       <timeline id="3" name="particle_0" object_type="sprite">
         <key id="0" time="0" spin="1">
-          <object folder="0" file="2" x="0.00000000" y="109.00000000" scale_x="0.13237410" scale_y="0.13237410" angle="-40.00000000" />
+          <object folder="0" file="2" x="32.69000000" y="262.04000000" scale_x="0.21904762" scale_y="0.21904762" angle="-40.00000000" />
         </key>
         <key id="1" time="50" spin="1">
-          <object folder="0" file="2" x="-3.56988886" y="125.57500000" scale_x="0.13561971" scale_y="0.13561971" angle="-38.00000000" />
+          <object folder="0" file="2" x="29.12011114" y="278.61500000" scale_x="0.22441833" scale_y="0.22441833" angle="-38.00000000" />
         </key>
         <key id="2" time="100" spin="1">
-          <object folder="0" file="2" x="-7.11776816" y="141.30000000" scale_x="0.13884531" scale_y="0.13884531" angle="-36.00000000" />
+          <object folder="0" file="2" x="25.57223184" y="294.34000000" scale_x="0.22975593" scale_y="0.22975593" angle="-36.00000000" />
         </key>
         <key id="3" time="150" spin="1">
-          <object folder="0" file="2" x="-10.62176406" y="156.17500000" scale_x="0.14203101" scale_y="0.14203101" angle="-34.00000000" />
+          <object folder="0" file="2" x="22.06823594" y="309.21500000" scale_x="0.23502751" scale_y="0.23502751" angle="-34.00000000" />
         </key>
         <key id="4" time="200" spin="1">
-          <object folder="0" file="2" x="-14.06027324" y="170.20000000" scale_x="0.14515718" scale_y="0.14515718" angle="-32.00000000" />
+          <object folder="0" file="2" x="18.62972676" y="323.24000000" scale_x="0.24020057" scale_y="0.24020057" angle="-32.00000000" />
         </key>
         <key id="5" time="250" spin="1">
-          <object folder="0" file="2" x="-17.41209617" y="183.37500000" scale_x="0.14820453" scale_y="0.14820453" angle="-30.00000000" />
+          <object folder="0" file="2" x="15.27790383" y="336.41500000" scale_x="0.24524321" scale_y="0.24524321" angle="-30.00000000" />
         </key>
         <key id="6" time="300" spin="1">
-          <object folder="0" file="2" x="-20.65656774" y="195.70000000" scale_x="0.15115428" scale_y="0.15115428" angle="-28.00000000" />
+          <object folder="0" file="2" x="12.03343226" y="348.74000000" scale_x="0.25012435" scale_y="0.25012435" angle="-28.00000000" />
         </key>
         <key id="7" time="350" spin="1">
-          <object folder="0" file="2" x="-23.77368469" y="207.17500000" scale_x="0.15398825" scale_y="0.15398825" angle="-26.00000000" />
+          <object folder="0" file="2" x="8.91631531" y="360.21500000" scale_x="0.25481389" scale_y="0.25481389" angle="-26.00000000" />
         </key>
         <key id="8" time="400" spin="1">
-          <object folder="0" file="2" x="-26.74422898" y="217.80000000" scale_x="0.15668896" scale_y="0.15668896" angle="-24.00000000" />
+          <object folder="0" file="2" x="5.94577102" y="370.84000000" scale_x="0.25928292" scale_y="0.25928292" angle="-24.00000000" />
         </key>
         <key id="9" time="450" spin="1">
-          <object folder="0" file="2" x="-29.54988620" y="227.57500000" scale_x="0.15923976" scale_y="0.15923976" angle="-22.00000000" />
+          <object folder="0" file="2" x="3.14011380" y="380.61500000" scale_x="0.26350388" scale_y="0.26350388" angle="-22.00000000" />
         </key>
         <key id="10" time="500" spin="1">
-          <object folder="0" file="2" x="-32.17335854" y="236.50000000" scale_x="0.16162492" scale_y="0.16162492" angle="-20.00000000" />
+          <object folder="0" file="2" x="0.51664146" y="389.54000000" scale_x="0.26745076" scale_y="0.26745076" angle="-20.00000000" />
         </key>
         <key id="11" time="550" spin="1">
-          <object folder="0" file="2" x="-34.59847143" y="244.57500000" scale_x="0.16382974" scale_y="0.16382974" angle="-18.00000000" />
+          <object folder="0" file="2" x="-1.90847143" y="397.61500000" scale_x="0.27109922" scale_y="0.27109922" angle="-18.00000000" />
         </key>
         <key id="12" time="600" spin="1">
-          <object folder="0" file="2" x="-36.81027324" y="251.80000000" scale_x="0.16584063" scale_y="0.16584063" angle="-16.00000000" />
+          <object folder="0" file="2" x="-4.12027324" y="404.84000000" scale_x="0.27442676" scale_y="0.27442676" angle="-16.00000000" />
         </key>
         <key id="13" time="650" spin="1">
-          <object folder="0" file="2" x="-38.79512748" y="258.17500000" scale_x="0.16764519" scale_y="0.16764519" angle="-14.00000000" />
+          <object folder="0" file="2" x="-6.10512748" y="411.21500000" scale_x="0.27741287" scale_y="0.27741287" angle="-14.00000000" />
         </key>
         <key id="14" time="700" spin="1">
-          <object folder="0" file="2" x="-40.54079685" y="263.70000000" scale_x="0.16923228" scale_y="0.16923228" angle="-12.00000000" />
+          <object folder="0" file="2" x="-7.85079685" y="416.74000000" scale_x="0.28003914" scale_y="0.28003914" angle="-12.00000000" />
         </key>
         <key id="15" time="750" spin="1">
-          <object folder="0" file="2" x="-42.03651873" y="268.37500000" scale_x="0.17059214" scale_y="0.17059214" angle="-10.00000000" />
+          <object folder="0" file="2" x="-9.34651873" y="421.41500000" scale_x="0.28228937" scale_y="0.28228937" angle="-10.00000000" />
         </key>
         <key id="16" time="800" spin="1">
-          <object folder="0" file="2" x="-43.27307149" y="272.20000000" scale_x="0.17171637" scale_y="0.17171637" angle="-8.00000000" />
+          <object folder="0" file="2" x="-10.58307149" y="425.24000000" scale_x="0.28414970" scale_y="0.28414970" angle="-8.00000000" />
         </key>
         <key id="17" time="850" spin="1">
-          <object folder="0" file="2" x="-44.24283138" y="275.17500000" scale_x="0.17259804" scale_y="0.17259804" angle="-6.00000000" />
+          <object folder="0" file="2" x="-11.55283138" y="428.21500000" scale_x="0.28560866" scale_y="0.28560866" angle="-6.00000000" />
         </key>
         <key id="18" time="900" spin="1">
-          <object folder="0" file="2" x="-44.93981950" y="277.30000000" scale_x="0.17323171" scale_y="0.17323171" angle="-4.00000000" />
+          <object folder="0" file="2" x="-12.24981950" y="430.34000000" scale_x="0.28665724" scale_y="0.28665724" angle="-4.00000000" />
         </key>
         <key id="19" time="950" spin="1">
-          <object folder="0" file="2" x="-45.35973868" y="278.57500000" scale_x="0.17361349" scale_y="0.17361349" angle="-2.00000000" />
+          <object folder="0" file="2" x="-12.66973868" y="431.61500000" scale_x="0.28728898" scale_y="0.28728898" angle="-2.00000000" />
         </key>
         <key id="20" time="1000" spin="1">
-          <object folder="0" file="2" x="-45.50000000" y="279.00000000" scale_x="0.17374101" scale_y="0.17374101" angle="0.00000000" />
+          <object folder="0" file="2" x="-12.81000000" y="432.04000000" scale_x="0.28750000" scale_y="0.28750000" angle="0.00000000" />
         </key>
         <key id="21" time="1050" spin="1">
-          <object folder="0" file="2" x="-45.35973868" y="278.57500000" scale_x="0.17361349" scale_y="0.17361349" angle="2.00000000" />
+          <object folder="0" file="2" x="-12.66973868" y="431.61500000" scale_x="0.28728898" scale_y="0.28728898" angle="2.00000000" />
         </key>
         <key id="22" time="1100" spin="1">
-          <object folder="0" file="2" x="-44.93981950" y="277.30000000" scale_x="0.17323171" scale_y="0.17323171" angle="4.00000000" />
+          <object folder="0" file="2" x="-12.24981950" y="430.34000000" scale_x="0.28665724" scale_y="0.28665724" angle="4.00000000" />
         </key>
         <key id="23" time="1150" spin="1">
-          <object folder="0" file="2" x="-44.24283138" y="275.17500000" scale_x="0.17259804" scale_y="0.17259804" angle="6.00000000" />
+          <object folder="0" file="2" x="-11.55283138" y="428.21500000" scale_x="0.28560866" scale_y="0.28560866" angle="6.00000000" />
         </key>
         <key id="24" time="1200" spin="1">
-          <object folder="0" file="2" x="-43.27307149" y="272.20000000" scale_x="0.17171637" scale_y="0.17171637" angle="8.00000000" />
+          <object folder="0" file="2" x="-10.58307149" y="425.24000000" scale_x="0.28414970" scale_y="0.28414970" angle="8.00000000" />
         </key>
         <key id="25" time="1250" spin="1">
-          <object folder="0" file="2" x="-42.03651873" y="268.37500000" scale_x="0.17059214" scale_y="0.17059214" angle="10.00000000" />
+          <object folder="0" file="2" x="-9.34651873" y="421.41500000" scale_x="0.28228937" scale_y="0.28228937" angle="10.00000000" />
         </key>
         <key id="26" time="1300" spin="1">
-          <object folder="0" file="2" x="-40.54079685" y="263.70000000" scale_x="0.16923228" scale_y="0.16923228" angle="12.00000000" />
+          <object folder="0" file="2" x="-7.85079685" y="416.74000000" scale_x="0.28003914" scale_y="0.28003914" angle="12.00000000" />
         </key>
         <key id="27" time="1350" spin="1">
-          <object folder="0" file="2" x="-38.79512748" y="258.17500000" scale_x="0.16764519" scale_y="0.16764519" angle="14.00000000" />
+          <object folder="0" file="2" x="-6.10512748" y="411.21500000" scale_x="0.27741287" scale_y="0.27741287" angle="14.00000000" />
         </key>
         <key id="28" time="1400" spin="1">
-          <object folder="0" file="2" x="-36.81027324" y="251.80000000" scale_x="0.16584063" scale_y="0.16584063" angle="16.00000000" />
+          <object folder="0" file="2" x="-4.12027324" y="404.84000000" scale_x="0.27442676" scale_y="0.27442676" angle="16.00000000" />
         </key>
         <key id="29" time="1450" spin="1">
-          <object folder="0" file="2" x="-34.59847143" y="244.57500000" scale_x="0.16382974" scale_y="0.16382974" angle="18.00000000" />
+          <object folder="0" file="2" x="-1.90847143" y="397.61500000" scale_x="0.27109922" scale_y="0.27109922" angle="18.00000000" />
         </key>
         <key id="30" time="1500" spin="1">
-          <object folder="0" file="2" x="-32.17335854" y="236.50000000" scale_x="0.16162492" scale_y="0.16162492" angle="20.00000000" />
+          <object folder="0" file="2" x="0.51664146" y="389.54000000" scale_x="0.26745076" scale_y="0.26745076" angle="20.00000000" />
         </key>
         <key id="31" time="1550" spin="1">
-          <object folder="0" file="2" x="-29.54988620" y="227.57500000" scale_x="0.15923976" scale_y="0.15923976" angle="22.00000000" />
+          <object folder="0" file="2" x="3.14011380" y="380.61500000" scale_x="0.26350388" scale_y="0.26350388" angle="22.00000000" />
         </key>
         <key id="32" time="1600" spin="1">
-          <object folder="0" file="2" x="-26.74422898" y="217.80000000" scale_x="0.15668896" scale_y="0.15668896" angle="24.00000000" />
+          <object folder="0" file="2" x="5.94577102" y="370.84000000" scale_x="0.25928292" scale_y="0.25928292" angle="24.00000000" />
         </key>
         <key id="33" time="1650" spin="1">
-          <object folder="0" file="2" x="-23.77368469" y="207.17500000" scale_x="0.15398825" scale_y="0.15398825" angle="26.00000000" />
+          <object folder="0" file="2" x="8.91631531" y="360.21500000" scale_x="0.25481389" scale_y="0.25481389" angle="26.00000000" />
         </key>
         <key id="34" time="1700" spin="1">
-          <object folder="0" file="2" x="-20.65656774" y="195.70000000" scale_x="0.15115428" scale_y="0.15115428" angle="28.00000000" />
+          <object folder="0" file="2" x="12.03343226" y="348.74000000" scale_x="0.25012435" scale_y="0.25012435" angle="28.00000000" />
         </key>
         <key id="35" time="1750" spin="1">
-          <object folder="0" file="2" x="-17.41209617" y="183.37500000" scale_x="0.14820453" scale_y="0.14820453" angle="30.00000000" />
+          <object folder="0" file="2" x="15.27790383" y="336.41500000" scale_x="0.24524321" scale_y="0.24524321" angle="30.00000000" />
         </key>
         <key id="36" time="1800" spin="1">
-          <object folder="0" file="2" x="-14.06027324" y="170.20000000" scale_x="0.14515718" scale_y="0.14515718" angle="32.00000000" />
+          <object folder="0" file="2" x="18.62972676" y="323.24000000" scale_x="0.24020057" scale_y="0.24020057" angle="32.00000000" />
         </key>
         <key id="37" time="1850" spin="1">
-          <object folder="0" file="2" x="-10.62176406" y="156.17500000" scale_x="0.14203101" scale_y="0.14203101" angle="34.00000000" />
+          <object folder="0" file="2" x="22.06823594" y="309.21500000" scale_x="0.23502751" scale_y="0.23502751" angle="34.00000000" />
         </key>
         <key id="38" time="1900" spin="1">
-          <object folder="0" file="2" x="-7.11776816" y="141.30000000" scale_x="0.13884531" scale_y="0.13884531" angle="36.00000000" />
+          <object folder="0" file="2" x="25.57223184" y="294.34000000" scale_x="0.22975593" scale_y="0.22975593" angle="36.00000000" />
         </key>
         <key id="39" time="1950" spin="1">
-          <object folder="0" file="2" x="-3.56988886" y="125.57500000" scale_x="0.13561971" scale_y="0.13561971" angle="38.00000000" />
+          <object folder="0" file="2" x="29.12011114" y="278.61500000" scale_x="0.22441833" scale_y="0.22441833" angle="38.00000000" />
         </key>
       </timeline>
       <timeline id="4" name="particle_1" object_type="sprite">
         <key id="0" time="0" spin="1">
-          <object folder="0" file="2" x="47.84790356" y="260.11111111" scale_x="0.16819889" scale_y="0.16819889" angle="-13.33333333" />
+          <object folder="0" file="2" x="80.53790356" y="413.15111111" scale_x="0.27832912" scale_y="0.27832912" angle="-13.33333333" />
         </key>
         <key id="1" time="50" spin="1">
-          <object folder="0" file="2" x="49.86783696" y="265.35277778" scale_x="0.16971126" scale_y="0.16971126" angle="-11.33333333" />
+          <object folder="0" file="2" x="82.55783696" y="418.39277778" scale_x="0.28083173" scale_y="0.28083173" angle="-11.33333333" />
         </key>
         <key id="2" time="100" spin="1">
-          <object folder="0" file="2" x="51.58031856" y="269.74444444" scale_x="0.17099343" scale_y="0.17099343" angle="-9.33333333" />
+          <object folder="0" file="2" x="84.27031856" y="422.78444444" scale_x="0.28295342" scale_y="0.28295342" angle="-9.33333333" />
         </key>
         <key id="3" time="150" spin="1">
-          <object folder="0" file="2" x="52.97479035" y="273.28611111" scale_x="0.17203751" scale_y="0.17203751" angle="-7.33333333" />
+          <object folder="0" file="2" x="85.66479035" y="426.32611111" scale_x="0.28468111" scale_y="0.28468111" angle="-7.33333333" />
         </key>
         <key id="4" time="200" spin="1">
-          <object folder="0" file="2" x="54.04265494" y="275.97777778" scale_x="0.17283704" scale_y="0.17283704" angle="-5.33333333" />
+          <object folder="0" file="2" x="86.73265494" y="429.01777778" scale_x="0.28600415" scale_y="0.28600415" angle="-5.33333333" />
         </key>
         <key id="5" time="250" spin="1">
-          <object folder="0" file="2" x="54.77732859" y="277.81944444" scale_x="0.17338711" scale_y="0.17338711" angle="-3.33333333" />
+          <object folder="0" file="2" x="87.46732859" y="430.85944444" scale_x="0.28691438" scale_y="0.28691438" angle="-3.33333333" />
         </key>
         <key id="6" time="300" spin="1">
-          <object folder="0" file="2" x="55.17428180" y="278.81111111" scale_x="0.17368432" scale_y="0.17368432" angle="-1.33333333" />
+          <object folder="0" file="2" x="87.86428180" y="431.85111111" scale_x="0.28740619" scale_y="0.28740619" angle="-1.33333333" />
         </key>
         <key id="7" time="350" spin="1">
-          <object folder="0" file="2" x="55.23106720" y="278.95277778" scale_x="0.17372683" scale_y="0.17372683" angle="0.66666667" />
+          <object folder="0" file="2" x="87.92106720" y="431.99277778" scale_x="0.28747654" scale_y="0.28747654" angle="0.66666667" />
         </key>
         <key id="8" time="400" spin="1">
-          <object folder="0" file="2" x="54.94733472" y="278.24444444" scale_x="0.17351439" scale_y="0.17351439" angle="2.66666667" />
+          <object folder="0" file="2" x="87.63733472" y="431.28444444" scale_x="0.28712501" scale_y="0.28712501" angle="2.66666667" />
         </key>
         <key id="9" time="450" spin="1">
-          <object folder="0" file="2" x="54.32483364" y="276.68611111" scale_x="0.17304831" scale_y="0.17304831" angle="4.66666667" />
+          <object folder="0" file="2" x="87.01483364" y="429.72611111" scale_x="0.28635376" scale_y="0.28635376" angle="4.66666667" />
         </key>
         <key id="10" time="500" spin="1">
-          <object folder="0" file="2" x="53.36740190" y="274.27777778" scale_x="0.17233146" scale_y="0.17233146" angle="6.66666667" />
+          <object folder="0" file="2" x="86.05740190" y="427.31777778" scale_x="0.28516754" scale_y="0.28516754" angle="6.66666667" />
         </key>
         <key id="11" time="550" spin="1">
-          <object folder="0" file="2" x="52.08094238" y="271.01944444" scale_x="0.17136826" scale_y="0.17136826" angle="8.66666667" />
+          <object folder="0" file="2" x="84.77094238" y="424.05944444" scale_x="0.28357367" scale_y="0.28357367" angle="8.66666667" />
         </key>
         <key id="12" time="600" spin="1">
-          <object folder="0" file="2" x="50.47338653" y="266.91111111" scale_x="0.17016465" scale_y="0.17016465" angle="10.66666667" />
+          <object folder="0" file="2" x="83.16338653" y="419.95111111" scale_x="0.28158198" scale_y="0.28158198" angle="10.66666667" />
         </key>
         <key id="13" time="650" spin="1">
-          <object folder="0" file="2" x="48.55464547" y="261.95277778" scale_x="0.16872805" scale_y="0.16872805" angle="12.66666667" />
+          <object folder="0" file="2" x="81.24464547" y="414.99277778" scale_x="0.27920474" scale_y="0.27920474" angle="12.66666667" />
         </key>
         <key id="14" time="700" spin="1">
-          <object folder="0" file="2" x="46.33654888" y="256.14444444" scale_x="0.16706731" scale_y="0.16706731" angle="14.66666667" />
+          <object folder="0" file="2" x="79.02654888" y="409.18444444" scale_x="0.27645662" scale_y="0.27645662" angle="14.66666667" />
         </key>
         <key id="15" time="750" spin="1">
-          <object folder="0" file="2" x="43.83277205" y="249.48611111" scale_x="0.16519267" scale_y="0.16519267" angle="16.66666667" />
+          <object folder="0" file="2" x="76.52277205" y="402.52611111" scale_x="0.27335454" scale_y="0.27335454" angle="16.66666667" />
         </key>
         <key id="16" time="800" spin="1">
-          <object folder="0" file="2" x="41.05875161" y="241.97777778" scale_x="0.16311570" scale_y="0.16311570" angle="18.66666667" />
+          <object folder="0" file="2" x="73.74875161" y="395.01777778" scale_x="0.26991765" scale_y="0.26991765" angle="18.66666667" />
         </key>
         <key id="17" time="850" spin="1">
-          <object folder="0" file="2" x="38.03159031" y="233.61944444" scale_x="0.16084920" scale_y="0.16084920" angle="20.66666667" />
+          <object folder="0" file="2" x="70.72159031" y="386.65944444" scale_x="0.26616713" scale_y="0.26616713" angle="20.66666667" />
         </key>
         <key id="18" time="900" spin="1">
-          <object folder="0" file="2" x="34.76995161" y="224.41111111" scale_x="0.15840714" scale_y="0.15840714" angle="22.66666667" />
+          <object folder="0" file="2" x="67.45995161" y="377.45111111" scale_x="0.26212610" scale_y="0.26212610" angle="22.66666667" />
         </key>
         <key id="19" time="950" spin="1">
-          <object folder="0" file="2" x="31.29394459" y="214.35277778" scale_x="0.15580457" scale_y="0.15580457" angle="24.66666667" />
+          <object folder="0" file="2" x="63.98394459" y="367.39277778" scale_x="0.25781947" scale_y="0.25781947" angle="24.66666667" />
         </key>
         <key id="20" time="1000" spin="1">
-          <object folder="0" file="2" x="27.62500000" y="203.44444444" scale_x="0.15305755" scale_y="0.15305755" angle="26.66666667" />
+          <object folder="0" file="2" x="60.31500000" y="356.48444444" scale_x="0.25327381" scale_y="0.25327381" angle="26.66666667" />
         </key>
         <key id="21" time="1050" spin="1">
-          <object folder="0" file="2" x="23.78573810" y="191.68611111" scale_x="0.15018301" scale_y="0.15018301" angle="28.66666667" />
+          <object folder="0" file="2" x="56.47573810" y="344.72611111" scale_x="0.24851713" scale_y="0.24851713" angle="28.66666667" />
         </key>
         <key id="22" time="1100" spin="1">
-          <object folder="0" file="2" x="19.79982921" y="179.07777778" scale_x="0.14719867" scale_y="0.14719867" angle="30.66666667" />
+          <object folder="0" file="2" x="52.48982921" y="332.11777778" scale_x="0.24357876" scale_y="0.24357876" angle="30.66666667" />
         </key>
         <key id="23" time="1150" spin="1">
-          <object folder="0" file="2" x="15.69184779" y="165.61944444" scale_x="0.14412294" scale_y="0.14412294" angle="32.66666667" />
+          <object folder="0" file="2" x="48.38184779" y="318.65944444" scale_x="0.23848915" scale_y="0.23848915" angle="32.66666667" />
         </key>
         <key id="24" time="1200" spin="1">
-          <object folder="0" file="2" x="11.48712092" y="151.31111111" scale_x="0.14097476" scale_y="0.14097476" angle="34.66666667" />
+          <object folder="0" file="2" x="44.17712092" y="304.35111111" scale_x="0.23327967" scale_y="0.23327967" angle="34.66666667" />
         </key>
         <key id="25" time="1250" spin="1">
-          <object folder="0" file="2" x="7.21157212" y="136.15277778" scale_x="0.13777357" scale_y="0.13777357" angle="36.66666667" />
+          <object folder="0" file="2" x="39.90157212" y="289.19277778" scale_x="0.22798245" scale_y="0.22798245" angle="36.66666667" />
         </key>
         <key id="26" time="1300" spin="1">
-          <object folder="0" file="2" x="2.89156158" y="120.14444444" scale_x="0.13453908" scale_y="0.13453908" angle="38.66666667" />
+          <object folder="0" file="2" x="35.58156158" y="273.18444444" scale_x="0.22263014" scale_y="0.22263014" angle="38.66666667" />
         </key>
         <key id="27" time="1350" spin="1">
-          <object folder="0" file="2" x="1.44627639" y="114.61944444" scale_x="0.13345696" scale_y="0.13345696" angle="-39.33333333" />
+          <object folder="0" file="2" x="34.13627639" y="267.65944444" scale_x="0.22083949" scale_y="0.22083949" angle="-39.33333333" />
         </key>
         <key id="28" time="1400" spin="1">
-          <object folder="0" file="2" x="5.77519760" y="130.91111111" scale_x="0.13669812" scale_y="0.13669812" angle="-37.33333333" />
+          <object folder="0" file="2" x="38.46519760" y="283.95111111" scale_x="0.22620284" scale_y="0.22620284" angle="-37.33333333" />
         </key>
         <key id="29" time="1450" spin="1">
-          <object folder="0" file="2" x="10.06851278" y="146.35277778" scale_x="0.13991262" scale_y="0.13991262" angle="-35.33333333" />
+          <object folder="0" file="2" x="42.75851278" y="299.39277778" scale_x="0.23152207" scale_y="0.23152207" angle="-35.33333333" />
         </key>
         <key id="30" time="1500" spin="1">
-          <object folder="0" file="2" x="14.29975224" y="160.94444444" scale_x="0.14308064" scale_y="0.14308064" angle="-33.33333333" />
+          <object folder="0" file="2" x="46.98975224" y="313.98444444" scale_x="0.23676440" scale_y="0.23676440" angle="-33.33333333" />
         </key>
         <key id="31" time="1550" spin="1">
-          <object folder="0" file="2" x="18.44282897" y="174.68611111" scale_x="0.14618266" scale_y="0.14618266" angle="-31.33333333" />
+          <object folder="0" file="2" x="51.13282897" y="327.72611111" scale_x="0.24189749" scale_y="0.24189749" angle="-31.33333333" />
         </key>
         <key id="32" time="1600" spin="1">
-          <object folder="0" file="2" x="22.47219953" y="187.57777778" scale_x="0.14919954" scale_y="0.14919954" angle="-29.33333333" />
+          <object folder="0" file="2" x="55.16219953" y="340.61777778" scale_x="0.24688971" scale_y="0.24688971" angle="-29.33333333" />
         </key>
         <key id="33" time="1650" spin="1">
-          <object folder="0" file="2" x="26.36302150" y="199.61944444" scale_x="0.15211268" scale_y="0.15211268" angle="-27.33333333" />
+          <object folder="0" file="2" x="59.05302150" y="352.65944444" scale_x="0.25171027" scale_y="0.25171027" angle="-27.33333333" />
         </key>
         <key id="34" time="1700" spin="1">
-          <object folder="0" file="2" x="30.09130668" y="210.81111111" scale_x="0.15490413" scale_y="0.15490413" angle="-25.33333333" />
+          <object folder="0" file="2" x="62.78130668" y="363.85111111" scale_x="0.25632946" scale_y="0.25632946" angle="-25.33333333" />
         </key>
         <key id="35" time="1750" spin="1">
-          <object folder="0" file="2" x="33.63406895" y="221.15277778" scale_x="0.15755668" scale_y="0.15755668" angle="-23.33333333" />
+          <object folder="0" file="2" x="66.32406895" y="374.19277778" scale_x="0.26071879" scale_y="0.26071879" angle="-23.33333333" />
         </key>
         <key id="36" time="1800" spin="1">
-          <object folder="0" file="2" x="36.96946600" y="230.64444444" scale_x="0.16005396" scale_y="0.16005396" angle="-21.33333333" />
+          <object folder="0" file="2" x="69.65946600" y="383.68444444" scale_x="0.26485120" scale_y="0.26485120" angle="-21.33333333" />
         </key>
         <key id="37" time="1850" spin="1">
-          <object folder="0" file="2" x="40.07693400" y="239.28611111" scale_x="0.16238059" scale_y="0.16238059" angle="-19.33333333" />
+          <object folder="0" file="2" x="72.76693400" y="392.32611111" scale_x="0.26870122" scale_y="0.26870122" angle="-19.33333333" />
         </key>
         <key id="38" time="1900" spin="1">
-          <object folder="0" file="2" x="42.93731437" y="247.07777778" scale_x="0.16452223" scale_y="0.16452223" angle="-17.33333333" />
+          <object folder="0" file="2" x="75.62731437" y="400.11777778" scale_x="0.27224511" scale_y="0.27224511" angle="-17.33333333" />
         </key>
         <key id="39" time="1950" spin="1">
-          <object folder="0" file="2" x="45.53297192" y="254.01944444" scale_x="0.16646565" scale_y="0.16646565" angle="-15.33333333" />
+          <object folder="0" file="2" x="78.22297192" y="407.05944444" scale_x="0.27546102" scale_y="0.27546102" angle="-15.33333333" />
         </key>
       </timeline>
       <timeline id="5" name="particle_2" object_type="sprite">
         <key id="0" time="0" spin="1">
-          <object folder="0" file="2" x="-56.29165125" y="260.11111111" scale_x="0.16819889" scale_y="0.16819889" angle="13.33333333" />
+          <object folder="0" file="2" x="-23.60165125" y="413.15111111" scale_x="0.27832912" scale_y="0.27832912" angle="13.33333333" />
         </key>
         <key id="1" time="50" spin="1">
-          <object folder="0" file="2" x="-53.56820226" y="254.01944444" scale_x="0.16646565" scale_y="0.16646565" angle="15.33333333" />
+          <object folder="0" file="2" x="-20.87820226" y="407.05944444" scale_x="0.27546102" scale_y="0.27546102" angle="15.33333333" />
         </key>
         <key id="2" time="100" spin="1">
-          <object folder="0" file="2" x="-50.51448749" y="247.07777778" scale_x="0.16452223" scale_y="0.16452223" angle="17.33333333" />
+          <object folder="0" file="2" x="-17.82448749" y="400.11777778" scale_x="0.27224511" scale_y="0.27224511" angle="17.33333333" />
         </key>
         <key id="3" time="150" spin="1">
-          <object folder="0" file="2" x="-47.14933412" y="239.28611111" scale_x="0.16238059" scale_y="0.16238059" angle="19.33333333" />
+          <object folder="0" file="2" x="-14.45933412" y="392.32611111" scale_x="0.26870122" scale_y="0.26870122" angle="19.33333333" />
         </key>
         <key id="4" time="200" spin="1">
-          <object folder="0" file="2" x="-43.49348941" y="230.64444444" scale_x="0.16005396" scale_y="0.16005396" angle="21.33333333" />
+          <object folder="0" file="2" x="-10.80348941" y="383.68444444" scale_x="0.26485120" scale_y="0.26485120" angle="21.33333333" />
         </key>
         <key id="5" time="250" spin="1">
-          <object folder="0" file="2" x="-39.56949289" y="221.15277778" scale_x="0.15755668" scale_y="0.15755668" angle="23.33333333" />
+          <object folder="0" file="2" x="-6.87949289" y="374.19277778" scale_x="0.26071879" scale_y="0.26071879" angle="23.33333333" />
         </key>
         <key id="6" time="300" spin="1">
-          <object folder="0" file="2" x="-35.40153728" y="210.81111111" scale_x="0.15490413" scale_y="0.15490413" angle="25.33333333" />
+          <object folder="0" file="2" x="-2.71153728" y="363.85111111" scale_x="0.25632946" scale_y="0.25632946" angle="25.33333333" />
         </key>
         <key id="7" time="350" spin="1">
-          <object folder="0" file="2" x="-31.01531942" y="199.61944444" scale_x="0.15211268" scale_y="0.15211268" angle="27.33333333" />
+          <object folder="0" file="2" x="1.67468058" y="352.65944444" scale_x="0.25171027" scale_y="0.25171027" angle="27.33333333" />
         </key>
         <key id="8" time="400" spin="1">
-          <object folder="0" file="2" x="-26.43788180" y="187.57777778" scale_x="0.14919954" scale_y="0.14919954" angle="29.33333333" />
+          <object folder="0" file="2" x="6.25211820" y="340.61777778" scale_x="0.24688971" scale_y="0.24688971" angle="29.33333333" />
         </key>
         <key id="9" time="450" spin="1">
-          <object folder="0" file="2" x="-21.69744585" y="174.68611111" scale_x="0.14618266" scale_y="0.14618266" angle="31.33333333" />
+          <object folder="0" file="2" x="10.99255415" y="327.72611111" scale_x="0.24189749" scale_y="0.24189749" angle="31.33333333" />
         </key>
         <key id="10" time="500" spin="1">
-          <object folder="0" file="2" x="-16.82323793" y="160.94444444" scale_x="0.14308064" scale_y="0.14308064" angle="33.33333333" />
+          <object folder="0" file="2" x="15.86676207" y="313.98444444" scale_x="0.23676440" scale_y="0.23676440" angle="33.33333333" />
         </key>
         <key id="11" time="550" spin="1">
-          <object folder="0" file="2" x="-11.84530916" y="146.35277778" scale_x="0.13991262" scale_y="0.13991262" angle="35.33333333" />
+          <object folder="0" file="2" x="20.84469084" y="299.39277778" scale_x="0.23152207" scale_y="0.23152207" angle="35.33333333" />
         </key>
         <key id="12" time="600" spin="1">
-          <object folder="0" file="2" x="-6.79435011" y="130.91111111" scale_x="0.13669812" scale_y="0.13669812" angle="37.33333333" />
+          <object folder="0" file="2" x="25.89564989" y="283.95111111" scale_x="0.22620284" scale_y="0.22620284" angle="37.33333333" />
         </key>
         <key id="13" time="650" spin="1">
-          <object folder="0" file="2" x="-1.70150164" y="114.61944444" scale_x="0.13345696" scale_y="0.13345696" angle="39.33333333" />
+          <object folder="0" file="2" x="30.98849836" y="267.65944444" scale_x="0.22083949" scale_y="0.22083949" angle="39.33333333" />
         </key>
         <key id="14" time="700" spin="1">
-          <object folder="0" file="2" x="-3.40183716" y="120.14444444" scale_x="0.13453908" scale_y="0.13453908" angle="-38.66666667" />
+          <object folder="0" file="2" x="29.28816284" y="273.18444444" scale_x="0.22263014" scale_y="0.22263014" angle="-38.66666667" />
         </key>
         <key id="15" time="750" spin="1">
-          <object folder="0" file="2" x="-8.48420249" y="136.15277778" scale_x="0.13777357" scale_y="0.13777357" angle="-36.66666667" />
+          <object folder="0" file="2" x="24.20579751" y="289.19277778" scale_x="0.22798245" scale_y="0.22798245" angle="-36.66666667" />
         </key>
         <key id="16" time="800" spin="1">
-          <object folder="0" file="2" x="-13.51425990" y="151.31111111" scale_x="0.14097476" scale_y="0.14097476" angle="-34.66666667" />
+          <object folder="0" file="2" x="19.17574010" y="304.35111111" scale_x="0.23327967" scale_y="0.23327967" angle="-34.66666667" />
         </key>
         <key id="17" time="850" spin="1">
-          <object folder="0" file="2" x="-18.46099741" y="165.61944444" scale_x="0.14412294" scale_y="0.14412294" angle="-32.66666667" />
+          <object folder="0" file="2" x="14.22900259" y="318.65944444" scale_x="0.23848915" scale_y="0.23848915" angle="-32.66666667" />
         </key>
         <key id="18" time="900" spin="1">
-          <object folder="0" file="2" x="-23.29391672" y="179.07777778" scale_x="0.14719867" scale_y="0.14719867" angle="-30.66666667" />
+          <object folder="0" file="2" x="9.39608328" y="332.11777778" scale_x="0.24357876" scale_y="0.24357876" angle="-30.66666667" />
         </key>
         <key id="19" time="950" spin="1">
-          <object folder="0" file="2" x="-27.98322129" y="191.68611111" scale_x="0.15018301" scale_y="0.15018301" angle="-28.66666667" />
+          <object folder="0" file="2" x="4.70677871" y="344.72611111" scale_x="0.24851713" scale_y="0.24851713" angle="-28.66666667" />
         </key>
         <key id="20" time="1000" spin="1">
-          <object folder="0" file="2" x="-32.50000000" y="203.44444444" scale_x="0.15305755" scale_y="0.15305755" angle="-26.66666667" />
+          <object folder="0" file="2" x="0.19000000" y="356.48444444" scale_x="0.25327381" scale_y="0.25327381" angle="-26.66666667" />
         </key>
         <key id="21" time="1050" spin="1">
-          <object folder="0" file="2" x="-36.81640540" y="214.35277778" scale_x="0.15580457" scale_y="0.15580457" angle="-24.66666667" />
+          <object folder="0" file="2" x="-4.12640540" y="367.39277778" scale_x="0.25781947" scale_y="0.25781947" angle="-24.66666667" />
         </key>
         <key id="22" time="1100" spin="1">
-          <object folder="0" file="2" x="-40.90582542" y="224.41111111" scale_x="0.15840714" scale_y="0.15840714" angle="-22.66666667" />
+          <object folder="0" file="2" x="-8.21582542" y="377.45111111" scale_x="0.26212610" scale_y="0.26212610" angle="-22.66666667" />
         </key>
         <key id="23" time="1150" spin="1">
-          <object folder="0" file="2" x="-44.74304742" y="233.61944444" scale_x="0.16084920" scale_y="0.16084920" angle="-20.66666667" />
+          <object folder="0" file="2" x="-12.05304742" y="386.65944444" scale_x="0.26616713" scale_y="0.26616713" angle="-20.66666667" />
         </key>
         <key id="24" time="1200" spin="1">
-          <object folder="0" file="2" x="-48.30441366" y="241.97777778" scale_x="0.16311570" scale_y="0.16311570" angle="-18.66666667" />
+          <object folder="0" file="2" x="-15.61441366" y="395.01777778" scale_x="0.26991765" scale_y="0.26991765" angle="-18.66666667" />
         </key>
         <key id="25" time="1250" spin="1">
-          <object folder="0" file="2" x="-51.56796712" y="249.48611111" scale_x="0.16519267" scale_y="0.16519267" angle="-16.66666667" />
+          <object folder="0" file="2" x="-18.87796712" y="402.52611111" scale_x="0.27335454" scale_y="0.27335454" angle="-16.66666667" />
         </key>
         <key id="26" time="1300" spin="1">
-          <object folder="0" file="2" x="-54.51358692" y="256.14444444" scale_x="0.16706731" scale_y="0.16706731" angle="-14.66666667" />
+          <object folder="0" file="2" x="-21.82358692" y="409.18444444" scale_x="0.27645662" scale_y="0.27645662" angle="-14.66666667" />
         </key>
         <key id="27" time="1350" spin="1">
-          <object folder="0" file="2" x="-57.12311232" y="261.95277778" scale_x="0.16872805" scale_y="0.16872805" angle="-12.66666667" />
+          <object folder="0" file="2" x="-24.43311232" y="414.99277778" scale_x="0.27920474" scale_y="0.27920474" angle="-12.66666667" />
         </key>
         <key id="28" time="1400" spin="1">
-          <object folder="0" file="2" x="-59.38045475" y="266.91111111" scale_x="0.17016465" scale_y="0.17016465" angle="-10.66666667" />
+          <object folder="0" file="2" x="-26.69045475" y="419.95111111" scale_x="0.28158198" scale_y="0.28158198" angle="-10.66666667" />
         </key>
         <key id="29" time="1450" spin="1">
-          <object folder="0" file="2" x="-61.27169692" y="271.01944444" scale_x="0.17136826" scale_y="0.17136826" angle="-8.66666667" />
+          <object folder="0" file="2" x="-28.58169692" y="424.05944444" scale_x="0.28357367" scale_y="0.28357367" angle="-8.66666667" />
         </key>
         <key id="30" time="1500" spin="1">
-          <object folder="0" file="2" x="-62.78517871" y="274.27777778" scale_x="0.17233146" scale_y="0.17233146" angle="-6.66666667" />
+          <object folder="0" file="2" x="-30.09517871" y="427.31777778" scale_x="0.28516754" scale_y="0.28516754" angle="-6.66666667" />
         </key>
         <key id="31" time="1550" spin="1">
-          <object folder="0" file="2" x="-63.91156899" y="276.68611111" scale_x="0.17304831" scale_y="0.17304831" angle="-4.66666667" />
+          <object folder="0" file="2" x="-31.22156899" y="429.72611111" scale_x="0.28635376" scale_y="0.28635376" angle="-4.66666667" />
         </key>
         <key id="32" time="1600" spin="1">
-          <object folder="0" file="2" x="-64.64392320" y="278.24444444" scale_x="0.17351439" scale_y="0.17351439" angle="-2.66666667" />
+          <object folder="0" file="2" x="-31.95392320" y="431.28444444" scale_x="0.28712501" scale_y="0.28712501" angle="-2.66666667" />
         </key>
         <key id="33" time="1650" spin="1">
-          <object folder="0" file="2" x="-64.97772612" y="278.95277778" scale_x="0.17372683" scale_y="0.17372683" angle="-0.66666667" />
+          <object folder="0" file="2" x="-32.28772612" y="431.99277778" scale_x="0.28747654" scale_y="0.28747654" angle="-0.66666667" />
         </key>
         <key id="34" time="1700" spin="1">
-          <object folder="0" file="2" x="-64.91091976" y="278.81111111" scale_x="0.17368432" scale_y="0.17368432" angle="1.33333333" />
+          <object folder="0" file="2" x="-32.22091976" y="431.85111111" scale_x="0.28740619" scale_y="0.28740619" angle="1.33333333" />
         </key>
         <key id="35" time="1750" spin="1">
-          <object folder="0" file="2" x="-64.44391599" y="277.81944444" scale_x="0.17338711" scale_y="0.17338711" angle="3.33333333" />
+          <object folder="0" file="2" x="-31.75391599" y="430.85944444" scale_x="0.28691438" scale_y="0.28691438" angle="3.33333333" />
         </key>
         <key id="36" time="1800" spin="1">
-          <object folder="0" file="2" x="-63.57959405" y="275.97777778" scale_x="0.17283704" scale_y="0.17283704" angle="5.33333333" />
+          <object folder="0" file="2" x="-30.88959405" y="429.01777778" scale_x="0.28600415" scale_y="0.28600415" angle="5.33333333" />
         </key>
         <key id="37" time="1850" spin="1">
-          <object folder="0" file="2" x="-62.32328277" y="273.28611111" scale_x="0.17203751" scale_y="0.17203751" angle="7.33333333" />
+          <object folder="0" file="2" x="-29.63328277" y="426.32611111" scale_x="0.28468111" scale_y="0.28468111" angle="7.33333333" />
         </key>
         <key id="38" time="1900" spin="1">
-          <object folder="0" file="2" x="-60.68272772" y="269.74444444" scale_x="0.17099343" scale_y="0.17099343" angle="9.33333333" />
+          <object folder="0" file="2" x="-27.99272772" y="422.78444444" scale_x="0.28295342" scale_y="0.28295342" angle="9.33333333" />
         </key>
         <key id="39" time="1950" spin="1">
-          <object folder="0" file="2" x="-58.66804348" y="265.35277778" scale_x="0.16971126" scale_y="0.16971126" angle="11.33333333" />
+          <object folder="0" file="2" x="-25.97804348" y="418.39277778" scale_x="0.28083173" scale_y="0.28083173" angle="11.33333333" />
         </key>
       </timeline>
     </animation>
@@ -1677,76 +1677,76 @@
       </mainline>
       <timeline id="0" name="marker_0" object_type="sprite">
         <key id="0" time="0" spin="1">
-          <object folder="0" file="3" x="0.00000000" y="0.00000000" scale_x="0.21800948" scale_y="0.21800948" angle="0.00000000" />
+          <object folder="0" file="3" x="0.00000000" y="0.00000000" scale_x="0.28181818" scale_y="0.28181818" angle="0.00000000" />
         </key>
         <key id="1" time="50" spin="1">
-          <object folder="0" file="3" x="0.00000000" y="0.00000000" scale_x="0.21800948" scale_y="0.21800948" angle="0.41411047" />
+          <object folder="0" file="3" x="0.00000000" y="0.00000000" scale_x="0.28181818" scale_y="0.28181818" angle="0.41411047" />
         </key>
         <key id="2" time="100" spin="1">
-          <object folder="0" file="3" x="0.00000000" y="0.00000000" scale_x="0.21800948" scale_y="0.21800948" angle="0.80000000" />
+          <object folder="0" file="3" x="0.00000000" y="0.00000000" scale_x="0.28181818" scale_y="0.28181818" angle="0.80000000" />
         </key>
         <key id="3" time="150" spin="1">
-          <object folder="0" file="3" x="0.00000000" y="0.00000000" scale_x="0.21800948" scale_y="0.21800948" angle="1.13137085" />
+          <object folder="0" file="3" x="0.00000000" y="0.00000000" scale_x="0.28181818" scale_y="0.28181818" angle="1.13137085" />
         </key>
         <key id="4" time="200" spin="1">
-          <object folder="0" file="3" x="0.00000000" y="0.00000000" scale_x="0.21800948" scale_y="0.21800948" angle="1.38564065" />
+          <object folder="0" file="3" x="0.00000000" y="0.00000000" scale_x="0.28181818" scale_y="0.28181818" angle="1.38564065" />
         </key>
         <key id="5" time="250" spin="1">
-          <object folder="0" file="3" x="0.00000000" y="0.00000000" scale_x="0.21800948" scale_y="0.21800948" angle="1.54548132" />
+          <object folder="0" file="3" x="0.00000000" y="0.00000000" scale_x="0.28181818" scale_y="0.28181818" angle="1.54548132" />
         </key>
         <key id="6" time="300" spin="1">
-          <object folder="0" file="3" x="0.00000000" y="0.00000000" scale_x="0.21800948" scale_y="0.21800948" angle="1.60000000" />
+          <object folder="0" file="3" x="0.00000000" y="0.00000000" scale_x="0.28181818" scale_y="0.28181818" angle="1.60000000" />
         </key>
         <key id="7" time="350" spin="1">
-          <object folder="0" file="3" x="0.00000000" y="0.00000000" scale_x="0.21800948" scale_y="0.21800948" angle="1.54548132" />
+          <object folder="0" file="3" x="0.00000000" y="0.00000000" scale_x="0.28181818" scale_y="0.28181818" angle="1.54548132" />
         </key>
         <key id="8" time="400" spin="1">
-          <object folder="0" file="3" x="0.00000000" y="0.00000000" scale_x="0.21800948" scale_y="0.21800948" angle="1.38564065" />
+          <object folder="0" file="3" x="0.00000000" y="0.00000000" scale_x="0.28181818" scale_y="0.28181818" angle="1.38564065" />
         </key>
         <key id="9" time="450" spin="1">
-          <object folder="0" file="3" x="0.00000000" y="0.00000000" scale_x="0.21800948" scale_y="0.21800948" angle="1.13137085" />
+          <object folder="0" file="3" x="0.00000000" y="0.00000000" scale_x="0.28181818" scale_y="0.28181818" angle="1.13137085" />
         </key>
         <key id="10" time="500" spin="1">
-          <object folder="0" file="3" x="0.00000000" y="0.00000000" scale_x="0.21800948" scale_y="0.21800948" angle="0.80000000" />
+          <object folder="0" file="3" x="0.00000000" y="0.00000000" scale_x="0.28181818" scale_y="0.28181818" angle="0.80000000" />
         </key>
         <key id="11" time="550" spin="1">
-          <object folder="0" file="3" x="0.00000000" y="0.00000000" scale_x="0.21800948" scale_y="0.21800948" angle="0.41411047" />
+          <object folder="0" file="3" x="0.00000000" y="0.00000000" scale_x="0.28181818" scale_y="0.28181818" angle="0.41411047" />
         </key>
         <key id="12" time="600" spin="1">
-          <object folder="0" file="3" x="0.00000000" y="0.00000000" scale_x="0.21800948" scale_y="0.21800948" angle="0.00000000" />
+          <object folder="0" file="3" x="0.00000000" y="0.00000000" scale_x="0.28181818" scale_y="0.28181818" angle="0.00000000" />
         </key>
         <key id="13" time="650" spin="1">
-          <object folder="0" file="3" x="0.00000000" y="0.00000000" scale_x="0.21800948" scale_y="0.21800948" angle="-0.41411047" />
+          <object folder="0" file="3" x="0.00000000" y="0.00000000" scale_x="0.28181818" scale_y="0.28181818" angle="-0.41411047" />
         </key>
         <key id="14" time="700" spin="1">
-          <object folder="0" file="3" x="0.00000000" y="0.00000000" scale_x="0.21800948" scale_y="0.21800948" angle="-0.80000000" />
+          <object folder="0" file="3" x="0.00000000" y="0.00000000" scale_x="0.28181818" scale_y="0.28181818" angle="-0.80000000" />
         </key>
         <key id="15" time="750" spin="1">
-          <object folder="0" file="3" x="0.00000000" y="0.00000000" scale_x="0.21800948" scale_y="0.21800948" angle="-1.13137085" />
+          <object folder="0" file="3" x="0.00000000" y="0.00000000" scale_x="0.28181818" scale_y="0.28181818" angle="-1.13137085" />
         </key>
         <key id="16" time="800" spin="1">
-          <object folder="0" file="3" x="0.00000000" y="0.00000000" scale_x="0.21800948" scale_y="0.21800948" angle="-1.38564065" />
+          <object folder="0" file="3" x="0.00000000" y="0.00000000" scale_x="0.28181818" scale_y="0.28181818" angle="-1.38564065" />
         </key>
         <key id="17" time="850" spin="1">
-          <object folder="0" file="3" x="0.00000000" y="0.00000000" scale_x="0.21800948" scale_y="0.21800948" angle="-1.54548132" />
+          <object folder="0" file="3" x="0.00000000" y="0.00000000" scale_x="0.28181818" scale_y="0.28181818" angle="-1.54548132" />
         </key>
         <key id="18" time="900" spin="1">
-          <object folder="0" file="3" x="0.00000000" y="0.00000000" scale_x="0.21800948" scale_y="0.21800948" angle="-1.60000000" />
+          <object folder="0" file="3" x="0.00000000" y="0.00000000" scale_x="0.28181818" scale_y="0.28181818" angle="-1.60000000" />
         </key>
         <key id="19" time="950" spin="1">
-          <object folder="0" file="3" x="0.00000000" y="0.00000000" scale_x="0.21800948" scale_y="0.21800948" angle="-1.54548132" />
+          <object folder="0" file="3" x="0.00000000" y="0.00000000" scale_x="0.28181818" scale_y="0.28181818" angle="-1.54548132" />
         </key>
         <key id="20" time="1000" spin="1">
-          <object folder="0" file="3" x="0.00000000" y="0.00000000" scale_x="0.21800948" scale_y="0.21800948" angle="-1.38564065" />
+          <object folder="0" file="3" x="0.00000000" y="0.00000000" scale_x="0.28181818" scale_y="0.28181818" angle="-1.38564065" />
         </key>
         <key id="21" time="1050" spin="1">
-          <object folder="0" file="3" x="0.00000000" y="0.00000000" scale_x="0.21800948" scale_y="0.21800948" angle="-1.13137085" />
+          <object folder="0" file="3" x="0.00000000" y="0.00000000" scale_x="0.28181818" scale_y="0.28181818" angle="-1.13137085" />
         </key>
         <key id="22" time="1100" spin="1">
-          <object folder="0" file="3" x="0.00000000" y="0.00000000" scale_x="0.21800948" scale_y="0.21800948" angle="-0.80000000" />
+          <object folder="0" file="3" x="0.00000000" y="0.00000000" scale_x="0.28181818" scale_y="0.28181818" angle="-0.80000000" />
         </key>
         <key id="23" time="1150" spin="1">
-          <object folder="0" file="3" x="0.00000000" y="0.00000000" scale_x="0.21800948" scale_y="0.21800948" angle="-0.41411047" />
+          <object folder="0" file="3" x="0.00000000" y="0.00000000" scale_x="0.28181818" scale_y="0.28181818" angle="-0.41411047" />
         </key>
       </timeline>
     </animation>
@@ -1759,12 +1759,12 @@
       </mainline>
       <timeline id="0" name="body_0" object_type="sprite">
         <key id="0" time="0" spin="1">
-          <object folder="0" file="0" x="0.00000000" y="-5.00000000" scale_x="0.38740920" scale_y="0.38740920" angle="0.00000000" />
+          <object folder="0" file="0" x="0.00000000" y="-56.82415531" scale_x="0.47380185" scale_y="0.47380185" angle="0.00000000" />
         </key>
       </timeline>
       <timeline id="1" name="geotracker_target_0" object_type="sprite">
         <key id="0" time="0" spin="1">
-          <object folder="0" file="4" x="70.40000000" y="48.00000000" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
+          <object folder="0" file="4" x="92.19999695" y="105.90000153" scale_x="1.00000000" scale_y="1.00000000" angle="0.00000000" />
         </key>
       </timeline>
     </animation>

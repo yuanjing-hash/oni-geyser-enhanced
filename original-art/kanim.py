@@ -121,6 +121,48 @@ def corners(build: dict, element: dict) -> list[tuple[float, float]]:
             ((px-w/2,py-h/2),(px+w/2,py-h/2),(px+w/2,py+h/2),(px-w/2,py+h/2))]
 
 
+def visible_points(build: dict, anim_frame: dict, atlas, *, symbols=None, cache=None) -> list[tuple[float, float]]:
+    """Bounds of visible packed content in raw Kanim units (200 per cell).
+
+    Alpha=1 margin noise remains in culling geometry but does not count towards
+    a silhouette's measured game scale. This is the same alpha>=16 definition
+    used for source pivots and uniform fitting.
+    """
+    if cache is None:
+        cache = {}
+    points = []
+    for element in anim_frame["elements"]:
+        if element["color"][3] < 0.05:
+            continue
+        name = build["names"][element["symbol"]]
+        if symbols is not None and name not in symbols:
+            continue
+        sf = symbol_frame(build, element)
+        key = (element["symbol"], element["index"])
+        if key not in cache:
+            x1, y1, x2, y2 = sf["uv"]
+            sprite = atlas.crop((round(x1*atlas.width), round(y1*atlas.height),
+                                round(x2*atlas.width), round(y2*atlas.height)))
+            cache[key] = sprite.getchannel("A").point(lambda a: 255 if a >= 16 else 0).getbbox()
+        box = cache[key]
+        if box is None:
+            continue
+        px, py = sf["pivot"]
+        w, h = sf["size"]
+        a, b, c, d, tx, ty = element["matrix"]
+        for xx, yy in ((box[0],box[1]),(box[2],box[1]),(box[2],box[3]),(box[0],box[3])):
+            x, y = px-w/2+xx*2, py-h/2+yy*2
+            points.append((a*x+c*y+tx, b*x+d*y+ty))
+    return points
+
+
+def world_bounds(points: list[tuple[float, float]]) -> list[float]:
+    if not points:
+        raise ValueError("No visible content to measure")
+    return [min(x for x,y in points)/200, -max(y for x,y in points)/200,
+            max(x for x,y in points)/200, -min(y for x,y in points)/200]
+
+
 def validate(build: dict, anim: dict, atlas_size: tuple[int,int]) -> dict:
     names = {symbol["name"] for symbol in build["symbols"].values()}
     required = {"inactive", "shake", "erupt", "tracker"}

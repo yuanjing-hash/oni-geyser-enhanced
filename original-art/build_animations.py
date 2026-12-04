@@ -20,9 +20,11 @@ sys.path.insert(0, str(ROOT / "tools/python-packages"))
 from PIL import Image, ImageDraw
 
 import kanim
+import provenance as art_provenance
 
 CONVERTER = ROOT / "tools/kanimal-SE-1.3.31/kanimal-cli.exe"
 ASSETS = ROOT / "build/runtime/anim/assets"
+WORK_DIR: Path | None = None
 PROFILES = {
     "Molten": {"body_width": 320, "body_height": 255, "plume_width": 115, "plume_height": 215,
                "particle_height": 23, "flight_height": 170, "spread": 65},
@@ -33,6 +35,10 @@ PROFILES = {
 }
 CLIPS = {"inactive": 32, "shake": 20, "erupt": 40, "tracker": 24, "ui": 1}
 FRAME_MS = 50  # integer, uniform 20fps; the game loops the three main clips
+# A fixed camera exposes actual in-game scale. All state panels share this
+# 8-cell square including native footings below root zero, rather than enlarging
+# each asset to fill its own frame. State panels use 64 pixels per game cell.
+PREVIEW_VIEWPORT = (-800.0, -1400.0, 800.0, 200.0)
 
 
 def sha256(path: Path) -> str:
@@ -59,18 +65,74 @@ def dump_json(path: Path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def manifest() -> dict:
-    result = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))
+def artifact_path(relative: str) -> Path:
+    return (WORK_DIR or ROOT) / relative
+
+
+def visual_body(spec: dict) -> dict:
+    """Visual rig controls in game cells, separate from occupied dimensions."""
+    profile = PROFILES[spec["shape"]]
+    controls = {
+        "max_size": [profile["body_width"] / 100, profile["body_height"] / 100],
+        "min_size": [0.0, 0.0],
+        "pivot": [0.5, 0.0],
+        "offset": [0.0, -0.05],
+    }
+    supplied = spec.get("visual_body", {})
+    if not isinstance(supplied, dict) or set(supplied) - controls.keys():
+        raise ValueError(f"Unknown visual body controls for {spec['id']}")
+    controls.update(supplied)
+    for name, pair in controls.items():
+        if (not isinstance(pair, (list, tuple)) or len(pair) != 2 or
+                not all(isinstance(v, (int, float)) and math.isfinite(v) for v in pair)):
+            raise ValueError(f"Invalid visual body {name} for {spec['id']}")
+    if any(v <= 0 for v in controls["max_size"]):
+        raise ValueError("Visual body maximum size must be positive")
+    if any(lo < 0 or lo > hi for lo, hi in zip(controls["min_size"], controls["max_size"])):
+        raise ValueError("Visual body minimum size exceeds its maximum")
+    if any(not 0 <= v <= 1 for v in controls["pivot"]):
+        raise ValueError("Visual body pivot must be inside visible content")
+    return controls
+
+
+def body_geometry(spec: dict, content_bbox) -> dict:
+    controls = visual_body(spec)
+    x0, y0, x1, y1 = content_bbox
+    scale = min(controls["max_size"][0] * 100 / (x1 - x0),
+                controls["max_size"][1] * 100 / (y1 - y0))
+    width, height = (x1 - x0) * scale / 100, (y1 - y0) * scale / 100
+    if any(actual + 0.01 < minimum for actual, minimum in zip((width, height), controls["min_size"])):
+        raise ValueError(f"Source aspect ratio cannot meet visual body minimum for {spec['id']}: "
+                         f"{width:.3f} x {height:.3f} cells; regenerate the silhouette, do not stretch it")
+    px, py = controls["pivot"]
+    ox, oy = controls["offset"]
+    return {"scale": scale, "size": [width, height],
+            "bounds": [ox - px * width, oy - py * height, ox + (1-px)*width, oy + (1-py)*height],
+            **controls}
+
+
+def manifest(path: Path | None = None) -> dict:
+    result = json.loads((path or ROOT / "manifest.json").read_text(encoding="utf-8"))
     sets = result["sets"]
     if result["schema_version"] != 1 or len(sets) != 25 or len({x["id"] for x in sets}) != 25:
         raise ValueError("Expected the reviewed 25-type manifest")
     if len({x["asset_name"] for x in sets}) != 25:
         raise ValueError("Duplicate output animation names")
     for spec in sets:
+        visual_body(spec)
         outlet=spec.get("visual_outlet",[0,1])
         if (len(outlet)!=2 or not all(math.isfinite(v) for v in outlet) or
             not (-spec["width"]/2 <= outlet[0] <= spec["width"]/2 and 0 <= outlet[1] <= spec["height"])):
             raise ValueError(f"Invalid visual mouth anchor for {spec['id']}")
+        tracker = spec.get("visual_tracker", [PROFILES[spec["shape"]]["body_width"]*.0022, .48])
+        if len(tracker) != 2 or not all(math.isfinite(v) for v in tracker):
+            raise ValueError(f"Invalid study-probe anchor for {spec['id']}")
+        reference = spec.get("native_body_reference")
+        if reference:
+            bounds = reference.get("bounds", [])
+            if (len(bounds) != 4 or not all(math.isfinite(v) for v in bounds)
+                    or bounds[2] <= bounds[0] or bounds[3] <= bounds[1]):
+                raise ValueError(f"Invalid native reference bounds for {spec['id']}")
     return result
 
 
@@ -214,20 +276,24 @@ def fit(image, width: float, height: float) -> float:
     return min(width / (x1-x0), height / (y1-y0))
 
 
-def pose(name: str, clip: str, frame: int, count: int, parts: dict, shape: str, instance=0, outlet=(0,1)) -> dict:
+def pose(name: str, clip: str, frame: int, count: int, parts: dict, spec: dict, instance=0) -> dict:
     """Newly authored motion; all dimensions here are SCML pixels, 100 per cell."""
+    shape = spec["shape"]
     profile = PROFILES[shape]
     phase = 2 * math.pi * frame / count
+    outlet = spec.get("visual_outlet", [0, 1])
     outlet_x,outlet_y=outlet[0]*100,outlet[1]*100
-    body_scale = fit(parts["body"], profile["body_width"], profile["body_height"])
+    body = body_geometry(spec, parts["body"].info.get("content_bbox", (0, 0, *parts["body"].size)))
     if name == "body":
         shake = (1.4 * math.sin(phase * 5) + 0.4 * math.sin(phase * 3)) if clip == "shake" else 0.0
         if clip == "erupt":
             shake = 0.55 * math.sin(phase * 5)
-        return {"x": shake, "y": -5.0, "scale_x": body_scale, "scale_y": body_scale,
+        return {"x": body["offset"][0]*100 + shake, "y": body["offset"][1]*100,
+                "scale_x": body["scale"], "scale_y": body["scale"],
                 "angle": 0.18 * math.sin(phase * 5) if clip == "shake" else 0.0, "a": 1.0}
     if name == "geotracker_target":
-        return {"x": profile["body_width"] * 0.22, "y": 48.0, "scale_x": 1, "scale_y": 1, "angle": 0, "a": 0}
+        tracker = spec.get("visual_tracker", [profile["body_width"]*.0022, .48])
+        return {"x": tracker[0]*100, "y": tracker[1]*100, "scale_x": 1, "scale_y": 1, "angle": 0, "a": 0}
     if name == "marker":
         scale = fit(parts[name], 46.0, 62.0)
         return {"x": 0, "y": 0, "scale_x": scale, "scale_y": scale,
@@ -264,8 +330,9 @@ def write_scml(spec: dict, parts: dict, destination: Path) -> Path:
     for name, index in file_ids.items():
         image = parts[name]
         x0,y0,x1,y1=image.info.get("content_bbox",(0,0,image.width,image.height))
-        pivot_x=(x0+x1)/2/image.width
-        pivot_y=1-y1/image.height
+        local_pivot = visual_body(spec)["pivot"] if name == "body" else [0.5, 0.0]
+        pivot_x=(x0+(x1-x0)*local_pivot[0])/image.width
+        pivot_y=1-(y1-(y1-y0)*local_pivot[1])/image.height
         ET.SubElement(folder, "file", id=str(index), name=f"{name}_0.png", width=str(image.width), height=str(image.height),
                       pivot_x=f"{pivot_x:.8f}", pivot_y=f"{pivot_y:.8f}")
     entity = ET.SubElement(root, "entity", id="0", name=spec["asset_name"])
@@ -288,7 +355,7 @@ def write_scml(spec: dict, parts: dict, destination: Path) -> Path:
         for frame in range(frame_count):
             key = ET.SubElement(mainline, "key", id=str(frame), time=str(frame * FRAME_MS))
             for i, (name, instance, zindex) in enumerate(objects):
-                state = pose(name, clip, frame, frame_count, parts, spec["shape"], instance,spec.get("visual_outlet",[0,1]))
+                state = pose(name, clip, frame, frame_count, parts, spec, instance)
                 ET.SubElement(key, "object_ref", id=str(i), timeline=str(i), key=str(frame), z_index=str(zindex), a=f"{state.pop('a'):.8f}")
                 timeline_key = ET.SubElement(timelines[i], "key", id=str(frame), time=str(frame * FRAME_MS), spin="1")
                 ET.SubElement(timeline_key, "object", folder="0", file=str(file_ids[name]),
@@ -326,7 +393,7 @@ def compile_set(spec: dict, preview=True) -> dict:
     source = ROOT / spec["source"]
     if not source.is_file():
         raise FileNotFoundError(source)
-    folder = ROOT / "sources" / spec["id"]
+    folder = artifact_path("sources") / spec["id"]
     parts, extraction = extract_parts(source, folder)
     scml = write_scml(spec, parts, folder)
     dump_json(folder / "source.json", {"id": spec["id"], "source": spec["source"], "source_sha256": sha256(source),
@@ -348,18 +415,7 @@ def compile_set(spec: dict, preview=True) -> dict:
 
 
 def provenance_verified(spec: dict) -> bool:
-    path = ROOT / "generated/provenance.json"
-    if not path.is_file():
-        return False
-    data = json.loads(path.read_text(encoding="utf-8"))
-    matches = [entry for entry in data.get("sets",[]) if entry.get("id") == spec["id"]]
-    if len(matches) != 1:
-        return False
-    entry = matches[0]
-    prompt = ROOT / entry.get("prompt_file", "missing-prompt")
-    return (data.get("schema_version") == 1 and entry.get("generator") == "image_gen" and entry.get("reviewed") is True
-            and entry.get("source_sha256","").lower() == sha256(ROOT / spec["source"])
-            and prompt.is_file() and bool(prompt.read_text(encoding="utf-8").strip()))
+    return art_provenance.inspect(ROOT, spec)["verified"]
 
 
 def validate_set(spec: dict) -> dict:
@@ -368,7 +424,7 @@ def validate_set(spec: dict) -> dict:
     build = kanim.read_build(folder / f"{name}_build.bytes")
     anim = kanim.read_anim(folder / f"{name}_anim.bytes")
     atlas = Image.open(folder / f"{name}.png").convert("RGBA")
-    source_info = json.loads((ROOT / "sources" / spec["id"] / "source.json").read_text(encoding="utf-8"))
+    source_info = json.loads((artifact_path("sources") / spec["id"] / "source.json").read_text(encoding="utf-8"))
     source_hash = sha256(ROOT / spec["source"])
     if source_info["source_sha256"] != source_hash:
         raise ValueError(f"Source changed after compilation: {spec['id']}")
@@ -379,6 +435,17 @@ def validate_set(spec: dict) -> dict:
     report = kanim.validate(build, anim, atlas.size)
     if build["name"] != name:
         raise ValueError("Build animation name does not match manifest")
+    expected_body = body_geometry(spec, source_info["parts"]["body"]["content_bbox"])
+    actual_body = kanim.world_bounds(kanim.visible_points(
+        build, anim["clips"]["inactive"]["frames"][0], atlas, symbols={"body"}))
+    if any(abs(actual-expected) > 0.015 for actual, expected in zip(actual_body, expected_body["bounds"])):
+        raise ValueError(f"Compiled body scale/pivot differs from source controls: {spec['id']}")
+    locator = next(element for element in anim["clips"]["inactive"]["frames"][0]["elements"]
+                   if build["names"][element["symbol"]] == "geotracker_target")
+    study_anchor = [locator["matrix"][4]/200, -locator["matrix"][5]/200]
+    expected_tracker = spec.get("visual_tracker", [PROFILES[spec["shape"]]["body_width"]*.0022, .48])
+    if any(abs(actual-expected) > .001 for actual,expected in zip(study_anchor,expected_tracker)):
+        raise ValueError("Compiled study probe anchor differs from authoring controls")
     # Full active loops must animate. An all-static payload is not a completed animation.
     for clip_name in ("shake", "erupt", "tracker"):
         frames = anim["clips"][clip_name]["frames"]
@@ -394,10 +461,42 @@ def validate_set(spec: dict) -> dict:
                 for px,py in kanim.corners(build,e):
                     if not (x-w/2-0.01 <= px <= x+w/2+0.01 and y-h/2-0.01 <= py <= y+h/2+0.01):
                         raise ValueError("Frame culling bounds clip visible geometry")
+    provenance = art_provenance.inspect(ROOT, spec)
     return {"id":spec["id"], "asset_name":name, "source_sha256":source_hash,
-            "diagnostic":False, "provenance_verified":provenance_verified(spec), "authoring_sha256":authoring_sha256(),
+            "diagnostic":False, "provenance_verified":provenance["verified"],
+            "provenance_sha256":provenance["sha256"],"provenance_error":provenance["error"],
+            "authoring_sha256":authoring_sha256(),
             "spec_sha256":spec_sha256(spec),"visual_outlet":spec.get("visual_outlet",[0,1]),"simulation_outlet":[0,1],
+            "body_visible_bounds":actual_body,"body_visible_size":expected_body["size"],
+            "visual_body":visual_body(spec),"study_anchor":study_anchor,
             "files":{p.name:sha256(p) for p in (folder/f"{name}.png",folder/f"{name}_build.bytes",folder/f"{name}_anim.bytes")}, **report}
+
+
+def render_at_game_scale(build: dict, frame: dict, atlas, spec: dict, size=(512,512)):
+    rgba=kanim.render_frame(build,frame,atlas,PREVIEW_VIEWPORT,size=size)
+    image=Image.new("RGBA",size,(28,36,45,255))
+    draw=ImageDraw.Draw(image)
+    pixels_per_cell=size[0]/8
+    origin_x=size[0]/2
+    origin_y=size[1]*7/8
+    for cell in range(-4,5):
+        x=origin_x+cell*pixels_per_cell
+        draw.line((x,0,x,size[1]),fill=(44,53,63,255))
+    for cell in range(-1,8):
+        y=origin_y-cell*pixels_per_cell
+        draw.line((0,y,size[0],y),fill=(44,53,63,255))
+    draw.line((0,origin_y,size[0],origin_y),fill=(138,149,157,255),width=2)
+    draw.text((5,origin_y-15),"root y=0",fill=(159,171,181,255))
+    half_width=spec["width"]*pixels_per_cell/2
+    draw.rectangle((origin_x-half_width,origin_y-spec["height"]*pixels_per_cell,
+                    origin_x+half_width,origin_y),outline=(82,100,119,255))
+    reference=spec.get("native_body_reference")
+    if reference:
+        x0,y0,x1,y1=reference["bounds"]
+        draw.rectangle((origin_x+x0*pixels_per_cell,origin_y-y1*pixels_per_cell,
+                        origin_x+x1*pixels_per_cell,origin_y-y0*pixels_per_cell),outline=(154,121,77,255),width=2)
+    image.alpha_composite(rgba)
+    return image.convert("RGB")
 
 
 def make_preview(spec: dict):
@@ -406,33 +505,10 @@ def make_preview(spec: dict):
     build = kanim.read_build(folder / f"{name}_build.bytes")
     anim = kanim.read_anim(folder / f"{name}_anim.bytes")
     atlas = Image.open(folder / f"{name}.png").convert("RGBA")
-    # Shared camera for whole lifecycle, retaining a visible floor reference.
     kanim.validate(build, anim, atlas.size)
-    # Camera uses visible artwork, while game culling bounds conservatively retain
-    # every packed pixel, including generated near-transparent background specks.
-    points=[]
-    sprite_boxes={}
-    for clip in anim["clips"].values():
-        for frame in clip["frames"]:
-            for element in frame["elements"]:
-                if element["color"][3] < 0.05: continue
-                sf=kanim.symbol_frame(build,element)
-                symbol_key=(element["symbol"],element["index"])
-                if symbol_key not in sprite_boxes:
-                    x1,y1,x2,y2=sf["uv"]
-                    sprite=atlas.crop((round(x1*atlas.width),round(y1*atlas.height),round(x2*atlas.width),round(y2*atlas.height)))
-                    sprite_boxes[symbol_key]=sprite.getchannel("A").point(lambda a:255 if a>=16 else 0).getbbox()
-                bbox=sprite_boxes[symbol_key]
-                if bbox is None: continue
-                px,py=sf["pivot"]; w,h=sf["size"]
-                a,b,c,d,tx,ty=element["matrix"]
-                for xx,yy in ((bbox[0],bbox[1]),(bbox[2],bbox[1]),(bbox[2],bbox[3]),(bbox[0],bbox[3])):
-                    x,y=px-w/2+xx*2,py-h/2+yy*2
-                    points.append((a*x+c*y+tx,b*x+d*y+ty))
-    extent=(min(x for x,y in points),min(y for x,y in points),max(x for x,y in points),max(y for x,y in points))
-    viewport = (min(extent[0],-spec["width"]*100)-35,min(extent[1],-spec["height"]*200)-35,
-                max(extent[2],spec["width"]*100)+35,max(extent[3],20)+35)
-    previews = ROOT / "previews" / spec["id"]
+    body_bounds = kanim.world_bounds(kanim.visible_points(
+        build, anim["clips"]["inactive"]["frames"][0], atlas, symbols={"body"}))
+    previews = artifact_path("previews") / spec["id"]
     previews.mkdir(parents=True, exist_ok=True)
     poster = Image.new("RGB",(512*4,560),(28,36,45))
     poster_draw = ImageDraw.Draw(poster)
@@ -453,9 +529,7 @@ def make_preview(spec: dict):
         return {"elements":shifted+body_frame["elements"]}
 
     def render_preview(frame,size):
-        rgba=kanim.render_frame(build,frame,atlas,viewport,size=size)
-        image=Image.new("RGBA",size,(28,36,45,255)); image.alpha_composite(rgba)
-        return image.convert("RGB")
+        return render_at_game_scale(build,frame,atlas,spec,size)
 
     for index, clip_name in enumerate(("inactive","shake","erupt","tracker")):
         clip=anim["clips"][clip_name]
@@ -476,21 +550,57 @@ def make_preview(spec: dict):
         poster.paste(still,(index*512,40))
         poster_draw.text((index*512+20,15),"studied / tracker" if clip_name=="tracker" else clip_name,fill=(235,240,244))
     poster.save(previews/"states.png")
+    dump_json(previews/"scale.json", {"viewport_cells":[-4,-1,4,7],
+              "state_panel_pixels_per_cell":64,"body_visible_bounds":body_bounds,
+              "body_visible_size":[body_bounds[2]-body_bounds[0],body_bounds[3]-body_bounds[1]],
+              "footprint":[spec["width"],spec["height"]],"visual_outlet":spec.get("visual_outlet",[0,1]),
+              "native_body_reference":spec.get("native_body_reference")})
+
+
+def make_native_comparison(spec: dict, reference_dir: Path):
+    """Private review only: render installed native art beside the new output.
+
+    Reference textures are read in place and never copied to runtime assets.
+    The resulting comparison stays in the ignored authoring preview directory.
+    """
+    native_name=spec["native_body_reference"]["animation"]
+    name=spec["asset_name"]
+    output=Image.new("RGB",(1024,560),(28,36,45))
+    draw=ImageDraw.Draw(output)
+    for index,(key,folder,atlas_name,label) in enumerate((
+            (native_name,reference_dir,f"{native_name}_0.png",f"Native: {native_name}"),
+            (name,ASSETS/name,f"{name}.png",f"Original: {spec['id']}"))):
+        build=kanim.read_build(folder/f"{key}_build.bytes")
+        anim=kanim.read_anim(folder/f"{key}_anim.bytes")
+        with Image.open(folder/atlas_name) as image:
+            atlas=image.convert("RGBA")
+        frame=anim["clips"]["inactive"]["frames"][0]
+        # Studyable hides the target symbol on the main anim controller. The
+        # studied device is a separate tracker meter, not part of inactive art.
+        frame={**frame,"elements":[element for element in frame["elements"]
+               if build["symbols"][element["symbol"]]["name"] != "geotracker_target"]}
+        output.paste(render_at_game_scale(build,frame,atlas,spec),(index*512,40))
+        draw.text((index*512+12,10),label,fill=(235,240,244))
+        draw.text((index*512+12,25),"64 px/cell; amber = measured native body bounds",fill=(180,190,200))
+    destination=artifact_path("previews")/spec["id"]
+    destination.mkdir(parents=True,exist_ok=True)
+    output.save(destination/"native-comparison.png")
 
 
 def overview(specs: list[dict]):
-    """Contact sheet of actual rendered eruption frames for every completed set."""
-    available=[s for s in specs if (ROOT/"previews"/s["id"]/"states.png").is_file()]
+    """Same-scale contact sheets of actual inactive and eruption frames."""
+    available=[s for s in specs if (artifact_path("previews")/s["id"]/"states.png").is_file()]
     if not available: return
     width,height=400,430
-    image=Image.new("RGB",(width*5,height*math.ceil(len(available)/5)),(28,36,45))
-    draw=ImageDraw.Draw(image)
-    for index,spec in enumerate(available):
-        with Image.open(ROOT/"previews"/spec["id"]/"states.png") as states:
-            view=states.crop((1024,40,1536,552)).resize((400,400),Image.Resampling.LANCZOS)
-        x,y=(index%5)*width,(index//5)*height
-        image.paste(view,(x,y+30)); draw.text((x+8,y+8),spec["id"],fill=(235,240,244))
-    image.save(ROOT/"previews/overview.png")
+    for clip_index,filename in ((0,"inactive-overview.png"),(2,"overview.png")):
+        image=Image.new("RGB",(width*5,height*math.ceil(len(available)/5)),(28,36,45))
+        draw=ImageDraw.Draw(image)
+        for index,spec in enumerate(available):
+            with Image.open(artifact_path("previews")/spec["id"]/"states.png") as states:
+                view=states.crop((clip_index*512,40,(clip_index+1)*512,552)).resize((400,400),Image.Resampling.LANCZOS)
+            x,y=(index%5)*width,(index//5)*height
+            image.paste(view,(x,y+30)); draw.text((x+8,y+8),spec["id"],fill=(235,240,244))
+        image.save(artifact_path(f"previews/{filename}"))
 
 
 def validation_report(specs: list[dict], require_complete=False) -> dict:
@@ -503,7 +613,7 @@ def validation_report(specs: list[dict], require_complete=False) -> dict:
     complete = len(records)==25 and not errors and all(x["provenance_verified"] for x in records)
     report={"schema_version":1,"status":"passed" if complete else "incomplete","diagnostic":False,
             "toolchain":"kanimal-SE 1.3.31; independent parser; normalized frame bounds", "sets":records,"errors":errors}
-    dump_json(ROOT/"build/validation.json",report)
+    dump_json(artifact_path("build/validation.json"),report)
     if require_complete and not complete:
         raise ValueError(f"Original animation validation incomplete: {len(records)}/25, {len(errors)} errors, "
                          f"{sum(x['provenance_verified'] for x in records)} reviewed sources")
@@ -511,14 +621,32 @@ def validation_report(specs: list[dict], require_complete=False) -> dict:
 
 
 def main():
+    global WORK_DIR, ASSETS
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command",choices=("build","validate","preview"))
+    parser.add_argument("command",choices=("build","validate","preview","compare"))
     parser.add_argument("--ids",nargs="*")
     parser.add_argument("--available",action="store_true",help="Build available source sheets while the batch is being authored")
     parser.add_argument("--no-preview",action="store_true")
     parser.add_argument("--require-complete",action="store_true")
+    parser.add_argument("--manifest",type=Path,help="Alternate manifest, relative to original-art")
+    parser.add_argument("--work-dir",type=Path,help="Isolate sources/build/previews under this original-art directory")
+    parser.add_argument("--reference-dir",type=Path,help="Private native Kanim directory for compare; never packaged")
     args=parser.parse_args()
-    specs=manifest()["sets"]
+    def local_path(path):
+        resolved=(ROOT/path).resolve()
+        if not resolved.is_relative_to(ROOT):
+            raise ValueError("Alternate authoring paths must stay inside original-art")
+        return resolved
+    manifest_path=local_path(args.manifest) if args.manifest else ROOT/"manifest.json"
+    if manifest_path != ROOT/"manifest.json" and not args.work_dir:
+        raise ValueError("Alternate manifests require --work-dir so prototype writes cannot replace canonical output")
+    if args.work_dir:
+        isolated=local_path(args.work_dir)
+        if not isolated.is_relative_to(ROOT/"build"):
+            raise ValueError("Isolated --work-dir must be under original-art/build")
+        WORK_DIR=isolated
+        ASSETS=artifact_path("build/runtime/anim/assets")
+    specs=manifest(manifest_path)["sets"]
     selected=[s for s in specs if not args.ids or s["id"] in args.ids]
     if args.ids and set(args.ids)!={s["id"] for s in selected}:
         raise ValueError("Unknown requested IDs")
@@ -533,6 +661,11 @@ def main():
     elif args.command=="preview":
         for spec in selected:
             make_preview(spec)
+    elif args.command=="compare":
+        if not args.reference_dir:
+            raise ValueError("Native comparison requires --reference-dir")
+        for spec in selected:
+            make_native_comparison(spec,args.reference_dir)
     if not args.no_preview:
         overview(specs)
     report=validation_report(specs,args.require_complete)

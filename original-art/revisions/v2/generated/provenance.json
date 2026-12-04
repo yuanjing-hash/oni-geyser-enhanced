@@ -1,0 +1,335 @@
+{
+  "schema_version": 1,
+  "sets": [
+    {
+      "id": "chlorine_gas_cool",
+      "generator": "image_gen",
+      "source_sha256": "692a5081ad2ee45ccc78df6b690192aa3a7bee9b324721d0b9fc0f5244facf44",
+      "prompt_file": "revisions/v2/prompts/oxygen_vent.txt",
+      "prompt_files": [
+        "revisions/v2/prompts/oxygen_vent.txt",
+        "revisions/v2/prompts/oxygen_vent-refine2.txt",
+        "revisions/v2/prompts/chlorine_gas_cool.txt"
+      ],
+      "parent_source": "revisions/v2/generated/oxygen_vent.png",
+      "parent_source_sha256": "75d7eca808b4106b92ea226626f31f8d0dee7be280bf1c7afdb39ee86e3359b0",
+      "reviewed": true
+    },
+    {
+      "id": "glass_volcano",
+      "generator": "image_gen",
+      "source_sha256": "efa5b1d78f32444a140a5da6338f474a1c0c5a870eb6ba70c56ed6e44ee8ce24",
+      "prompt_file": "revisions/v2/prompts/molten_steel.txt",
+      "prompt_files": [
+        "revisions/v2/prompts/molten_steel.txt",
+        "revisions/v2/prompts/glass_volcano.txt"
+      ],
+      "parent_source": "revisions/v2/generated/molten_steel.png",
+      "parent_source_sha256": "0f656778265f053b570ef3c14d0f4bfd7edb38c9147d9bef57a8650c0aa973fb",
+      "reviewed": true
+    },
+    {
+      "id": "lead_volcano",
+      "generator": "image_gen",
+      "source_sha256": "cc2de855285de5866ef6ce7091927799f4d3e8a012db0864b58929c327a0e2cb",
+      "prompt_file": "revisions/v2/prompts/molten_steel.txt",
+      "prompt_files": [
+        "revisions/v2/prompts/molten_steel.txt",
+        "revisions/v2/prompts/lead_volcano.txt"
+      ],
+      "parent_source": "revisions/v2/generated/molten_steel.png",
+      "parent_source_sha256": "0f656778265f053b570ef3c14d0f4bfd7edb38c9147d9bef57a8650c0aa973fb",
+      "reviewed": true
+    },
+    {
+      "id": "salt_volcano",
+      "generator": "image_gen",
+      "source_sha256": "f639d3ec12d0114815a50f4ccfd2a5f997b8c4a9ba02777cb3cb200fe983255c",
+      "prompt_file": "revisions/v2/prompts/molten_steel.txt",
+      "prompt_files": [
+        "revisions/v2/prompts/molten_steel.txt",
+        "revisions/v2/prompts/salt_volcano.txt"
+      ],
+      "parent_source": "revisions/v2/generated/molten_steel.png",
+      "parent_source_sha256": "0f656778265f053b570ef3c14d0f4bfd7edb38c9147d9bef57a8650c0aa973fb",
+      "reviewed": true
+    },
+    {
+      "id": "carbon_volcano",
+      "generator": "image_gen",
+      "source_sha256": "3eefa9df4736eee82116992637e54d268ea6583bcba12ef5d744958f18125458",
+      "prompt_file": "revisions/v2/prompts/molten_steel.txt",
+      "prompt_files": [
+        "revisions/v2/prompts/molten_steel.txt",
+        "revisions/v2/prompts/carbon_volcano.txt"
+      ],
+      "parent_source": "revisions/v2/generated/molten_steel.png",
+      "parent_source_sha256": "0f656778265f053b570ef3c14d0f4bfd7edb38c9147d9bef57a8650c0aa973fb",
+      "reviewed": true
+    },
+    {
+      "id": "steel_volcano",
+      "generator": "image_gen",
+      "source_sha256": "61b58b5b27e439b6c86567565117fea233a9abfcbbfbbdc900472f9cd51a435e",
+      "prompt_file": "revisions/v2/prompts/molten_steel.txt",
+      "prompt_files": [
+        "revisions/v2/prompts/molten_steel.txt",
+        "revisions/v2/prompts/steel_volcano.txt"
+      ],
+      "parent_source": "revisions/v2/generated/molten_steel.png",
+      "parent_source_sha256": "0f656778265f053b570ef3c14d0f4bfd7edb38c9147d9bef57a8650c0aa973fb",
+      "reviewed": true
+    },
+    {
+      "id": "iridium_volcano",
+      "generator": "image_gen",
+      "source_sha256": "9abadd31f00bd91cba5253614ecefa6318948871a7b713424fad9f525bbb7747",
+      "prompt_file": "revisions/v2/prompts/molten_steel.txt",
+      "prompt_files": [
+        "revisions/v2/prompts/molten_steel.txt",
+        "revisions/v2/prompts/iridium_volcano.txt"
+      ],
+      "parent_source": "revisions/v2/generated/molten_steel.png",
+      "parent_source_sha256": "0f656778265f053b570ef3c14d0f4bfd7edb38c9147d9bef57a8650c0aa973fb",
+      "reviewed": true
+    },
+    {
+      "id": "zinc_volcano",
+      "generator": "image_gen",
+      "source_sha256": "adfe78a9a4ddbfc4d7b705257c05c0427dca4d8c907191592e4148ced15a1daf",
+      "prompt_file": "revisions/v2/prompts/molten_steel.txt",
+      "prompt_files": [
+        "revisions/v2/prompts/molten_steel.txt",
+        "revisions/v2/prompts/zinc_volcano.txt"
+      ],
+      "parent_source": "revisions/v2/generated/molten_steel.png",
+      "parent_source_sha256": "0f656778265f053b570ef3c14d0f4bfd7edb38c9147d9bef57a8650c0aa973fb",
+      "reviewed": true
+    },
+    {
+      "id": "nickel_volcano",
+      "generator": "image_gen",
+      "source_sha256": "fb92618e3eb245077cb81593e272626e8ec9aa78d12a72bbb8fc12e93f6eea37",
+      "prompt_file": "revisions/v2/prompts/molten_steel.txt",
+      "prompt_files": [
+        "revisions/v2/prompts/molten_steel.txt",
+        "revisions/v2/prompts/nickel_volcano.txt"
+      ],
+      "parent_source": "revisions/v2/generated/molten_steel.png",
+      "parent_source_sha256": "0f656778265f053b570ef3c14d0f4bfd7edb38c9147d9bef57a8650c0aa973fb",
+      "reviewed": true
+    },
+    {
+      "id": "phosphorus_spring",
+      "generator": "image_gen",
+      "source_sha256": "8e1cd0be470811c529ca5b929dd6fe48ad3b55a1cffccc0b6a26617dba441a3f",
+      "prompt_file": "revisions/v2/prompts/room_temp_water_spring.txt",
+      "prompt_files": [
+        "revisions/v2/prompts/room_temp_water_spring.txt",
+        "revisions/v2/prompts/room_temp_water_spring-refine3.txt",
+        "revisions/v2/prompts/phosphorus_spring.txt"
+      ],
+      "parent_source": "revisions/v2/generated/room_temp_water_spring.png",
+      "parent_source_sha256": "c1a11e636307554c6195cadf51f30dff3e428fc2126f59f2e45e28c282c485fb",
+      "reviewed": true
+    },
+    {
+      "id": "sucrose_spring",
+      "generator": "image_gen",
+      "source_sha256": "a5fa54e6ed53bde1c5b91971797976897e9d3d7b8727dc35c19e81387f0c331c",
+      "prompt_file": "revisions/v2/prompts/room_temp_water_spring.txt",
+      "prompt_files": [
+        "revisions/v2/prompts/room_temp_water_spring.txt",
+        "revisions/v2/prompts/room_temp_water_spring-refine3.txt",
+        "revisions/v2/prompts/sucrose_spring.txt"
+      ],
+      "parent_source": "revisions/v2/generated/room_temp_water_spring.png",
+      "parent_source_sha256": "c1a11e636307554c6195cadf51f30dff3e428fc2126f59f2e45e28c282c485fb",
+      "reviewed": true
+    },
+    {
+      "id": "super_coolant_spring",
+      "generator": "image_gen",
+      "source_sha256": "c167aa36ad3ca1c99dac027e7f04396bbb98e198886cf8e53cb716dcf8232eb4",
+      "prompt_file": "revisions/v2/prompts/room_temp_water_spring.txt",
+      "prompt_files": [
+        "revisions/v2/prompts/room_temp_water_spring.txt",
+        "revisions/v2/prompts/room_temp_water_spring-refine3.txt",
+        "revisions/v2/prompts/super_coolant_spring.txt"
+      ],
+      "parent_source": "revisions/v2/generated/room_temp_water_spring.png",
+      "parent_source_sha256": "c1a11e636307554c6195cadf51f30dff3e428fc2126f59f2e45e28c282c485fb",
+      "reviewed": true
+    },
+    {
+      "id": "room_temp_water_spring",
+      "generator": "image_gen",
+      "source_sha256": "c1a11e636307554c6195cadf51f30dff3e428fc2126f59f2e45e28c282c485fb",
+      "prompt_file": "revisions/v2/prompts/room_temp_water_spring.txt",
+      "prompt_files": [
+        "revisions/v2/prompts/room_temp_water_spring.txt",
+        "revisions/v2/prompts/room_temp_water_spring-refine3.txt"
+      ],
+      "parent_source": "revisions/v2/generated/room_temp_water_spring-draft1.png",
+      "parent_source_sha256": "32ce99171b1892d20b643e9348c01ee4fcab1db2860e77617146567c7aab31be",
+      "reviewed": true
+    },
+    {
+      "id": "liquid_methane_spring",
+      "generator": "image_gen",
+      "source_sha256": "90ef70a9bd7e8847b2a0ba745a2859156077027fbcaea66b2874696f5d958be2",
+      "prompt_file": "revisions/v2/prompts/room_temp_water_spring.txt",
+      "prompt_files": [
+        "revisions/v2/prompts/room_temp_water_spring.txt",
+        "revisions/v2/prompts/room_temp_water_spring-refine3.txt",
+        "revisions/v2/prompts/liquid_methane_spring.txt"
+      ],
+      "parent_source": "revisions/v2/generated/room_temp_water_spring.png",
+      "parent_source_sha256": "c1a11e636307554c6195cadf51f30dff3e428fc2126f59f2e45e28c282c485fb",
+      "reviewed": true
+    },
+    {
+      "id": "sour_gas_vent",
+      "generator": "image_gen",
+      "source_sha256": "5fd4924ebcdee9f356d08c6625ec199fae6c545683ba1b38f6c59f743dd6c820",
+      "prompt_file": "revisions/v2/prompts/oxygen_vent.txt",
+      "prompt_files": [
+        "revisions/v2/prompts/oxygen_vent.txt",
+        "revisions/v2/prompts/oxygen_vent-refine2.txt",
+        "revisions/v2/prompts/sour_gas_vent.txt"
+      ],
+      "parent_source": "revisions/v2/generated/oxygen_vent.png",
+      "parent_source_sha256": "75d7eca808b4106b92ea226626f31f8d0dee7be280bf1c7afdb39ee86e3359b0",
+      "reviewed": true
+    },
+    {
+      "id": "room_temp_salt_water_spring",
+      "generator": "image_gen",
+      "source_sha256": "7c8e23f65dcffc6bdb815b7aed3930996ad41ff334086cebebd467be6b978fcc",
+      "prompt_file": "revisions/v2/prompts/room_temp_water_spring.txt",
+      "prompt_files": [
+        "revisions/v2/prompts/room_temp_water_spring.txt",
+        "revisions/v2/prompts/room_temp_water_spring-refine3.txt",
+        "revisions/v2/prompts/room_temp_salt_water_spring.txt"
+      ],
+      "parent_source": "revisions/v2/generated/room_temp_water_spring.png",
+      "parent_source_sha256": "c1a11e636307554c6195cadf51f30dff3e428fc2126f59f2e45e28c282c485fb",
+      "reviewed": true
+    },
+    {
+      "id": "room_temp_brine_spring",
+      "generator": "image_gen",
+      "source_sha256": "fb5d1ac482fcbb65cc38eb90f5750506abedf552763172d0c1a9109786baf8c8",
+      "prompt_file": "revisions/v2/prompts/room_temp_water_spring.txt",
+      "prompt_files": [
+        "revisions/v2/prompts/room_temp_water_spring.txt",
+        "revisions/v2/prompts/room_temp_water_spring-refine3.txt",
+        "revisions/v2/prompts/room_temp_brine_spring.txt"
+      ],
+      "parent_source": "revisions/v2/generated/room_temp_water_spring.png",
+      "parent_source_sha256": "c1a11e636307554c6195cadf51f30dff3e428fc2126f59f2e45e28c282c485fb",
+      "reviewed": true
+    },
+    {
+      "id": "hot_ethanol_vent",
+      "generator": "image_gen",
+      "source_sha256": "dbc76e8a6bf05d30c3211d3a132edd84f8d50c809d86601da7083c9b1cf37d13",
+      "prompt_file": "revisions/v2/prompts/oxygen_vent.txt",
+      "prompt_files": [
+        "revisions/v2/prompts/oxygen_vent.txt",
+        "revisions/v2/prompts/oxygen_vent-refine2.txt",
+        "revisions/v2/prompts/hot_ethanol_vent.txt"
+      ],
+      "parent_source": "revisions/v2/generated/oxygen_vent.png",
+      "parent_source_sha256": "75d7eca808b4106b92ea226626f31f8d0dee7be280bf1c7afdb39ee86e3359b0",
+      "reviewed": true
+    },
+    {
+      "id": "oxygen_vent",
+      "generator": "image_gen",
+      "source_sha256": "75d7eca808b4106b92ea226626f31f8d0dee7be280bf1c7afdb39ee86e3359b0",
+      "prompt_file": "revisions/v2/prompts/oxygen_vent.txt",
+      "prompt_files": [
+        "revisions/v2/prompts/oxygen_vent.txt",
+        "revisions/v2/prompts/oxygen_vent-refine2.txt"
+      ],
+      "parent_source": "revisions/v2/generated/oxygen_vent-draft1.png",
+      "parent_source_sha256": "d19f4362588e5fd2fdd31d0e14d776cd2b296681b87c123b136ba275dedba735",
+      "reviewed": true
+    },
+    {
+      "id": "sucrose_volcano",
+      "generator": "image_gen",
+      "source_sha256": "557ab94780aaaa56436e5cbe333c87f38a7251882b202e44a056a016b967c1c8",
+      "prompt_file": "revisions/v2/prompts/molten_steel.txt",
+      "prompt_files": [
+        "revisions/v2/prompts/molten_steel.txt",
+        "revisions/v2/prompts/sucrose_volcano.txt"
+      ],
+      "parent_source": "revisions/v2/generated/molten_steel.png",
+      "parent_source_sha256": "0f656778265f053b570ef3c14d0f4bfd7edb38c9147d9bef57a8650c0aa973fb",
+      "reviewed": true
+    },
+    {
+      "id": "uranium_volcano",
+      "generator": "image_gen",
+      "source_sha256": "0d87159c149e110790dfd03ad0403f9cf151ad026d2262b01fa44c15714312a0",
+      "prompt_file": "revisions/v2/prompts/molten_steel.txt",
+      "prompt_files": [
+        "revisions/v2/prompts/molten_steel.txt",
+        "revisions/v2/prompts/uranium_volcano.txt"
+      ],
+      "parent_source": "revisions/v2/generated/molten_steel.png",
+      "parent_source_sha256": "0f656778265f053b570ef3c14d0f4bfd7edb38c9147d9bef57a8650c0aa973fb",
+      "reviewed": true
+    },
+    {
+      "id": "molten_steel",
+      "generator": "image_gen",
+      "source_sha256": "0f656778265f053b570ef3c14d0f4bfd7edb38c9147d9bef57a8650c0aa973fb",
+      "prompt_file": "revisions/v2/prompts/molten_steel.txt",
+      "reviewed": true
+    },
+    {
+      "id": "molten_glass",
+      "generator": "image_gen",
+      "source_sha256": "5e3d4232cb20166da813464079d037ef26a28347238276ffc1dee0043b86e1d7",
+      "prompt_file": "revisions/v2/prompts/molten_steel.txt",
+      "prompt_files": [
+        "revisions/v2/prompts/molten_steel.txt",
+        "revisions/v2/prompts/molten_glass.txt"
+      ],
+      "parent_source": "revisions/v2/generated/molten_steel.png",
+      "parent_source_sha256": "0f656778265f053b570ef3c14d0f4bfd7edb38c9147d9bef57a8650c0aa973fb",
+      "reviewed": true
+    },
+    {
+      "id": "liquid_coolant",
+      "generator": "image_gen",
+      "source_sha256": "e3460f2fcb311a46e0340d7f82307f9260870ff67fcb586eba4ee5f784448bbc",
+      "prompt_file": "revisions/v2/prompts/room_temp_water_spring.txt",
+      "prompt_files": [
+        "revisions/v2/prompts/room_temp_water_spring.txt",
+        "revisions/v2/prompts/room_temp_water_spring-refine3.txt",
+        "revisions/v2/prompts/liquid_coolant.txt"
+      ],
+      "parent_source": "revisions/v2/generated/room_temp_water_spring.png",
+      "parent_source_sha256": "c1a11e636307554c6195cadf51f30dff3e428fc2126f59f2e45e28c282c485fb",
+      "reviewed": true
+    },
+    {
+      "id": "liquid_ethanol",
+      "generator": "image_gen",
+      "source_sha256": "8246874b2d2a48c97732aa04806f87a00b14f46f56fb83207faeb366732e1f61",
+      "prompt_file": "revisions/v2/prompts/room_temp_water_spring.txt",
+      "prompt_files": [
+        "revisions/v2/prompts/room_temp_water_spring.txt",
+        "revisions/v2/prompts/room_temp_water_spring-refine3.txt",
+        "revisions/v2/prompts/liquid_ethanol.txt"
+      ],
+      "parent_source": "revisions/v2/generated/room_temp_water_spring.png",
+      "parent_source_sha256": "c1a11e636307554c6195cadf51f30dff3e428fc2126f59f2e45e28c282c485fb",
+      "reviewed": true
+    }
+  ]
+}
