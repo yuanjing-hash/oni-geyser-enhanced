@@ -33,10 +33,10 @@ class WorkshopPackageTests(unittest.TestCase):
         self.profile.update(dlc_audit_status="verified-local-data", required_dlc_ids=["EXPANSION1_ID"])
         self.save_profile()
         self.patch_report = {
-            "schema_version": 1, "status": "passed", "version": "1.0.36.6",
+            "schema_version": 1, "status": "passed", "version": "1.0.36.7",
             "source_dll_sha256": WORKSHOP.read_json(self.root / "config/release.json")["source_dll_sha256"],
             "assertions": {"bootstrap_before_config": True, "active_dlc_conflicts_before_write": True,
-                           "source_identity_preserved": True},
+                           "source_identity_preserved": True, "dormancy_schedule_registered": True},
             "files": {name: WORKSHOP.sha256(self.patch / name) for name in WORKSHOP.DLL_NAMES},
         }
         self.save_patch_report()
@@ -80,7 +80,7 @@ class WorkshopPackageTests(unittest.TestCase):
         self.assertFalse((content / "Assembly-CSharp.dll").exists())
         metadata = (content / "mod_info.yaml").read_bytes()
         self.assertFalse(metadata.startswith(b"\xef\xbb\xbf"))
-        self.assertIn(b'version: 1.0.36.6', metadata)
+        self.assertIn(b'version: 1.0.36.7', metadata)
         self.assertIn(b'requiredDlcIds: ["EXPANSION1_ID"]', metadata)
         self.assertNotIn(b"supportedContent", metadata)
         self.assertTrue((content / "docs/licenses/CustomizeGeyser.LICENSE").is_file())
@@ -96,7 +96,7 @@ class WorkshopPackageTests(unittest.TestCase):
         default_path = content / "defaults/CustomizeGeyser.json"
         manifest = WORKSHOP.read_json(content / "defaults/workshop-manifest.json")
         self.assertEqual(manifest["default_config_sha256"], hashlib.sha256(default_path.read_bytes()).hexdigest())
-        self.assertEqual(manifest["package_version"], "1.0.36.6")
+        self.assertEqual(manifest["package_version"], "1.0.36.7")
         final = {row["id"]: row for row in WORKSHOP.read_json(default_path)["Geysers"]}
         baseline = {row["id"]: row for row in self.fixture.baseline["Geysers"]}
         self.assertEqual(set(final), set(baseline))
@@ -109,7 +109,7 @@ class WorkshopPackageTests(unittest.TestCase):
                 self.assertEqual(row["anim"], "oni_original_" + key + "_kanim")
 
     def test_legacy_dlls_without_early_bootstrap_proof_are_rejected(self):
-        for name in self.patch_report["assertions"]:
+        for name in ("bootstrap_before_config", "active_dlc_conflicts_before_write", "source_identity_preserved"):
             with self.subTest(assertion=name):
                 self.patch_report["assertions"][name] = False
                 self.save_patch_report()
@@ -117,6 +117,11 @@ class WorkshopPackageTests(unittest.TestCase):
                 self.patch_report["assertions"][name] = True
         (self.patch / "workshop-patch-validation.json").unlink()
         self.refused("Cannot read")
+
+    def test_unverified_dormancy_schedule_is_rejected(self):
+        self.patch_report["assertions"].pop("dormancy_schedule_registered")
+        self.save_patch_report()
+        self.refused("dormancy scheduling validation")
 
     def test_dll_modified_after_validation_is_rejected(self):
         (self.patch / "CustomizeGeyser.dll").write_bytes(b"MZ wrong assembly")

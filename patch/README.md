@@ -1,6 +1,6 @@
 # Reproducible Customize Geyser patch
 
-## Workshop bootstrap (1.0.36.6)
+## Workshop bootstrap and geyser timing (1.0.36.7)
 
 Workshop builds are separate from the retained manual 1.0.36.5 binaries:
 
@@ -10,12 +10,14 @@ pwsh ./patch/verify-patch.ps1 -PatchRoot ./build/workshop-runtime -CecilPath '<t
 pwsh ./patch/test-workshop.ps1 -GameManaged '<game>/OxygenNotIncluded_Data/Managed' -DefaultConfig '<staging>/content/defaults/CustomizeGeyser.json'
 pwsh ./patch/test-workshop-upstream.ps1 -GameManaged '<game>/OxygenNotIncluded_Data/Managed' -CecilPath '<tools>/Mono.Cecil.dll' -PatchRoot ./build/workshop-runtime -DefaultsDirectory '<staging>/content/defaults'
 pwsh ./patch/test-compatibility.ps1 -GameManaged '<game>/OxygenNotIncluded_Data/Managed' -HelperPath ./build/workshop-runtime/CustomizeGeyserPortable.dll -OutputDirectory ./patch/test-results/workshop-compatibility
+pwsh ./patch/test-geyser-dormancy.ps1 -GameManaged '<game>/OxygenNotIncluded_Data/Managed'
 ```
 
 `-OutputDirectory` must be fresh. `-Workshop` requires it and does not overwrite
 the manual helper/patched DLLs in `patch/`. Its validation report records the two
 DLL hashes and verifies identity, retained label/compatibility hooks and the
-bootstrap-before-config ordering. The Workshop builder checks this report.
+bootstrap-before-config ordering. It also verifies registration of both geyser
+timing hooks. The Workshop builder checks this report.
 
 The original generic `Shared.BaseSettings<T>` is `beforefieldinit`, so its
 singleton can initialize before `FumiKMod.OnLoad` runs. The Workshop patch
@@ -23,7 +25,7 @@ prepends `WorkshopEntry.Ensure(Util.RootFolder())` directly to its static
 constructor before the original `TryLoad`. The helper locates the physical
 mod content directory, checks current-DLC enabled duplicates, and reads bundled
 `defaults/CustomizeGeyser.json` plus `defaults/workshop-manifest.json`. These
-inputs must have schema 1, package version 1.0.36.6, the exact default-file
+inputs must have schema 1, package version 1.0.36.7, the exact default-file
 SHA-256 and explicit per-ID historical animation names. No game DLL is packaged.
 
 Missing configuration receives the exact built 51-type defaults. Existing valid
@@ -56,6 +58,15 @@ the .NET Framework test host. This checks configuration integration, not a
 running game or a real Steam subscription.
 
 The patch keeps CustomizeGeyser's assembly and component identities so existing saves can still resolve their components. It modifies Chinese target labels, saved-selection normalization and immediate target-button refresh, then adds an optional disposed-UI guard for Mod Manager's delayed sorting callback.
+
+The geyser timing repair keeps the native scheduler handle for each dormant or
+idle wait. If a modifier changes the relevant durations, the patch cancels that
+wait and recalculates the deadline from the game's phase functions. A restored or
+retimed dormant geyser already in its active season resumes through idle.
+Normal dormant boundaries retain the original pre-eruption transition, and
+the eruption and recovery phases keep their existing transitions. The focused
+offline fixture uses the real Harmony library and models save restoration,
+changed deadlines, reentrant state entry and state cleanup.
 
 ## Build inputs
 

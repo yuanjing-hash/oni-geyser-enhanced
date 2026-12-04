@@ -116,7 +116,7 @@ package. Historical exact-package installer tests remain attributed to 1.0.36.4
 and earlier, and are not presented as new host installation results.
 
 
-## Independent Workshop upload candidate (1.0.36.6)
+## Independent Workshop build (1.0.36.7)
 
 The manual profile `config/release.json` and canonical gameplay config remain
 unchanged. Workshop metadata lives in `config/workshop-release.json`;
@@ -126,14 +126,15 @@ build 766087 and API 2. It does not use deprecated `supportedContent`.
 Build the Workshop patch to a fresh isolated directory, never over the manual DLLs:
 
 ```powershell
-pwsh ./patch/build-patch.ps1 -GameManaged 'D:\Games\OxygenNotIncluded\OxygenNotIncluded_Data\Managed' -CecilPath 'D:\BuildTools\Mono.Cecil.dll' -Workshop -OutputDirectory ./build/workshop-runtime-1.0.36.6
+pwsh ./patch/build-patch.ps1 -GameManaged 'D:\Games\OxygenNotIncluded\OxygenNotIncluded_Data\Managed' -CecilPath 'D:\BuildTools\Mono.Cecil.dll' -Workshop -OutputDirectory ./build/workshop-runtime-1.0.36.7
 python -m unittest discover -s docs/tests -p 'test_*.py' -v
-python ./build_workshop.py --patch-root ./build/workshop-runtime-1.0.36.6 --output ./build/workshop-1.0.36.6-review
+python ./build_workshop.py --patch-root ./build/workshop-runtime-1.0.36.7 --output ./build/workshop-1.0.36.7-review
 ```
 
 The patch directory must include `workshop-patch-validation.json` proving the
 configuration bootstrap runs before the original read, conflict checks run before
-writes, and the serialized identity is retained. Its exact two DLL hashes and
+writes, the serialized identity is retained, and the dormancy scheduling patch is
+registered. Its exact two DLL hashes and
 pinned upstream source hash must match. Follow the runtime patch README for its
 behavior tests and IL verification commands.
 
@@ -154,9 +155,8 @@ refuses existing output, pending DLC audits, old/manual DLLs, stale DLL hashes,
 incomplete art and missing previews before staging. Build success does not mean
 an actual Steam subscription or game run has been accepted.
 
-Main copies the reviewed directory to
-`dist/模型修改增强版-1.0.36.6-创意工坊上传/` after final review; the Uploader chooses its
-`content` subdirectory and the sibling `preview.jpg`. Do not upload the parent
+The Uploader uses the reviewed build's `content` subdirectory and the sibling
+`preview.jpg`. Do not upload the parent
 folder, scripts or old migration archives. Neither builder installs or uploads.
 
 After separate authorization, the exact 93-file content was installed locally on

@@ -33,18 +33,32 @@ try {
     if (!$onAll.IsVirtual -or $onAll.IsNewSlot -or !($onAll.Body.Instructions | Where-Object { $_.Operand.FullName -eq 'System.Void CustomizeGeyserPortable.ModManagerCompatibility::Install(HarmonyLib.Harmony)' })) {
         throw 'The optional Mod Manager compatibility override was lost.'
     }
+    $timingCall = @($onAll.Body.Instructions | Where-Object { $_.Operand.FullName -eq 'System.Void CustomizeGeyserPortable.GeyserDormancySchedule::Install(HarmonyLib.Harmony)' })
+    if ($timingCall.Count -ne 1 -or $timingCall[0].Previous.OpCode.Code -ne [Mono.Cecil.Cil.Code]::Ldarg_1) {
+        throw 'The geyser timing repair must register once with the game Harmony instance.'
+    }
+    $timingType = $helper.MainModule.Types | Where-Object FullName -eq 'CustomizeGeyserPortable.GeyserDormancySchedule'
+    $timingInstall = $timingType.Methods | Where-Object Name -eq 'Install'
+    $registrations = @($timingInstall.Body.Instructions | Where-Object { $_.Operand.DeclaringType.FullName -eq 'HarmonyLib.Harmony' -and $_.Operand.Name -eq 'Patch' })
+    $targets = @($timingInstall.Body.Instructions | Where-Object OpCode -EQ ([Mono.Cecil.Cil.OpCodes]::Ldtoken) | ForEach-Object { $_.Operand.FullName })
+    $hooks = @($timingInstall.Body.Instructions | Where-Object OpCode -EQ ([Mono.Cecil.Cil.OpCodes]::Ldstr) | ForEach-Object { $_.Operand })
+    if ($registrations.Count -ne 2 -or $targets -notcontains 'Geyser' -or $targets -notcontains 'Geyser/States' -or
+        $hooks -notcontains 'InitializeStates' -or $hooks -notcontains 'UpdateModifier' -or
+        $hooks -notcontains 'ReplaceWaitingTransitions' -or $hooks -notcontains 'AfterUpdateModifier') {
+        throw 'The geyser state-entry and modifier-change hooks are incomplete.'
+    }
     $files = [ordered]@{}
     foreach ($name in @('CustomizeGeyser.dll','CustomizeGeyserPortable.dll')) {
         $files[$name] = (Get-FileHash -LiteralPath (Join-Path $PatchRoot $name) -Algorithm SHA256).Hash.ToLowerInvariant()
     }
     $report = [ordered]@{
-        schema_version = 1; status = 'passed'; version = '1.0.36.6'
+        schema_version = 1; status = 'passed'; version = '1.0.36.7'
         source_dll_sha256 = '6e8f5b81a9878668fecc86883b17bbd6502c456b07cebe3e5e3a419116c4e5bb'
         files = $files
-        assertions = [ordered]@{ bootstrap_before_config = $true; active_dlc_conflicts_before_write = $true; source_identity_preserved = $true; previous_patches_preserved = $true }
+        assertions = [ordered]@{ bootstrap_before_config = $true; active_dlc_conflicts_before_write = $true; source_identity_preserved = $true; previous_patches_preserved = $true; dormancy_schedule_registered = $true }
     }
     $report | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $PatchRoot 'workshop-patch-validation.json') -Encoding UTF8
-    'PASS Workshop bootstrap precedes singleton read; current-DLC conflicts precede config writes; saved identity and existing patches preserved.'
+    'PASS Workshop bootstrap precedes singleton read; current-DLC conflicts precede config writes; geyser timing hooks registered; saved identity and existing patches preserved.'
 } finally {
     $original.Dispose()
     $helper.Dispose()

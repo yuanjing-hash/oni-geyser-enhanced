@@ -31,7 +31,7 @@ $compileReferences = @("/reference:$(Join-Path $GameManaged '0Harmony.dll')", "/
 $compileSources = @((Join-Path $PSScriptRoot 'MorphLabels.cs'), (Join-Path $PSScriptRoot 'ModManagerCompatibility.cs'))
 if ($Workshop) {
     $compileReferences += @("/reference:$(Join-Path $GameManaged 'Assembly-CSharp.dll')", "/reference:$(Join-Path $GameManaged 'Assembly-CSharp-firstpass.dll')", "/reference:$(Join-Path $GameManaged 'Newtonsoft.Json.dll')")
-    $compileSources += @((Join-Path $PSScriptRoot 'WorkshopBootstrap.cs'), (Join-Path $PSScriptRoot 'WorkshopEntry.cs'))
+    $compileSources += @((Join-Path $PSScriptRoot 'WorkshopBootstrap.cs'), (Join-Path $PSScriptRoot 'WorkshopEntry.cs'), (Join-Path $PSScriptRoot 'GeyserDormancySchedule.cs'))
 }
 if (Test-Path -LiteralPath (Join-Path $GameManaged 'netstandard.dll')) {
     $compileReferences += "/reference:$(Join-Path $GameManaged 'netstandard.dll')"
@@ -139,6 +139,12 @@ $il.Emit($op::Ldarg_2)
 $il.Emit($op::Call, $module.ImportReference($baseHook))
 $il.Emit($op::Ldarg_1)
 $il.Emit($op::Call, $install)
+if ($Workshop) {
+    $timing = $helper.MainModule.Types | Where-Object FullName -eq 'CustomizeGeyserPortable.GeyserDormancySchedule'
+    $installTiming = $module.ImportReference(($timing.Methods | Where-Object Name -eq 'Install'))
+    $il.Emit($op::Ldarg_1)
+    $il.Emit($op::Call, $installTiming)
+}
 $il.Emit($op::Ret)
 
 if ($Workshop) {

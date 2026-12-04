@@ -103,10 +103,10 @@ def preview_size(path: Path):
 def workshop_profile(root: Path):
     profile = read_json(root / "config/workshop-release.json")
     if (profile.get("schema_version") != 1 or profile.get("bootstrap_schema_version") != 1 or
-            profile.get("version") != "1.0.36.6" or profile.get("static_id") != "CustomizeGeyser" or
+            profile.get("version") != "1.0.36.7" or profile.get("static_id") != "CustomizeGeyser" or
             profile.get("title") != "模型修改增强版" or profile.get("api_version") != 2 or
             profile.get("minimum_supported_build") != 766087):
-        raise BuildError("Workshop profile differs from the reviewed 1.0.36.6 identity contract")
+        raise BuildError("Workshop profile differs from the reviewed 1.0.36.7 identity contract")
     for field in ("required_dlc_ids", "forbidden_dlc_ids"):
         ids = profile.get(field)
         if (not isinstance(ids, list) or not all(isinstance(x, str) and DLC_ID.fullmatch(x) for x in ids)
@@ -131,6 +131,8 @@ def verify_patch(patch_root: Path, baseline_hash: str, version: str):
             not all(report.get("assertions", {}).get(name) is True for name in
                     ("bootstrap_before_config", "active_dlc_conflicts_before_write", "source_identity_preserved"))):
         raise BuildError("Workshop patch has not passed the required early-bootstrap validation")
+    if report.get("assertions", {}).get("dormancy_schedule_registered") is not True:
+        raise BuildError("Workshop patch has not passed the required dormancy scheduling validation")
     if set(report.get("files", {})) != set(DLL_NAMES):
         raise BuildError("Workshop patch report must contain exactly the two runtime assemblies")
     for name in DLL_NAMES:

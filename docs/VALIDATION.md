@@ -141,3 +141,18 @@ The game's startup bootstrap was not executed during installation. The local
 folder/static identity and active DLC mode are preserved, so no second local
 copy was created. The game was neither started nor stopped; actual gameplay and
 Workshop subscription acceptance remain separate pending checks.
+
+## 1.0.36.7 geotuner scheduling repair
+
+The SK24 reproduction uses an aluminum volcano saved in dormancy after two
+`+10%` custom tuners changed its active and dormant windows. The runtime patch
+owns the game's dormant and idle transition handles. After the effective timing
+changes, it replaces the relevant pending transition. An overdue dormant
+geyser returns through idle and the game's normal eruption states.
+
+Build 766087 compilation and hook inspection, the real-Harmony scheduling
+fixture and the 35 Python tests pass. The fixture exercises restoration,
+rescheduling, stale callbacks, the normal eruption sequence, state reentry and
+cleanup. The 93-file package retains the 1.0.36.6 default configuration and art
+bytes. Read-only save analysis and isolated fixtures cover the known trigger.
+Loading and observing the affected colony in the game remains pending.
