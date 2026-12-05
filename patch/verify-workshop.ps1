@@ -51,8 +51,11 @@ try {
     foreach ($name in @('CustomizeGeyser.dll','CustomizeGeyserPortable.dll')) {
         $files[$name] = (Get-FileHash -LiteralPath (Join-Path $PatchRoot $name) -Algorithm SHA256).Hash.ToLowerInvariant()
     }
+    $bootstrap = $helper.MainModule.Types | Where-Object FullName -eq 'CustomizeGeyserPortable.WorkshopBootstrap'
+    $version = ($bootstrap.Fields | Where-Object Name -eq 'PackageVersion').Constant
+    if (!$version) { throw 'The compiled Workshop bootstrap has no package version.' }
     $report = [ordered]@{
-        schema_version = 1; status = 'passed'; version = '1.0.36.7'
+        schema_version = 1; status = 'passed'; version = $version
         source_dll_sha256 = '6e8f5b81a9878668fecc86883b17bbd6502c456b07cebe3e5e3a419116c4e5bb'
         files = $files
         assertions = [ordered]@{ bootstrap_before_config = $true; active_dlc_conflicts_before_write = $true; source_identity_preserved = $true; previous_patches_preserved = $true; dormancy_schedule_registered = $true }

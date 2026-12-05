@@ -1,6 +1,6 @@
 # Reproducible Customize Geyser patch
 
-## Workshop bootstrap and geyser timing (1.0.36.7)
+## Workshop bootstrap and geyser timing (1.0.36.8)
 
 Workshop builds are separate from the retained manual 1.0.36.5 binaries:
 
@@ -25,7 +25,7 @@ prepends `WorkshopEntry.Ensure(Util.RootFolder())` directly to its static
 constructor before the original `TryLoad`. The helper locates the physical
 mod content directory, checks current-DLC enabled duplicates, and reads bundled
 `defaults/CustomizeGeyser.json` plus `defaults/workshop-manifest.json`. These
-inputs must have schema 1, package version 1.0.36.7, the exact default-file
+inputs must have schema 1, the package version compiled into the helper, the exact default-file
 SHA-256 and explicit per-ID historical animation names. No game DLL is packaged.
 
 Missing configuration receives the exact built 51-type defaults. Existing valid

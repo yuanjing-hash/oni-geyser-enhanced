@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "version": "1.0.36.7",
-  "title": "模型修改增强版",
+  "version": "1.0.36.8",
+  "title": "自定义间歇泉 - 模型修改增强版",
   "description": "51 种泉、中文类型切换、25 套独立动画与首次订阅配置初始化。",
   "static_id": "CustomizeGeyser",
   "minimum_supported_build": 766087,
@@ -11,6 +11,6 @@
   ],
   "forbidden_dlc_ids": [],
   "dlc_audit_status": "verified-local-data",
-  "runtime_acceptance": "pending: geotuner scheduling fix requires live verification against an affected save",
+  "runtime_acceptance": "pending: in-game and Steam subscription verification for the updated display name",
   "bootstrap_schema_version": 1
 }

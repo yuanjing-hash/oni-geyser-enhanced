@@ -103,10 +103,10 @@ def preview_size(path: Path):
 def workshop_profile(root: Path):
     profile = read_json(root / "config/workshop-release.json")
     if (profile.get("schema_version") != 1 or profile.get("bootstrap_schema_version") != 1 or
-            profile.get("version") != "1.0.36.7" or profile.get("static_id") != "CustomizeGeyser" or
-            profile.get("title") != "模型修改增强版" or profile.get("api_version") != 2 or
+            profile.get("version") != "1.0.36.8" or profile.get("static_id") != "CustomizeGeyser" or
+            profile.get("title") != "自定义间歇泉 - 模型修改增强版" or profile.get("api_version") != 2 or
             profile.get("minimum_supported_build") != 766087):
-        raise BuildError("Workshop profile differs from the reviewed 1.0.36.7 identity contract")
+        raise BuildError("Workshop profile differs from the reviewed 1.0.36.8 identity contract")
     for field in ("required_dlc_ids", "forbidden_dlc_ids"):
         ids = profile.get(field)
         if (not isinstance(ids, list) or not all(isinstance(x, str) and DLC_ID.fullmatch(x) for x in ids)

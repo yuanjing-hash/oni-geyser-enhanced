@@ -116,7 +116,7 @@ package. Historical exact-package installer tests remain attributed to 1.0.36.4
 and earlier, and are not presented as new host installation results.
 
 
-## Independent Workshop build (1.0.36.7)
+## Independent Workshop build (1.0.36.8)
 
 The manual profile `config/release.json` and canonical gameplay config remain
 unchanged. Workshop metadata lives in `config/workshop-release.json`;
@@ -126,9 +126,9 @@ build 766087 and API 2. It does not use deprecated `supportedContent`.
 Build the Workshop patch to a fresh isolated directory, never over the manual DLLs:
 
 ```powershell
-pwsh ./patch/build-patch.ps1 -GameManaged 'D:\Games\OxygenNotIncluded\OxygenNotIncluded_Data\Managed' -CecilPath 'D:\BuildTools\Mono.Cecil.dll' -Workshop -OutputDirectory ./build/workshop-runtime-1.0.36.7
+pwsh ./patch/build-patch.ps1 -GameManaged 'D:\Games\OxygenNotIncluded\OxygenNotIncluded_Data\Managed' -CecilPath 'D:\BuildTools\Mono.Cecil.dll' -Workshop -OutputDirectory ./build/workshop-runtime-1.0.36.8
 python -m unittest discover -s docs/tests -p 'test_*.py' -v
-python ./build_workshop.py --patch-root ./build/workshop-runtime-1.0.36.7 --output ./build/workshop-1.0.36.7-review
+python ./build_workshop.py --patch-root ./build/workshop-runtime-1.0.36.8 --output ./build/workshop-1.0.36.8-review
 ```
 
 The patch directory must include `workshop-patch-validation.json` proving the

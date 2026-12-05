@@ -13,7 +13,7 @@ namespace CustomizeGeyserPortable
     // No game state or upstream settings types: this runs before their singleton is read.
     public static class WorkshopBootstrap
     {
-        public const string PackageVersion = "1.0.36.7";
+        public const string PackageVersion = "1.0.36.8";
         private const int SettingsVersion = 13;
         private static readonly UTF8Encoding Utf8 = new UTF8Encoding(false, true);
 
