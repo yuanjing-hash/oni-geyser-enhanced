@@ -1,0 +1,99 @@
+{
+  "id": "pincha_pepper_geyser",
+  "source": "generated/pincha_pepper_geyser.png",
+  "source_sha256": "8ac5c793056734a23e00a66a7a84df62ee03d430315dddd1076257f18fcd3b0b",
+  "authoring_sha256": "9c6428feea130f8ddea99d671450c401cbd663ae0588c22f02b529b7e0afb2e4",
+  "spec_sha256": "70e94730c39c96ae8eb5ce785326fc1cf55d5e8e72bceb56b0f2c7a97cd4d2d1",
+  "authoring": "independent original motion; transparent sprite extraction only",
+  "sheet_size": [
+    1254,
+    1254
+  ],
+  "separators": [
+    {
+      "kind": "faint-alpha-seam",
+      "coordinate": 844
+    },
+    683,
+    888
+  ],
+  "parts": {
+    "body": {
+      "crop": [
+        0,
+        21,
+        844,
+        1254
+      ],
+      "size": [
+        844,
+        1233
+      ],
+      "content_bbox": [
+        20,
+        401,
+        841,
+        872
+      ],
+      "sha256": "59c52ce23bafe90ab50a8be464bb4b32134c8fd50abc415748d161ab96a5d11a"
+    },
+    "plume": {
+      "crop": [
+        845,
+        41,
+        1238,
+        660
+      ],
+      "size": [
+        393,
+        619
+      ],
+      "content_bbox": [
+        72,
+        32,
+        317,
+        616
+      ],
+      "sha256": "6d614960ff093f4af197cdc8b6908801b9f2096e4338f6431e3b60d781358d81"
+    },
+    "particle": {
+      "crop": [
+        861,
+        706,
+        1224,
+        885
+      ],
+      "size": [
+        363,
+        179
+      ],
+      "content_bbox": [
+        79,
+        7,
+        184,
+        118
+      ],
+      "sha256": "e357b2b96bd6851c09fc4bfb8763625536761c5e4e17004cfe3d3de31cf4110e"
+    },
+    "marker": {
+      "crop": [
+        844,
+        892,
+        1206,
+        1219
+      ],
+      "size": [
+        362,
+        327
+      ],
+      "content_bbox": [
+        3,
+        2,
+        328,
+        261
+      ],
+      "sha256": "765701f4db292cc0841bd6a1502c41d7db7e0f50ada92dab53b1c823a7de11d6"
+    }
+  },
+  "visible_alpha_preserved": true
+}

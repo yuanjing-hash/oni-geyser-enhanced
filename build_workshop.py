@@ -12,6 +12,7 @@ import json
 from pathlib import Path
 import re
 import shutil
+import zipfile
 import struct
 import zlib
 
@@ -103,10 +104,10 @@ def preview_size(path: Path):
 def workshop_profile(root: Path):
     profile = read_json(root / "config/workshop-release.json")
     if (profile.get("schema_version") != 1 or profile.get("bootstrap_schema_version") != 1 or
-            profile.get("version") != "1.0.36.8" or profile.get("static_id") != "CustomizeGeyser" or
+            profile.get("version") not in ("1.0.36.8", "1.0.36.9") or profile.get("static_id") != "CustomizeGeyser" or
             profile.get("title") != "自定义间歇泉 - 模型修改增强版" or profile.get("api_version") != 2 or
             profile.get("minimum_supported_build") != 766087):
-        raise BuildError("Workshop profile differs from the reviewed 1.0.36.8 identity contract")
+        raise BuildError("Workshop profile differs from the reviewed Customize Geyser identity contract")
     for field in ("required_dlc_ids", "forbidden_dlc_ids"):
         ids = profile.get(field)
         if (not isinstance(ids, list) or not all(isinstance(x, str) and DLC_ID.fullmatch(x) for x in ids)
@@ -133,6 +134,8 @@ def verify_patch(patch_root: Path, baseline_hash: str, version: str):
         raise BuildError("Workshop patch has not passed the required early-bootstrap validation")
     if report.get("assertions", {}).get("dormancy_schedule_registered") is not True:
         raise BuildError("Workshop patch has not passed the required dormancy scheduling validation")
+    if version == "1.0.36.9" and report.get("assertions", {}).get("expanded_runtime_registered") is not True:
+        raise BuildError("Workshop patch has not passed the expanded runtime validation")
     if set(report.get("files", {})) != set(DLL_NAMES):
         raise BuildError("Workshop patch report must contain exactly the two runtime assemblies")
     for name in DLL_NAMES:
@@ -150,7 +153,8 @@ def build(root: Path, art_root: Path, patch_root: Path, output: Path, preview: P
     if output.exists():
         raise BuildError(f"Output already exists; choose a fresh Workshop directory: {output}")
     profile = workshop_profile(root)
-    sources = load_sources(root, art_root, patch_root)
+    expanded = profile["version"] == "1.0.36.9"
+    sources = load_sources(root, art_root, patch_root, expanded=expanded)
     patch_report = verify_patch(patch_root, sources["release"]["source_dll_sha256"], profile["version"])
     size = preview_size(preview)
     for name in (*PAGE_FILES, *RUNTIME_DOCS):
@@ -194,8 +198,9 @@ def build(root: Path, art_root: Path, patch_root: Path, output: Path, preview: P
     if set(content) & set(copies):
         raise BuildError("Generated and copied Workshop paths collide")
     expected = set(content) | set(copies)
-    if len(expected) != 93:
-        raise BuildError("Workshop runtime differs from the reviewed 93-file allowlist")
+    expected_count = 111 if expanded else 93
+    if len(expected) != expected_count:
+        raise BuildError(f"Workshop runtime differs from the reviewed {expected_count}-file allowlist")
     for relative, path in copies.items():
         target = output / "content" / relative
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -219,8 +224,8 @@ def build(root: Path, art_root: Path, patch_root: Path, output: Path, preview: P
             shutil.copy2(root / "workshop" / name, output / name)
     shutil.copy2(preview, output / preview_name)
     report = dict(schema_version=1, version=profile["version"], title=profile["title"],
-                  content_directory="content", content_files=len(expected), unique_types=51,
-                  original_animation_sets=25, native_animation_references=26,
+                  content_directory="content", content_files=len(expected), unique_types=len(config["Geysers"]),
+                  original_animation_sets=len(sources["sets"]), native_animation_references=26,
                   required_dlc_ids=profile["required_dlc_ids"], forbidden_dlc_ids=profile["forbidden_dlc_ids"],
                   acceptance=profile["runtime_acceptance"], installed=False, uploaded=False,
                   preview_file=preview_name, preview_dimensions=list(size), default_config_sha256=bootstrap["default_config_sha256"],
@@ -237,15 +242,50 @@ def build(root: Path, art_root: Path, patch_root: Path, output: Path, preview: P
     return report
 
 
+def copy_install_archive(stage: Path, output: Path, report: dict) -> None:
+    output = output.resolve()
+    if output.exists():
+        raise BuildError(f"Copy-install archive already exists: {output}")
+    payload = {}
+    for relative, expected_hash in report["files"].items():
+        if not relative.startswith("content/"):
+            continue
+        path = require_file(stage / relative)
+        data = path.read_bytes()
+        if hashlib.sha256(data).hexdigest() != expected_hash:
+            raise BuildError(f"Workshop runtime changed before local export: {relative}")
+        payload["mods/local/CustomizeGeyserComplete/" + relative[len("content/"):]] = data
+    if len(payload) != report["content_files"]:
+        raise BuildError("Incomplete copy-install runtime")
+    payload["使用说明.txt"] = require_file(ROOT / "package/新版复制安装.txt").read_bytes()
+    payload["泉和储石说明.md"] = require_file(ROOT / "docs/OIL-FOOD.md").read_bytes()
+    catalog = require_file(ROOT / "docs/GEYSERS.md").read_text(encoding="utf-8")
+    payload["全部泉类型表.md"] = catalog.replace("(OIL-FOOD.md)", "(泉和储石说明.md)").encode("utf-8")
+    payload["SHA256SUMS.txt"] = "".join(
+        f"{hashlib.sha256(data).hexdigest()}  {name}\n" for name, data in sorted(payload.items())
+    ).encode("utf-8")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(output, "x", compression=zipfile.ZIP_DEFLATED) as archive:
+        for name, data in sorted(payload.items()):
+            archive.writestr(name, data)
+    with zipfile.ZipFile(output) as archive:
+        if set(archive.namelist()) != payload.keys() or any(archive.read(name) != data for name, data in payload.items()):
+            raise BuildError("Copy-install archive round-trip verification failed")
+    output.with_suffix(output.suffix + ".sha256").write_text(f"{sha256(output)}  {output.name}\n", encoding="utf-8")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--patch-root", type=Path, required=True)
     parser.add_argument("--art-root", type=Path, default=ROOT / "original-art")
     parser.add_argument("--preview", type=Path, default=ROOT / "workshop/preview.jpg")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--local-zip", type=Path, help="Export the verified runtime as a copy-install ZIP.")
     args = parser.parse_args()
     try:
         report = build(ROOT, args.art_root, args.patch_root, args.output, args.preview)
+        if args.local_zip:
+            copy_install_archive(args.output, args.local_zip, report)
     except (BuildError, KeyError, OSError) as error:
         parser.exit(1, f"Workshop build refused: {error}\n")
     print(f'Staged {report["title"]} {report["version"]}: {report["content_files"]} runtime files. Not installed or uploaded.')

@@ -126,9 +126,11 @@ def visual_marker(spec: dict) -> dict:
 def manifest(path: Path | None = None) -> dict:
     result = json.loads((path or ROOT / "manifest.json").read_text(encoding="utf-8"))
     sets = result["sets"]
-    if result["schema_version"] != 1 or len(sets) != 25 or len({x["id"] for x in sets}) != 25:
-        raise ValueError("Expected the reviewed 25-type manifest")
-    if len({x["asset_name"] for x in sets}) != 25:
+    expected_count = result["authoring_contract"].get("original_animation_count", 25)
+    if (result["schema_version"] != 1 or type(expected_count) is not int or expected_count <= 0 or
+            len(sets) != expected_count or len({x["id"] for x in sets}) != expected_count):
+        raise ValueError(f"Expected the reviewed {expected_count}-type manifest")
+    if len({x["asset_name"] for x in sets}) != expected_count:
         raise ValueError("Duplicate output animation names")
     for spec in sets:
         visual_body(spec)
@@ -634,12 +636,12 @@ def validation_report(specs: list[dict], require_complete=False) -> dict:
             records.append(validate_set(spec))
         except (ValueError,FileNotFoundError,KeyError) as error:
             errors.append({"id":spec["id"],"error":str(error)})
-    complete = len(records)==25 and not errors and all(x["provenance_verified"] for x in records)
+    complete = len(records) == len(specs) and not errors and all(x["provenance_verified"] for x in records)
     report={"schema_version":1,"status":"passed" if complete else "incomplete","diagnostic":False,
             "toolchain":"kanimal-SE 1.3.31; independent parser; normalized frame bounds", "sets":records,"errors":errors}
     dump_json(artifact_path("build/validation.json"),report)
     if require_complete and not complete:
-        raise ValueError(f"Original animation validation incomplete: {len(records)}/25, {len(errors)} errors, "
+        raise ValueError(f"Original animation validation incomplete: {len(records)}/{len(specs)}, {len(errors)} errors, "
                          f"{sum(x['provenance_verified'] for x in records)} reviewed sources")
     return report
 
@@ -693,7 +695,7 @@ def main():
     if not args.no_preview:
         overview(specs)
     report=validation_report(specs,args.require_complete)
-    print(f"Validation {report['status']}: {len(report['sets'])}/25 compiled sets")
+    print(f"Validation {report['status']}: {len(report['sets'])}/{len(specs)} compiled sets")
 
 
 if __name__ == "__main__":

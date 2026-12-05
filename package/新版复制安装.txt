@@ -1,0 +1,10 @@
+自定义间歇泉 - 模型修改增强版 1.0.36.9
+
+1. 退出《缺氧》。备份自己的存档和文档/Klei/OxygenNotIncluded/mods/CustomizeGeyser.json。
+2. 如果已有 mods/local/CustomizeGeyserComplete，把旧模组文件夹移到游戏文档目录外留作备份。
+3. 把解压出的 mods 文件夹复制到实际的「文档/Klei/OxygenNotIncluded」，合并目录。
+4. 开游戏，在模组列表停用同名工坊版、原 Customize Geyser 和 More Geysers。启用新版的本地条目后按游戏提示重启。
+
+此版面向游戏构建 766087 的眼冒金星模式。潮汐泉还需要启用海洋行星包。
+已有配置由模组备份并补齐新增定义。原有玩家倍率和随机权重沿用原值。
+两种新增地图生成开关默认关闭。食材泉和储石可手动切换。详细用法见「泉和储石说明.md」，各泉的产物和温度见「全部泉类型表.md」。

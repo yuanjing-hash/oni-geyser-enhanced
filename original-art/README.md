@@ -1,6 +1,6 @@
 # Original geyser animation authoring
 
-This directory owns the original art and animation pipeline for 25 geyser types.
+This directory owns the original art and animation pipeline for 31 geyser types.
 The other 26 configured types reference the installed game's native resources.
 `manifest.json` is the canonical ID-to-animation-key map. Save-facing prefab IDs,
 elements, footprints and balance settings are not changed by this pipeline.
@@ -50,6 +50,10 @@ The art and motion are newly authored. No MoreGeysers texture pieces, recolors,
 traces or timelines are inputs to the build. Diagnostic geometry is used only in
 isolated tests under ignored `tools/`, never in runtime assets.
 
+The refined petroleum reservoir reuses the original amber seep sheet drawn while
+designing the oil family. Its source prompt retains the material wording from
+generation. The manifest uses the final petroleum type and animation identifiers.
+
 ## Tool setup
 
 Tested on Windows with Python 3.13. The pinned converter is kanimal-SE 1.3.31
@@ -69,7 +73,7 @@ Converter archive SHA-256:
 Run from the repository root:
 
 ```powershell
-# Complete production build; all 25 reviewed sheets must exist.
+# Complete production build; all reviewed sheets in the canonical manifest must exist.
 python .\original-art\build_animations.py build --require-complete
 
 # During authoring, compile the available sheets or a particular family sample.

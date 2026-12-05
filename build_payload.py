@@ -24,6 +24,9 @@ UPSTREAM_FILES = (
 DLL_NAMES = ("CustomizeGeyser.dll", "CustomizeGeyserPortable.dll")
 AUTHORING_FILES = ("build_animations.py", "kanim.py")
 SAFE_NAME = re.compile(r"^[a-z][a-z0-9_]*$")
+FOOD_TYPES = frozenset({"sleet_wheat_geyser", "pincha_pepper_geyser", "mushroom_geyser"})
+EXPERIMENTAL_TYPES = frozenset({"petroleum_reservoir_vent", "liquid_hydrogen_spring", "liquid_oxygen_spring"})
+EXPANSION_TYPES = FOOD_TYPES | EXPERIMENTAL_TYPES
 
 
 class BuildError(ValueError):
@@ -89,7 +92,22 @@ def unique_rows(rows, key, label):
     return indexed
 
 
-def load_sources(root, art_root, patch_root):
+def load_expansion(path):
+    expansion = read_json(path)
+    if expansion.get("schema_version") != 1:
+        raise BuildError("Unsupported expansion geyser catalog schema")
+    entries = unique_rows(expansion["Geysers"], "id", "expanded geyser")
+    weights = expansion["RNGTable"]
+    if not isinstance(weights, dict) or entries.keys() != EXPANSION_TYPES or weights.keys() != EXPANSION_TYPES:
+        raise BuildError("The expanded catalog and spawn weights must cover the six new IDs")
+    if (any(type(weight) is not int or weight < 0 for weight in weights.values()) or
+            any(weights[key] != 1 for key in FOOD_TYPES) or any(weights[key] != 0 for key in EXPERIMENTAL_TYPES) or
+            any(row.get("IsGeneric") is not True for row in entries.values())):
+        raise BuildError("Expanded geyser weights or native registration differ from the opt-in catalog")
+    return entries, weights
+
+
+def load_sources(root, art_root, patch_root, *, expanded=False):
     config = read_json(root / "config/CustomizeGeyser.json")
     release = read_json(root / "config/release.json")
     geysers = unique_rows(config["Geysers"], "id", "geyser")
@@ -101,12 +119,28 @@ def load_sources(root, art_root, patch_root):
     if len(originals) != 25:
         raise BuildError("Coverage must require 25 original sets and retain 26 native references")
 
+    extension_path = root / "config/expansion-geysers.json"
+    extra_ids = set()
+    if expanded or extension_path.is_file():
+        additions, weights = load_expansion(extension_path)
+        extra_ids = set(additions)
+        if geysers.keys() & extra_ids:
+            raise BuildError("Expanded IDs collide with the save-compatible catalog")
+        if expanded:
+            config["Geysers"].extend(additions.values())
+            config["RNGTable"].update(weights)
+            config.update(GenerateFoodGeysers=False, GenerateResourceReservoirs=False)
+            geysers.update(additions)
+            originals.update(extra_ids)
+
     manifest = read_json(art_root / "manifest.json")
     if manifest.get("schema_version") != 1:
         raise BuildError("Unsupported original-art manifest schema")
     sets = unique_rows(manifest["sets"], "id", "original-art")
-    if sets.keys() != originals:
-        raise BuildError("Original-art manifest must cover exactly the required 25 IDs")
+    # Historical manual bundles only select the original 25 sets, even after
+    # the current authoring manifest is promoted to the expanded release.
+    if sets.keys() != originals and (expanded or sets.keys() != originals | extra_ids):
+        raise BuildError(f"Original-art manifest must cover exactly the required {len(originals)} IDs")
     unique_rows(manifest["sets"], "asset_name", "asset")
     validation = read_json(art_root / "build/validation.json")
     if validation.get("schema_version") != 1 or validation.get("status") != "passed":
@@ -114,8 +148,9 @@ def load_sources(root, art_root, patch_root):
     if validation.get("diagnostic") is not False:
         raise BuildError("Diagnostic placeholder art cannot be released")
     validated = unique_rows(validation["sets"], "id", "validated-art")
-    if validated.keys() != originals:
-        raise BuildError("Validation must cover exactly the 25 original IDs")
+    if validated.keys() != sets.keys():
+        raise BuildError("Validation must cover exactly the original-art manifest IDs")
+    sets = {key: value for key, value in sets.items() if key in originals}
     authoring_hash = authoring_sha256(art_root)
     inspect_provenance = provenance_verifier(art_root)
 

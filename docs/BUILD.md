@@ -1,5 +1,17 @@
 # Reproducible build
 
+## Current expansion build (1.0.36.9)
+
+Compile the pinned upstream assembly with `patch/build-patch.ps1 -Workshop` and a fresh output directory. The Workshop build includes the two Mod Manager checkboxes, existing core scheduling hooks, food pickup, native oil-well and DLC5 tidal support. The 51-entry legacy preset stays separate from `config/expansion-geysers.json`, which the current Workshop profile merges into the 57-entry defaults. The modern copy-install ZIP uses the same verified Workshop runtime layout and keeps user configuration out of the installation archive.
+
+```powershell
+python ./original-art/build_animations.py build --require-complete
+python ./original-art/build_animations.py validate --require-complete
+python ./build_workshop.py --patch-root ./build/workshop-expansion-final --output ./dist/1.0.36.9-workshop --local-zip ./dist/oni-geyser-enhanced-v1.0.36.9.zip
+```
+
+The current build validates 31 compiled animation sets and 111 runtime files. Run the new focused fixtures `patch/test-food-geysers.ps1`, `patch/test-oil-reservoir-morph.ps1`, `patch/test-tidal-spring-morph.ps1` and `patch/test-expansion-worldgen.ps1` against the generated assemblies. The sections below document the historical manual and Workshop profiles.
+
 Run commands from the repository root. Use a short workspace path on Windows, for example `D:\Mods\Geysers`, because nested asset paths may exceed the legacy Windows path limit in a deeply nested temporary folder.
 
 ## Inputs

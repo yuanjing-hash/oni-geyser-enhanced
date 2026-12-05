@@ -2,6 +2,15 @@
 
 This record distinguishes source/package checks from actual gameplay. Do not mark a new version accepted solely because an older version loaded successfully.
 
+## 1.0.36.9 oil, food and tidal candidate
+
+- The 766087 build and exact upstream 1.0.36.0 assembly checks passed. The patched settings type exposes both serialized Mod Manager checkboxes. The real upstream loader passed 20 checks and bootstrap passed 61 checks in isolated directories. The two options default to `false` and the food gate restores stored per-type weights after the native lottery is prepared.
+- The native oil fixture verified ten liquid/gas pairs, their phase ranges, the 348.15 K refined Petroleum value and the stock ground outlet. Separate fixtures checked original edible/cooking pickup output, native 293 K creation, DLC5 tidal target availability, occupied-source protection, and the world-generation hook.
+- All 31 compiled animation sets validated. All 75 files of the prior 25 animations matched the pre-expansion build byte for byte. Acceptance used actual compiled previews for the six new designs. The 35 package regressions and 13 animation pipeline tests passed.
+- The 111-file Workshop runtime and the copy-install ZIP matched byte for byte. SHA-256 of `oni-geyser-enhanced-v1.0.36.9.zip` is `e1d1ebafe8268f9747bcb41edb1243c6b508193022063c727c3bc4d59d5fae3c`. The build was staged for local or Workshop use. Testing the new entities in an actual colony and Steam subscription are pending.
+
+## Historical checks
+
 Installed version: **1.0.36.6 (模型修改增强版, Workshop runtime installed locally)** on `workshop/1.0.36.6`. After separate user authorization on 2026-12-04, the exact 93-file runtime was installed with verified backups and hashes while preserving the existing global configuration byte-for-byte. Actual-game and Steam subscription acceptance remain pending. The previous 1.0.36.5 and older installed files are backed up; `main` still retains its old source baseline (`182088c`). Historical observations, separate manual profile and public exports retain their version and export-time attribution.
 
 | Check | Scope | Current status |

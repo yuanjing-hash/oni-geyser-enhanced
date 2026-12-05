@@ -110,6 +110,22 @@ class SheetTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"must be under"):
                 pipeline.main()
 
+    def test_expanded_catalog_preserves_legacy_count_and_rejects_missing_sets(self):
+        canonical = pipeline.manifest()
+        expected_count = canonical["authoring_contract"]["original_animation_count"]
+        historical_manifest = copy.deepcopy(canonical)
+        historical_manifest["authoring_contract"].pop("original_animation_count")
+        historical_manifest["sets"] = historical_manifest["sets"][:25]
+        path = self.root / "manifest.json"
+        pipeline.dump_json(path, historical_manifest)
+        self.assertEqual(len(pipeline.manifest(path)["sets"]), 25)
+
+        incomplete = copy.deepcopy(canonical)
+        incomplete["sets"].pop()
+        pipeline.dump_json(path, incomplete)
+        with self.assertRaisesRegex(ValueError, f"Expected the reviewed {expected_count}-type manifest"):
+            pipeline.manifest(path)
+
     def test_marker_size_defaults_and_invalid_controls(self):
         self.assertEqual(pipeline.visual_marker({"id":"default"})["max_size"],[.46,.62])
         for controls in ({"max_size":[0,1.2]}, {"max_size":[1,float("nan")]},

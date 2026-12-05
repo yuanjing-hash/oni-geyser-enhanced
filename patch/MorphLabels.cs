@@ -62,6 +62,13 @@ namespace CustomizeGeyserPortable
             { "molten_glass", "玻璃火山（2000℃）" },
             { "liquid_coolant", "超级冷却剂泉" },
             { "liquid_ethanol", "乙醇泉" },
+            { "petroleum_reservoir_vent", "自喷储石油石" },
+            { "sleet_wheat_geyser", "冰霜小麦粒泉" },
+            { "pincha_pepper_geyser", "针椒泉" },
+            { "mushroom_geyser", "蘑菇泉" },
+            { "liquid_hydrogen_spring", "液氢泉" },
+            { "liquid_oxygen_spring", "液氧泉" },
+            { "SmallReefGeyser", "潮汐泉" },
         };
 
         public static string Normalize(string id)

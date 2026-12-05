@@ -30,7 +30,7 @@ class WorkshopPackageTests(unittest.TestCase):
         shutil.copytree(REPO / "workshop", self.root / "workshop")
         self.profile_path = self.root / "config/workshop-release.json"
         self.profile = WORKSHOP.read_json(self.profile_path)
-        self.profile.update(dlc_audit_status="verified-local-data", required_dlc_ids=["EXPANSION1_ID"])
+        self.profile.update(version="1.0.36.8", dlc_audit_status="verified-local-data", required_dlc_ids=["EXPANSION1_ID"])
         self.save_profile()
         self.patch_report = {
             "schema_version": 1, "status": "passed", "version": "1.0.36.8",

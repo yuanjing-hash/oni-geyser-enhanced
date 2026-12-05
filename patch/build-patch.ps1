@@ -30,8 +30,11 @@ $helperPath = Join-Path $outputRoot 'CustomizeGeyserPortable.dll'
 $compileReferences = @("/reference:$(Join-Path $GameManaged '0Harmony.dll')", "/reference:$(Join-Path $GameManaged 'UnityEngine.CoreModule.dll')")
 $compileSources = @((Join-Path $PSScriptRoot 'MorphLabels.cs'), (Join-Path $PSScriptRoot 'ModManagerCompatibility.cs'))
 if ($Workshop) {
-    $compileReferences += @("/reference:$(Join-Path $GameManaged 'Assembly-CSharp.dll')", "/reference:$(Join-Path $GameManaged 'Assembly-CSharp-firstpass.dll')", "/reference:$(Join-Path $GameManaged 'Newtonsoft.Json.dll')")
-    $compileSources += @((Join-Path $PSScriptRoot 'WorkshopBootstrap.cs'), (Join-Path $PSScriptRoot 'WorkshopEntry.cs'), (Join-Path $PSScriptRoot 'GeyserDormancySchedule.cs'))
+    $compileReferences += @("/reference:$(Join-Path $GameManaged 'Assembly-CSharp.dll')", "/reference:$(Join-Path $GameManaged 'Assembly-CSharp-firstpass.dll')", "/reference:$(Join-Path $GameManaged 'Newtonsoft.Json.dll')",
+        "/reference:$(Join-Path $GameManaged 'UnityEngine.UI.dll')")
+    $compileSources += @((Join-Path $PSScriptRoot 'WorkshopBootstrap.cs'), (Join-Path $PSScriptRoot 'WorkshopEntry.cs'), (Join-Path $PSScriptRoot 'GeyserDormancySchedule.cs'),
+        (Join-Path $PSScriptRoot 'OilReservoirMorph.cs'), (Join-Path $PSScriptRoot 'FoodGeyserRuntime.cs'), (Join-Path $PSScriptRoot 'TidalSpringMorph.cs'),
+        (Join-Path $PSScriptRoot 'ReservoirVariants.cs'), (Join-Path $PSScriptRoot 'ExpansionWorldgen.cs'))
 }
 if (Test-Path -LiteralPath (Join-Path $GameManaged 'netstandard.dll')) {
     $compileReferences += "/reference:$(Join-Path $GameManaged 'netstandard.dll')"
@@ -140,10 +143,15 @@ $il.Emit($op::Call, $module.ImportReference($baseHook))
 $il.Emit($op::Ldarg_1)
 $il.Emit($op::Call, $install)
 if ($Workshop) {
-    $timing = $helper.MainModule.Types | Where-Object FullName -eq 'CustomizeGeyserPortable.GeyserDormancySchedule'
-    $installTiming = $module.ImportReference(($timing.Methods | Where-Object Name -eq 'Install'))
-    $il.Emit($op::Ldarg_1)
-    $il.Emit($op::Call, $installTiming)
+    foreach ($extension in 'GeyserDormancySchedule','OilReservoirMorph','FoodGeyserRuntime','TidalSpringMorph','ReservoirVariants','ExpansionWorldgen') {
+        $type = $helper.MainModule.Types | Where-Object FullName -eq "CustomizeGeyserPortable.$extension"
+        $method = $type.Methods | Where-Object Name -eq 'Install'
+        if (!$method -or $method.Parameters.Count -ne 1 -or $method.Parameters[0].ParameterType.FullName -ne 'HarmonyLib.Harmony') {
+            throw "Missing Harmony entry for $extension."
+        }
+        $il.Emit($op::Ldarg_1)
+        $il.Emit($op::Call, $module.ImportReference($method))
+    }
 }
 $il.Emit($op::Ret)
 
@@ -156,6 +164,42 @@ if ($Workshop) {
         throw 'The original settings singleton initializer no longer matches the reviewed shape.'
     }
     $state = $module.Types | Where-Object FullName -eq 'CustomizeGeyser.CustomizeGeyserState'
+    $options = ($state.Properties | Where-Object Name -eq 'RandomizerEnabled').CustomAttributes |
+        Where-Object { $_.AttributeType.FullName -eq 'PeterHan.PLib.Options.OptionAttribute' }
+    if (!$options -or $options.ConstructorArguments.Count -ne 4) {
+        throw 'The upstream Mod Manager options contract changed.'
+    }
+    foreach ($name in 'GenerateFoodGeysers','GenerateResourceReservoirs') {
+        if ($state.Properties | Where-Object Name -eq $name) { throw "Option already exists: $name" }
+        $type = $module.TypeSystem.Boolean
+        $field = [Mono.Cecil.FieldDefinition]::new("<$name>k__BackingField", [Mono.Cecil.FieldAttributes]::Private, $type)
+        $state.Fields.Add($field)
+        $attributes = [Mono.Cecil.MethodAttributes]::Public -bor [Mono.Cecil.MethodAttributes]::HideBySig -bor [Mono.Cecil.MethodAttributes]::SpecialName
+        $getter = [Mono.Cecil.MethodDefinition]::new("get_$name", $attributes, $type)
+        $setter = [Mono.Cecil.MethodDefinition]::new("set_$name", $attributes, $module.TypeSystem.Void)
+        $setter.Parameters.Add([Mono.Cecil.ParameterDefinition]::new('value', [Mono.Cecil.ParameterAttributes]::None, $type))
+        $state.Methods.Add($getter)
+        $state.Methods.Add($setter)
+        $reader = $getter.Body.GetILProcessor()
+        $reader.Emit($op::Ldarg_0)
+        $reader.Emit($op::Ldfld, $field)
+        $reader.Emit($op::Ret)
+        $writer = $setter.Body.GetILProcessor()
+        $writer.Emit($op::Ldarg_0)
+        $writer.Emit($op::Ldarg_1)
+        $writer.Emit($op::Stfld, $field)
+        $writer.Emit($op::Ret)
+        $property = [Mono.Cecil.PropertyDefinition]::new($name, [Mono.Cecil.PropertyAttributes]::None, $type)
+        $property.GetMethod = $getter
+        $property.SetMethod = $setter
+        $option = [Mono.Cecil.CustomAttribute]::new($options.Constructor)
+        $option.ConstructorArguments.Add([Mono.Cecil.CustomAttributeArgument]::new($module.TypeSystem.String, "CustomizeGeyser.LOCSTRINGS.${name}_Title"))
+        $option.ConstructorArguments.Add([Mono.Cecil.CustomAttributeArgument]::new($module.TypeSystem.String, "CustomizeGeyser.LOCSTRINGS.${name}_ToolTip"))
+        $option.ConstructorArguments.Add($options.ConstructorArguments[2])
+        $option.ConstructorArguments.Add($options.ConstructorArguments[3])
+        $property.CustomAttributes.Add($option)
+        $state.Properties.Add($property)
+    }
     $defaultPath = $state.Methods | Where-Object Name -eq 'get_DefaultPath'
     $rootFolder = @($defaultPath.Body.Instructions | Where-Object { $_.Operand.Name -eq 'RootFolder' })
     if ($rootFolder.Count -ne 1) { throw 'The original configuration root-folder API changed.' }

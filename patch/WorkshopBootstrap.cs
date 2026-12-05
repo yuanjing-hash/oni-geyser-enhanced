@@ -13,8 +13,10 @@ namespace CustomizeGeyserPortable
     // No game state or upstream settings types: this runs before their singleton is read.
     public static class WorkshopBootstrap
     {
-        public const string PackageVersion = "1.0.36.8";
+        public const string PackageVersion = "1.0.36.9";
         private const int SettingsVersion = 13;
+        private static readonly string[] ExpansionIds = { "petroleum_reservoir_vent", "sleet_wheat_geyser", "pincha_pepper_geyser",
+            "mushroom_geyser", "liquid_hydrogen_spring", "liquid_oxygen_spring" };
         private static readonly UTF8Encoding Utf8 = new UTF8Encoding(false, true);
 
         public sealed class ModDescriptor
@@ -49,8 +51,11 @@ namespace CustomizeGeyserPortable
                 throw new InvalidDataException("Workshop defaults/manifest mismatch; please verify the subscribed mod files.");
             JObject defaults = ReadObject(defaultsBytes);
             Dictionary<string, JObject> defaultRows = Rows(defaults);
-            if (defaultRows.Count != 51 || (int?)defaults["Version"] != SettingsVersion)
-                throw new InvalidDataException("Workshop defaults must contain exactly 51 unique geysers at settings version 13.");
+            JObject defaultWeights = defaults["RNGTable"] as JObject;
+            if (defaultRows.Count != 57 || (int?)defaults["Version"] != SettingsVersion || defaultWeights == null ||
+                ExpansionIds.Any(id => !defaultRows.ContainsKey(id) || defaultWeights[id] == null) ||
+                (bool?)defaults["GenerateFoodGeysers"] != false || (bool?)defaults["GenerateResourceReservoirs"] != false)
+                throw new InvalidDataException("Workshop defaults must contain 57 unique geysers at settings version 13, with both expansion generation options disabled.");
             JObject migrations = manifest["animation_migrations"] as JObject;
             if (migrations == null) throw new InvalidDataException("Workshop animation migration manifest is missing.");
             foreach (JProperty entry in migrations.Properties())
@@ -101,6 +106,10 @@ namespace CustomizeGeyserPortable
 
             JObject merged = (JObject)existing.DeepClone();
             FillMissing(merged, defaults, "Geysers");
+            JObject mergedWeights = merged["RNGTable"] as JObject;
+            if (mergedWeights != null)
+                foreach (string id in ExpansionIds)
+                    if (mergedWeights.Property(id) == null) mergedWeights.Add(id, defaultWeights[id].DeepClone());
             merged["Version"] = SettingsVersion; // Prevent upstream version migration dropping unknown JSON fields.
             if (merged["Geysers"] == null || merged["Geysers"].Type == JTokenType.Null) merged["Geysers"] = new JArray();
             JArray mergedRows = (JArray)merged["Geysers"];

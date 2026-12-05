@@ -57,7 +57,8 @@ internal static class WorkshopBootstrapTests
             string fresh = Config("new");
             Assert(Prepare(fresh) == "created", "New subscription initializes defaults.");
             Assert(File.ReadAllBytes(fresh).SequenceEqual(bytes), "New subscriber gets the exact final built config.");
-            Assert(((JArray)Read(fresh)["Geysers"]).Count == 51, "All 51 definitions are present.");
+            Assert(((JArray)Read(fresh)["Geysers"]).Count == 57, "All 57 definitions are present.");
+            Assert(!(bool)Read(fresh)["GenerateFoodGeysers"] && !(bool)Read(fresh)["GenerateResourceReservoirs"], "New worldgen groups start disabled.");
             Assert(Prepare(fresh) == "unchanged" && Backups(fresh).Length == 0, "Repeated boot writes no backup/config.");
 
             string custom = Config("custom");
@@ -85,7 +86,7 @@ internal static class WorkshopBootstrapTests
             Assert((int)completed["Version"] == 13 && (string)completed["CustomFlag"] == "retained" && !(bool)completed["Enabled"], "Version-normalization preserves user root values.");
             JObject retained = (JObject)((JArray)completed["Geysers"])[0];
             Assert((double)retained["minRatePerCycle"] == 123.45 && (int)retained["CustomRow"] == 42, "User per-type values survive merge.");
-            Assert(((JArray)completed["Geysers"]).Count == 51, "Missing IDs appended.");
+            Assert(((JArray)completed["Geysers"]).Count == 57, "Missing IDs appended.");
             Assert(Backups(partial).Length == 1 && File.ReadAllBytes(Backups(partial)[0]).SequenceEqual(oldPartial), "Exact original retained in backup.");
             byte[] completedBytes = File.ReadAllBytes(partial);
             Assert(Prepare(partial) == "unchanged" && Backups(partial).Length == 1 && File.ReadAllBytes(partial).SequenceEqual(completedBytes), "Migration is idempotent without rate rescaling.");
@@ -97,13 +98,22 @@ internal static class WorkshopBootstrapTests
                 Write(sparse, sparseData);
                 Assert(Prepare(sparse) == "merged-with-backup", "Sparse valid settings merge without reset.");
                 JObject filled = Read(sparse);
-                Assert(!(bool)filled["Enabled"] && (int)filled["CustomKey"]["retain"] == 1 && ((JArray)filled["Geysers"]).Count==51, "Missing/null geyser list preserves custom root values.");
+                Assert(!(bool)filled["Enabled"] && (int)filled["CustomKey"]["retain"] == 1 && ((JArray)filled["Geysers"]).Count==57, "Missing/null geyser list preserves custom root values.");
             }
+
+            string mapOptions = Config("map-options");
+            Write(mapOptions, Obj("Version", 13, "GenerateFoodGeysers", true, "RNGTable", Obj("steam", 7, "mushroom_geyser", 3)));
+            Assert(Prepare(mapOptions) == "merged-with-backup", "Existing options receive missing expanded map settings.");
+            JObject mapSettings = Read(mapOptions);
+            Assert((bool)mapSettings["GenerateFoodGeysers"] && !(bool)mapSettings["GenerateResourceReservoirs"], "The two worldgen categories are independent.");
+            Assert((int)mapSettings["RNGTable"]["steam"] == 7 && (int)mapSettings["RNGTable"]["mushroom_geyser"] == 3 &&
+                   (int)mapSettings["RNGTable"]["sleet_wheat_geyser"] == 1 && (int)mapSettings["RNGTable"]["liquid_oxygen_spring"] == 0,
+                   "Stored weights are preserved and new per-type defaults are seeded.");
 
             string historical = Config("historical-art");
             Write(historical, canonical);
             Assert(Prepare(historical) == "merged-with-backup", "Known borrowed animation references migrate.");
-            Assert(JToken.DeepEquals(Read(historical), defaults), "Only known art references changed to final defaults.");
+            Assert(JToken.DeepEquals(Read(historical), defaults), "Known art references and new rows migrate to final defaults.");
 
             string damaged = Config("corrupt");
             byte[] broken = Encoding.UTF8.GetBytes("{\"Geysers\": [\"broken\" // truncated");

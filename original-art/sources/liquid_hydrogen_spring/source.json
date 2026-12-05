@@ -1,0 +1,99 @@
+{
+  "id": "liquid_hydrogen_spring",
+  "source": "generated/liquid_hydrogen_spring.png",
+  "source_sha256": "40b1d2527586815e21ec08bd0a3f26dbfdfcb6f2cd65b4e65a3d3653122570c9",
+  "authoring_sha256": "9c6428feea130f8ddea99d671450c401cbd663ae0588c22f02b529b7e0afb2e4",
+  "spec_sha256": "5e379819aff43ffea1686df23ee2a347289e388de01a0b00dfbdaa3724c0c1fe",
+  "authoring": "independent original motion; transparent sprite extraction only",
+  "sheet_size": [
+    1254,
+    1254
+  ],
+  "separators": [
+    {
+      "kind": "faint-alpha-seam",
+      "coordinate": 843
+    },
+    665,
+    873
+  ],
+  "parts": {
+    "body": {
+      "crop": [
+        0,
+        0,
+        843,
+        1254
+      ],
+      "size": [
+        843,
+        1254
+      ],
+      "content_bbox": [
+        18,
+        488,
+        838,
+        871
+      ],
+      "sha256": "c2c2da5fb0c9b4fadecd56fe0b75cba18317469c4da388f6a8af0ad2b05ba161"
+    },
+    "plume": {
+      "crop": [
+        843,
+        0,
+        1240,
+        665
+      ],
+      "size": [
+        397,
+        665
+      ],
+      "content_bbox": [
+        76,
+        74,
+        319,
+        640
+      ],
+      "sha256": "8c415046395ec77d09b017e2c21486a2959ee19384ffc07c8134af7d1c9b9fe8"
+    },
+    "particle": {
+      "crop": [
+        843,
+        666,
+        1238,
+        868
+      ],
+      "size": [
+        395,
+        202
+      ],
+      "content_bbox": [
+        118,
+        26,
+        192,
+        141
+      ],
+      "sha256": "fa6d3cb1cab9422c243e68ee463c6533848f7d06a2086e7b079846b0da4acab6"
+    },
+    "marker": {
+      "crop": [
+        843,
+        879,
+        1238,
+        1254
+      ],
+      "size": [
+        395,
+        375
+      ],
+      "content_bbox": [
+        5,
+        13,
+        319,
+        273
+      ],
+      "sha256": "87bb0f22c3a0e10062b68e2cff68dae380621b49d63e10c2010d4cb5225e690c"
+    }
+  },
+  "visible_alpha_preserved": true
+}

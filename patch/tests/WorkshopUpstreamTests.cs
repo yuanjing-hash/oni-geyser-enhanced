@@ -6,6 +6,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text;
 using CustomizeGeyserPortable;
+using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
 internal static class WorkshopUpstreamTests
@@ -36,7 +37,14 @@ internal static class WorkshopUpstreamTests
             RuntimeHelpers.RunClassConstructor(settingsType.TypeHandle);
             object initial = settingsType.GetField("Instance",BindingFlags.Static|BindingFlags.Public).GetValue(null);
             Assert(initial != null, "Real upstream singleton initialized after bootstrap.");
-            Assert(((IList)stateType.GetProperty("Geysers").GetValue(initial,null)).Count==51,"Real typed loader reads all 51 bundled definitions.");
+            Assert(((IList)stateType.GetProperty("Geysers").GetValue(initial,null)).Count==57,"Real typed loader reads all 57 bundled definitions.");
+            foreach (string flag in new[] {"GenerateFoodGeysers", "GenerateResourceReservoirs"})
+            {
+                PropertyInfo property = stateType.GetProperty(flag);
+                Assert(!(bool)property.GetValue(initial, null), "Category starts disabled: " + flag);
+                Assert(property.GetCustomAttributes(false).Any(a => a.GetType().FullName == "PeterHan.PLib.Options.OptionAttribute"),
+                    "Existing Mod Manager registers the new checkbox: " + flag);
+            }
             byte[] expected=File.ReadAllBytes(Path.Combine(fixture,"defaults","CustomizeGeyser.json"));
             Assert(File.ReadAllBytes(config).SequenceEqual(expected),"Upstream TryLoad did not invoke destructive TrySave/default fallback.");
             MethodInfo load=settingsType.GetMethod("TryLoad",BindingFlags.Static|BindingFlags.Public);
@@ -44,6 +52,7 @@ internal static class WorkshopUpstreamTests
             JObject customized=JObject.Parse(File.ReadAllText(config));
             customized["Version"]=12;
             customized["CustomRoot"]=JObject.Parse("{\"future\":true}");
+            customized["GenerateFoodGeysers"]=true;
             JArray rows=(JArray)customized["Geysers"];
             ((JObject)rows[0])["minRatePerCycle"]=123.45;
             ((JObject)rows[0])["CustomRow"]=77;
@@ -57,6 +66,12 @@ internal static class WorkshopUpstreamTests
             Assert(File.ReadAllBytes(config).SequenceEqual(before),"Actual TryLoad leaves normalized config and unknown fields byte-identical.");
             JObject stored=JObject.Parse(File.ReadAllText(config));
             Assert((bool)stored["CustomRoot"]["future"] && (int)stored["Geysers"][0]["CustomRow"]==77,"Unknown fields survive actual upstream load.");
+            Assert((bool)stateType.GetProperty("GenerateFoodGeysers").GetValue(loaded, null) &&
+                   !(bool)stateType.GetProperty("GenerateResourceReservoirs").GetValue(loaded, null), "Typed options retain separate values on load.");
+            stateType.GetProperty("GenerateResourceReservoirs").SetValue(loaded, true, null);
+            JObject persistedOptions = JObject.Parse(JsonConvert.SerializeObject(loaded));
+            Assert((bool)persistedOptions["GenerateFoodGeysers"] && (bool)persistedOptions["GenerateResourceReservoirs"],
+                "Both checkboxes serialize through the existing options object.");
 
             foreach(string bad in new[]{"{\"Version\":13,\"Geysers\":[{\"id\":\"unknown\",\"shape\":\"bad\"}]}",
                 "{\"Version\":13,\"Geysers\":[{\"id\":\"unknown\",\"width\":999999999999}]}",
@@ -66,7 +81,7 @@ internal static class WorkshopUpstreamTests
                 WorkshopEntry.Ensure(gameRoot);
                 before=File.ReadAllBytes(config);
                 loaded=load.Invoke(null,new object[]{config});
-                Assert(((IList)stateType.GetProperty("Geysers").GetValue(loaded,null)).Count==51,"Recovered malformed typed input loads all51 through real upstream.");
+                Assert(((IList)stateType.GetProperty("Geysers").GetValue(loaded,null)).Count==57,"Recovered malformed typed input loads all 57 through real upstream.");
                 Assert(File.ReadAllBytes(config).SequenceEqual(before),"No silent upstream fallback after typed recovery.");
             }
             Console.WriteLine("PASS "+assertions+" actual upstream BaseSettings cctor/TryLoad/JsonTool assertions; fixture paths only; TrySave/OnError guarded.");

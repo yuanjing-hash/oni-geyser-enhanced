@@ -397,6 +397,90 @@
       "parent_source": "revisions/v3/generated/room_temp_water_spring.png",
       "parent_source_sha256": "6e486ad23766c15b965cb66842ba7aff4d14082c06edd12967bb699d836191ee",
       "reviewed": true
+    },
+    {
+      "id": "petroleum_reservoir_vent",
+      "generator": "image_gen",
+      "source_sha256": "839f9afb9234be65677fe034526f299fba367d2d54321de48403711b89fd7a61",
+      "prompt_file": "prompts/petroleum_reservoir_vent.txt",
+      "reference_sources": [
+        {
+          "path": "generated/liquid_coolant.png",
+          "sha256": "3d7d22bfa8d44ecb2f7b9aea1e4f5cf0a212146d9e42463c9159e607546081f3",
+          "role": "approved V3 style and atlas separation guide"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "id": "sleet_wheat_geyser",
+      "generator": "image_gen",
+      "source_sha256": "b079e7029107571f35e003091545d10cc51c156d79910bd36b094ee92958ad94",
+      "prompt_file": "prompts/sleet_wheat_geyser.txt",
+      "reference_sources": [
+        {
+          "path": "generated/liquid_coolant.png",
+          "sha256": "3d7d22bfa8d44ecb2f7b9aea1e4f5cf0a212146d9e42463c9159e607546081f3",
+          "role": "approved V3 style and atlas separation guide"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "id": "pincha_pepper_geyser",
+      "generator": "image_gen",
+      "source_sha256": "8ac5c793056734a23e00a66a7a84df62ee03d430315dddd1076257f18fcd3b0b",
+      "prompt_file": "prompts/pincha_pepper_geyser.txt",
+      "reference_sources": [
+        {
+          "path": "generated/liquid_coolant.png",
+          "sha256": "3d7d22bfa8d44ecb2f7b9aea1e4f5cf0a212146d9e42463c9159e607546081f3",
+          "role": "approved V3 style and atlas separation guide"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "id": "mushroom_geyser",
+      "generator": "image_gen",
+      "source_sha256": "353cf5c87e251cd27a02a86ab3a76e48c8efa17bfccb3015dc7d18b5d04bc103",
+      "prompt_file": "prompts/mushroom_geyser.txt",
+      "reference_sources": [
+        {
+          "path": "generated/liquid_coolant.png",
+          "sha256": "3d7d22bfa8d44ecb2f7b9aea1e4f5cf0a212146d9e42463c9159e607546081f3",
+          "role": "approved V3 style and atlas separation guide"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "id": "liquid_hydrogen_spring",
+      "generator": "image_gen",
+      "source_sha256": "40b1d2527586815e21ec08bd0a3f26dbfdfcb6f2cd65b4e65a3d3653122570c9",
+      "prompt_file": "prompts/liquid_hydrogen_spring.txt",
+      "reference_sources": [
+        {
+          "path": "generated/liquid_coolant.png",
+          "sha256": "3d7d22bfa8d44ecb2f7b9aea1e4f5cf0a212146d9e42463c9159e607546081f3",
+          "role": "approved V3 style and atlas separation guide"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "id": "liquid_oxygen_spring",
+      "generator": "image_gen",
+      "source_sha256": "2d66bd04e24f9b6875649c3fa9e08448073ae3728d7644dbfd2ec6eaff806aa3",
+      "prompt_file": "prompts/liquid_oxygen_spring.txt",
+      "reference_sources": [
+        {
+          "path": "generated/liquid_coolant.png",
+          "sha256": "3d7d22bfa8d44ecb2f7b9aea1e4f5cf0a212146d9e42463c9159e607546081f3",
+          "role": "approved V3 style and atlas separation guide"
+        }
+      ],
+      "reviewed": true
     }
   ]
 }

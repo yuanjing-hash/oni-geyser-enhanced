@@ -37,6 +37,20 @@ try {
     if ($timingCall.Count -ne 1 -or $timingCall[0].Previous.OpCode.Code -ne [Mono.Cecil.Cil.Code]::Ldarg_1) {
         throw 'The geyser timing repair must register once with the game Harmony instance.'
     }
+    foreach ($extension in 'OilReservoirMorph','FoodGeyserRuntime','TidalSpringMorph','ReservoirVariants','ExpansionWorldgen') {
+        $calls = @($onAll.Body.Instructions | Where-Object { $_.Operand.FullName -eq "System.Void CustomizeGeyserPortable.${extension}::Install(HarmonyLib.Harmony)" })
+        if ($calls.Count -ne 1 -or $calls[0].Previous.OpCode.Code -ne [Mono.Cecil.Cil.Code]::Ldarg_1) {
+            throw "$extension must register once with the game Harmony instance."
+        }
+    }
+    $settingsState = $original.MainModule.Types | Where-Object FullName -eq 'CustomizeGeyser.CustomizeGeyserState'
+    foreach ($name in 'GenerateFoodGeysers','GenerateResourceReservoirs') {
+        $property = $settingsState.Properties | Where-Object Name -eq $name
+        if (!$property.GetMethod.IsPublic -or !$property.SetMethod.IsPublic -or $property.PropertyType.FullName -ne 'System.Boolean' -or
+                !($property.CustomAttributes | Where-Object { $_.AttributeType.FullName -eq 'PeterHan.PLib.Options.OptionAttribute' })) {
+            throw "Missing saved Mod Manager checkbox $name."
+        }
+    }
     $timingType = $helper.MainModule.Types | Where-Object FullName -eq 'CustomizeGeyserPortable.GeyserDormancySchedule'
     $timingInstall = $timingType.Methods | Where-Object Name -eq 'Install'
     $registrations = @($timingInstall.Body.Instructions | Where-Object { $_.Operand.DeclaringType.FullName -eq 'HarmonyLib.Harmony' -and $_.Operand.Name -eq 'Patch' })
@@ -58,7 +72,7 @@ try {
         schema_version = 1; status = 'passed'; version = $version
         source_dll_sha256 = '6e8f5b81a9878668fecc86883b17bbd6502c456b07cebe3e5e3a419116c4e5bb'
         files = $files
-        assertions = [ordered]@{ bootstrap_before_config = $true; active_dlc_conflicts_before_write = $true; source_identity_preserved = $true; previous_patches_preserved = $true; dormancy_schedule_registered = $true }
+        assertions = [ordered]@{ bootstrap_before_config = $true; active_dlc_conflicts_before_write = $true; source_identity_preserved = $true; previous_patches_preserved = $true; dormancy_schedule_registered = $true; expanded_runtime_registered = $true }
     }
     $report | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $PatchRoot 'workshop-patch-validation.json') -Encoding UTF8
     'PASS Workshop bootstrap precedes singleton read; current-DLC conflicts precede config writes; geyser timing hooks registered; saved identity and existing patches preserved.'
