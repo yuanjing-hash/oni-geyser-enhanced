@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "version": "1.0.36.9",
+  "version": "1.0.36.10",
   "title": "自定义间歇泉 - 模型修改增强版",
-  "description": "57 种泉、31 套独立动画、油井资源储石、食材泉与潮汐泉切换。",
+  "description": "57 种泉、11 种油井储石和可选潮汐泉，右下角统一切换，31 套独立动画。",
   "static_id": "CustomizeGeyser",
   "minimum_supported_build": 766087,
   "api_version": 2,
@@ -11,6 +11,6 @@
   ],
   "forbidden_dlc_ids": [],
   "dlc_audit_status": "verified-local-data",
-  "runtime_acceptance": "pending: in-game and Steam subscription verification for food, petroleum and DLC variants",
+  "runtime_acceptance": "pending: in-game and Steam subscription verification for unified geyser and reservoir morphing",
   "bootstrap_schema_version": 1
 }

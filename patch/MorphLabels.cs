@@ -79,6 +79,11 @@ namespace CustomizeGeyserPortable
             return id;
         }
 
+        internal static void Register(string id, string name)
+        {
+            Names[id] = name;
+        }
+
         public static string Format(string id, string fallback, int index, int count)
         {
             string normalized = Normalize(id);

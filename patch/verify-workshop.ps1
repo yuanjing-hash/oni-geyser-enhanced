@@ -37,7 +37,7 @@ try {
     if ($timingCall.Count -ne 1 -or $timingCall[0].Previous.OpCode.Code -ne [Mono.Cecil.Cil.Code]::Ldarg_1) {
         throw 'The geyser timing repair must register once with the game Harmony instance.'
     }
-    foreach ($extension in 'OilReservoirMorph','FoodGeyserRuntime','TidalSpringMorph','ReservoirVariants','ExpansionWorldgen') {
+    foreach ($extension in 'OilReservoirMorph','FoodGeyserRuntime','NativeFeatureMorph','ReservoirVariants','ExpansionWorldgen') {
         $calls = @($onAll.Body.Instructions | Where-Object { $_.Operand.FullName -eq "System.Void CustomizeGeyserPortable.${extension}::Install(HarmonyLib.Harmony)" })
         if ($calls.Count -ne 1 -or $calls[0].Previous.OpCode.Code -ne [Mono.Cecil.Cil.Code]::Ldarg_1) {
             throw "$extension must register once with the game Harmony instance."

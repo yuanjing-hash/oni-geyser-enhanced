@@ -2,6 +2,12 @@
 
 This record distinguishes source/package checks from actual gameplay. Do not mark a new version accepted solely because an older version loaded successfully.
 
+## 1.0.36.10 unified morph menu
+
+- The 766087 build and exact upstream assembly checks passed. The managed catalog fixture verified 68 unique shipped types and 69 with the conditional tide option, all 11 reservoir destinations, Chinese labels, saved type IDs, stock duplicate removal and configured-registry isolation.
+- The native oil, tidal, food, world generation and dormancy checks passed. The isolated settings fixtures passed 61 bootstrap and 20 upstream assertions. All 35 Python package fixtures and 31 compiled animation sets passed.
+- All 111 runtime files match between the copy-install ZIP and the Workshop `content` directory. The 57-entry configuration defaults and 93 compiled animation resources are byte-identical to 1.0.36.9. The ZIP includes the complete 69-entry catalog and has SHA-256 `02bea8b32485e45ba5d2917935eb1ebb122e46dee9ce5b947e79256101638743`. Local installation, gameplay and Steam subscription verification are pending.
+
 ## 1.0.36.9 oil, food and tidal candidate
 
 - The 766087 build and exact upstream 1.0.36.0 assembly checks passed. The patched settings type exposes both serialized Mod Manager checkboxes. The real upstream loader passed 20 checks and bootstrap passed 61 checks in isolated directories. The two options default to `false` and the food gate restores stored per-type weights after the native lottery is prepared.

@@ -57,6 +57,8 @@ namespace CustomizeGeyserPortable
             harmony.Patch(register, postfix: Hook("AfterAttachment"));
             harmony.Patch(stock, postfix: Hook("AddMenuToStock"));
             harmony.Patch(load, prefix: Hook("IncludeReservoirConfig"));
+            for (int index = 0; index < SelectionCount; index++)
+                MorphLabels.Register(GetDestinationId(index), GetDestinationName(index));
             installed = true;
         }
 
@@ -204,9 +206,14 @@ namespace CustomizeGeyserPortable
 
         internal static int SelectionCount { get { return Types.Length + 1; } }
 
+        internal static string GetDestinationId(int index)
+        {
+            return index < Types.Length ? Types[index].PrefabId : OilWellConfig.ID;
+        }
+
         internal static GameObject GetDestination(int index)
         {
-            return Assets.GetPrefab(index < Types.Length ? new Tag(Types[index].PrefabId) : StockTag);
+            return Assets.GetPrefab(GetDestinationId(index));
         }
 
         internal static string GetDestinationName(int index)
@@ -214,7 +221,19 @@ namespace CustomizeGeyserPortable
             return index < Types.Length ? Types[index].Name : "原版储油石";
         }
 
-        internal static string GetSwitchBlockReason(GameObject source, GameObject target)
+        internal static bool IsReservoirId(Tag id)
+        {
+            return id == StockTag || ByTag.ContainsKey(id);
+        }
+
+        internal static IEnumerable<string> GetRegisteredDestinationIds()
+        {
+            for (int index = 0; index < SelectionCount; index++)
+                if (GetDestination(index) != null)
+                    yield return GetDestinationId(index);
+        }
+
+        internal static string GetSourceBlockReason(GameObject source)
         {
             BuildingAttachPoint hardpoint = source.GetComponent<BuildingAttachPoint>();
             if (hardpoint == null || hardpoint.points == null || hardpoint.points.Length == 0)
@@ -229,9 +248,14 @@ namespace CustomizeGeyserPortable
             foreach (int cell in occupied)
                 if (Grid.IsValidCell(cell) && Grid.Objects[cell, (int)ObjectLayer.AttachableBuilding] != null)
                     return "先拆除油井盖或取消其施工蓝图。";
+            return null;
+        }
+
+        internal static string GetSwitchBlockReason(GameObject source, GameObject target)
+        {
             if (target != null && target.PrefabID() == source.PrefabID())
                 return "这座储层已经是该类型。";
-            return OilReservoirMorph.GetDestinationBlockReason(source, target);
+            return GetSourceBlockReason(source) ?? OilReservoirMorph.GetDestinationBlockReason(source, target);
         }
 
         private static Dictionary<Tag, Reservoir> BuildLookup()
@@ -264,6 +288,7 @@ namespace CustomizeGeyserPortable
                     entity.AddOrGet<BuildingAttachPoint>().points = new[] {
                         new BuildingAttachPoint.HardPoint(new CellOffset(0, 0), GameTags.OilWell, null)
                     };
+                    OilReservoirMorph.AddMorphToOilWell(entity);
                     entity.AddOrGet<ReservoirVariantMenu>();
                     prefabs.Add(entity);
                 }

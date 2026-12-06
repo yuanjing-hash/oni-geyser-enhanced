@@ -33,7 +33,7 @@ if ($Workshop) {
     $compileReferences += @("/reference:$(Join-Path $GameManaged 'Assembly-CSharp.dll')", "/reference:$(Join-Path $GameManaged 'Assembly-CSharp-firstpass.dll')", "/reference:$(Join-Path $GameManaged 'Newtonsoft.Json.dll')",
         "/reference:$(Join-Path $GameManaged 'UnityEngine.UI.dll')")
     $compileSources += @((Join-Path $PSScriptRoot 'WorkshopBootstrap.cs'), (Join-Path $PSScriptRoot 'WorkshopEntry.cs'), (Join-Path $PSScriptRoot 'GeyserDormancySchedule.cs'),
-        (Join-Path $PSScriptRoot 'OilReservoirMorph.cs'), (Join-Path $PSScriptRoot 'FoodGeyserRuntime.cs'), (Join-Path $PSScriptRoot 'TidalSpringMorph.cs'),
+        (Join-Path $PSScriptRoot 'OilReservoirMorph.cs'), (Join-Path $PSScriptRoot 'FoodGeyserRuntime.cs'), (Join-Path $PSScriptRoot 'NativeFeatureMorph.cs'),
         (Join-Path $PSScriptRoot 'ReservoirVariants.cs'), (Join-Path $PSScriptRoot 'ExpansionWorldgen.cs'))
 }
 if (Test-Path -LiteralPath (Join-Path $GameManaged 'netstandard.dll')) {
@@ -143,7 +143,7 @@ $il.Emit($op::Call, $module.ImportReference($baseHook))
 $il.Emit($op::Ldarg_1)
 $il.Emit($op::Call, $install)
 if ($Workshop) {
-    foreach ($extension in 'GeyserDormancySchedule','OilReservoirMorph','FoodGeyserRuntime','TidalSpringMorph','ReservoirVariants','ExpansionWorldgen') {
+    foreach ($extension in 'GeyserDormancySchedule','OilReservoirMorph','FoodGeyserRuntime','NativeFeatureMorph','ReservoirVariants','ExpansionWorldgen') {
         $type = $helper.MainModule.Types | Where-Object FullName -eq "CustomizeGeyserPortable.$extension"
         $method = $type.Methods | Where-Object Name -eq 'Install'
         if (!$method -or $method.Parameters.Count -ne 1 -or $method.Parameters[0].ParameterType.FullName -ne 'HarmonyLib.Harmony') {

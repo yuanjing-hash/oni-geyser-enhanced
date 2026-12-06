@@ -56,11 +56,10 @@ try {
     $enabled = Find-Call $attach 'OilReservoirMorph::MorphIsEnabled'
     $add = Find-Call $attach 'GameObject::AddComponent'
     if ($enabled.Offset -ge $add.Offset) { throw 'Stock OilWell attachment must honor the morph setting first.' }
-    $guard = Get-Method $patch 'BlockReason'
-    foreach ($required in 'Grid::IsVisible', 'Assets::GetPrefab', 'OccupyArea::GetOccupiedGridCells',
-        'OilReservoirMorph::GetDestinationBlockReason') {
-        [void](Find-Call $guard $required)
-    }
+    $variants = $helper.MainModule.GetType('CustomizeGeyserPortable.ReservoirVariants')
+    if ($null -eq $variants) { throw 'Missing pumpable reservoir variants.' }
+    $guard = Get-Method $variants 'GetSourceBlockReason'
+    [void](Find-Call $guard 'OccupyArea::GetOccupiedGridCells')
     $footprint = Get-Method $patch 'GetDestinationBlockReason'
     foreach ($required in 'Grid::IsVisible', 'OccupyArea::get_OccupiedCellsOffsets', 'Grid::XYToCell', 'Grid::IsSolidCell') {
         [void](Find-Call $footprint $required)
@@ -69,24 +68,27 @@ try {
         !($guard.Body.Instructions | Where-Object { $_.OpCode.Code -eq 'Ldc_I4_S' -and $_.Operand -eq $attachableLayer })) {
         throw 'The guard must check both hard-point links and attachment-layer occupancy.'
     }
-    foreach ($guardEntry in 'BeforeMenu', 'BeforeToggle', 'BeforeChange') {
-        $method = Get-Method $patch $guardEntry
-        $stockOnly = Find-Call $method 'OilReservoirMorph::IsOilWell'
-        $placement = Find-Call $method 'OilReservoirMorph::BlockReason'
-        if ($stockOnly.Offset -ge $placement.Offset) { throw "Stock OilWell scope missing in $guardEntry." }
+    $nativeMorph = $helper.MainModule.GetType('CustomizeGeyserPortable.NativeFeatureMorph')
+    foreach ($guardEntry in 'ShowBlockedNativeMorph', 'AllowNativeWorkOrder', 'TryNativeConversion') {
+        $method = Get-Method $nativeMorph $guardEntry
+        $nativeOnly = Find-Call $method 'NativeFeatureMorph::NeedsNativeConversion'
+        $placement = Find-Call $method 'NativeFeatureMorph::GetNativeBlockReason'
+        if ($nativeOnly.Offset -ge $placement.Offset) { throw "Native feature scope missing in $guardEntry." }
     }
+    [void](Find-Call (Get-Method $nativeMorph 'GetNativeBlockReason') 'ReservoirVariants::GetSourceBlockReason')
+    [void](Find-Call (Get-Method $variants 'GetSwitchBlockReason') 'ReservoirVariants::GetSourceBlockReason')
     if ($patch.Methods | Where-Object Name -ne 'TryReplaceSource' | ForEach-Object { $_.Body.Instructions } |
         Where-Object { $_.Operand -is [Mono.Cecil.MethodReference] -and
         ($_.Operand.Name -eq 'Destroy' -or $_.Operand.Name -eq 'DeleteObject' -or $_.Operand.Name -eq 'KDestroyGameObject') }) {
-        throw 'The stock guard must not remove oil-well machinery or replace the upstream conversion transaction.'
+        throw 'The stock guard must not remove oil-well machinery outside the replacement transaction.'
     }
 
     Write-Output 'PASS: stock OilWell attachment, oil output data, morph toggle and final cap/placement guards against build 766087.'
 
-    $variants = $helper.MainModule.GetType('CustomizeGeyserPortable.ReservoirVariants')
-    if ($null -eq $variants) { throw 'Missing pumpable reservoir variants.' }
     [void](Find-Call (Get-Method $variants 'SelectGeneratedVariant') 'String::Equals')
-    [void](Find-Call (Get-Method ($helper.MainModule.GetType('CustomizeGeyserPortable.ReservoirVariants/ReservoirVariantConfig')) 'CreatePrefabs') 'BuildingAttachPoint/HardPoint::.ctor')
+    $createVariants = Get-Method ($helper.MainModule.GetType('CustomizeGeyserPortable.ReservoirVariants/ReservoirVariantConfig')) 'CreatePrefabs'
+    [void](Find-Call $createVariants 'BuildingAttachPoint/HardPoint::.ctor')
+    [void](Find-Call $createVariants 'OilReservoirMorph::AddMorphToOilWell')
 
     $recipe = Get-Method $variants 'BindRecipe'
     [void](Find-Call $recipe 'BuildingAttachPoint::AcceptsAttachment')

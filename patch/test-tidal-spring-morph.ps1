@@ -23,17 +23,19 @@ try {
     Expect-Member $config 'CreatePrefab' 'AddOrGetDef<BreathingGeyser/Def>'
     Expect-Member $config 'CreatePrefab' 'BuildingAttachPoint::points'
 
-    $morph = $mod.MainModule.GetType('CustomizeGeyserPortable.TidalSpringMorph')
+    $morph = $mod.MainModule.GetType('CustomizeGeyserPortable.NativeFeatureMorph')
     Expect-Member $morph 'IsTidalContentAvailable' 'DlcManager::IsContentSubscribed'
     Expect-Member $morph 'IsTidalContentAvailable' 'Game::IsDlcActiveForCurrentSave'
     Expect-Member $morph 'GetTidalPrefab' 'SmallReefGeyserConfig::ID'
     Expect-Member $morph 'GetTidalPrefab' 'Assets::GetPrefab'
-    Expect-Member $morph 'GetTidalBlockReason' 'Storage::MassStored'
-    Expect-Member $morph 'GetTidalBlockReason' 'OilReservoirMorph::GetDestinationBlockReason'
+    Expect-Member $morph 'GetNativeBlockReason' 'Storage::MassStored'
+    Expect-Member $morph 'GetNativeBlockReason' 'OilReservoirMorph::GetDestinationBlockReason'
     Expect-Member $morph 'HasTidalAttachment' 'BuildingAttachPoint/HardPoint::attachedBuilding'
     Expect-Member $morph 'HasTidalAttachment' 'Grid/ObjectLayerIndexer::get_Item'
-    Expect-Member $morph 'TryTidalConversion' 'OilReservoirMorph::TryReplaceSource'
-    $options = $morph.Methods | Where-Object Name -eq 'GetMorphTypes'
+    Expect-Member $morph 'TryNativeConversion' 'OilReservoirMorph::TryReplaceSource'
+    Expect-Member $morph 'GetMorphTypes' 'NativeFeatureMorph::GetTidalPrefab'
+    Expect-Member $morph 'GetMorphTypes' 'ReservoirVariants::GetRegisteredDestinationIds'
+    $options = $morph.Methods | Where-Object Name -eq 'BuildMorphTypes'
     $createCopy = $options.Body.Instructions | Where-Object {
         $_.OpCode.Code -eq [Mono.Cecil.Cil.Code]::Newobj -and $_.Operand.FullName.Contains('System.Collections.Generic.List')
     } | Select-Object -First 1
@@ -49,7 +51,7 @@ try {
         Expect-Member $upstreamMorph $method 'CustomizeGeyser.GeyserInfo::get_GeyserTypes()'
     }
     $entry = $upstream.MainModule.GetType('CustomizeGeyser.FumiKMod')
-    Expect-Member $entry 'OnAllModsLoaded' 'TidalSpringMorph::Install'
+    Expect-Member $entry 'OnAllModsLoaded' 'NativeFeatureMorph::Install'
     'PASS: stock DLC5 tidal prefab, active-save gating, isolated morph option, native attachment/storage checks and replacement path.'
 }
 finally { $mod.Dispose(); $upstream.Dispose(); $game.Dispose() }
