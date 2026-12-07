@@ -1,9 +1,11 @@
 [h1]自定义间歇泉 - 模型修改增强版[/h1]
-基于 Truinto 的 Customize Geyser 扩展，提供 57 种间歇泉配置、中文类型切换和 31 套独立动画。
+基于 Truinto 的 Customize Geyser 扩展，提供 57 种间歇泉配置、中英双语类型切换和 31 套独立动画。
+
+游戏界面会自动跟随语言设置。中文游戏显示中文，其余语言显示英文。
 
 [h2]主要功能[/h2]
 [list]
-[*]中文改造目标及序号显示，同名钢火山、玻璃火山按温度区分。
+[*]改造目标及序号显示，同名钢火山、玻璃火山按温度区分。
 [*]31 套独立动画覆盖火山、液体泉、气体喷孔和新食材泉，其余类型引用游戏已有资源。
 [*]新增三种原版食材泉、自喷石油泉、液氢泉和液氧泉。食材可以拾取、储存和烹饪。
 [*]右下角的同一套改造菜单可选 57 种配置泉、原版储油石和 10 种资源储石。启用海洋行星包时可选潮汐泉，共 69 种。资源储石沿用原版油井，液体排在地面，卸压气体随储层变化。
@@ -15,14 +17,36 @@
 [*]修复自定义地质调谐更改周期后，间歇泉长期休眠并显示「下次活跃 0 秒」的问题。
 [/list]
 
+完整的中文和英文泉类型表随包提供。
+
 [h2]安装与冲突[/h2]
 订阅后启用本条目，停用本地同名版本、原 Customize Geyser 和 More Geysers；不要把这三个版本同时启用，也不需要订阅两个前身作为依赖。必须先停用重复版本再启用工坊条目，不要依赖自动冲突检测。请按游戏提示重启。更新前备份存档与配置。
 
 配置文件位于“文档/Klei/OxygenNotIncluded/mods/CustomizeGeyser.json”。已有配置中的自定义数值会优先保留，因此老用户未必得到与全新默认配置相同的数值。具体初始化、旧动画替换与恢复规则见模组目录中的 WORKSHOP-README.txt。
 
 [h2]版本和测试范围[/h2]
-1.0.36.10 针对游戏构建 766087，需要在 Spaced Out!（眼冒金星）模式下使用。只在已启用海洋行星包的存档提供潮汐泉切换。
+1.0.36.11 针对游戏构建 766087，需要在 Spaced Out!（眼冒金星）模式下使用。只在已启用海洋行星包的存档提供潮汐泉切换。
 
 [h2]来源与致谢[/h2]
 原 Customize Geyser 由 Truinto 制作，按随包保留的 MIT NON-AI License 使用其代码及文字资源。新增动画使用独立素材与运动数据，不分发 More Geysers 的 DLL、贴图或动画，也不分发游戏自带资源。
 新增图像为 AI 辅助制作，来源与制作记录随源码维护；不据此主张生成图像的排他版权。封面是宣传插画，不是游戏截图。独立新增贡献的通用开源许可尚未另行授予，详见随包说明。
+
+[h1]English · Customize Geyser Enhanced[/h1]
+An expanded edition of Truinto's Customize Geyser with 31 custom animations and up to 69 conversion targets. The mod follows the game's language.
+
+[h2]Features[/h2]
+[list]
+[*]Use a single conversion menu for 57 configurable geysers and 11 oil-well reservoirs. The original Tidal Spring is available when The Aquatic Planet Pack is enabled for the save.
+[*]New sources include three cooking ingredients, a refined petroleum geyser, liquid hydrogen, and liquid oxygen. Food erupts as usable ingredients. Native oil wells discharge the selected reservoir's liquid product onto the ground.
+[*]Food geysers and resource reservoirs each have a separate world-generation setting. Both are off by default. You can still select these types manually.
+[*]On a fresh configuration, eruption flow is 20% higher and dormancy is 20% shorter. The saved time goes into the active window and the full cycle stays the same length.
+[*]The Chinese and English catalogs list every supported source, product, temperature, and prefab ID. Find them in the mod's docs folder.
+[/list]
+
+[h2]Installation and compatibility[/h2]
+Requires Spaced Out! and game build 766087 or later. Disable the local duplicate, the original Customize Geyser, and More Geysers before enabling this Workshop build. Follow the in-game restart prompt. Back up your save and configuration before upgrading.
+
+The configuration file is Documents/Klei/OxygenNotIncluded/mods/CustomizeGeyser.json. The mod creates a default file on first use and adds missing definitions while retaining existing custom settings.
+
+[h2]Credits[/h2]
+Truinto created the original Customize Geyser. The original license and notices are included. The additional animation assets are separately made.

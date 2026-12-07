@@ -17,3 +17,17 @@ if ($LASTEXITCODE -ne 0) { throw 'Workshop bootstrap regression failed.' }
 $results | Set-Content -LiteralPath (Join-Path $testDir 'results.txt') -Encoding UTF8
 $results
 Write-Output "Isolated evidence: $testDir"
+
+$configRoot = Split-Path -Parent $CanonicalConfig
+$expansion = Join-Path $configRoot 'expansion-geysers.json'
+$names = Join-Path $configRoot 'geyser-names-en.tsv'
+$localeResources = foreach ($resource in 'geyser-names-en.tsv','geyser-descriptions-en.tsv','CustomizeGeyser.json','expansion-geysers.json') {
+    "/resource:$(Join-Path $configRoot $resource),CustomizeGeyser.$resource"
+}
+$localeRunner = Join-Path $testDir 'WorkshopLocalizationTests.exe'
+& $compiler /nologo /target:exe /define:WORKSHOP "/out:$localeRunner" "/reference:$json" @localeResources (Join-Path $PSScriptRoot 'WorkshopLocalization.cs') (Join-Path $PSScriptRoot 'MorphLabels.cs') (Join-Path $PSScriptRoot 'tests\WorkshopLocalizationTests.cs')
+if ($LASTEXITCODE -ne 0) { throw 'Workshop localization fixture compilation failed.' }
+$localeResults = & $localeRunner ([IO.Path]::GetFullPath($CanonicalConfig)) $expansion $names
+if ($LASTEXITCODE -ne 0) { throw 'Workshop localization regression failed.' }
+$localeResults | Add-Content -LiteralPath (Join-Path $testDir 'results.txt') -Encoding UTF8
+$localeResults

@@ -51,7 +51,7 @@ namespace CustomizeGeyserPortable
                 change == null || toggle == null || menu == null || selectedIndex == null || activeChore == null ||
                 showMenu == null || buttonText == null ||
                 selectionMethods.Count != 4 || selectionMethods.Contains(null))
-                throw new InvalidOperationException("无法挂接间歇泉类型切换接口。请检查游戏和间歇泉模组版本。");
+                throw new InvalidOperationException(WorkshopLocalization.Text("无法挂接间歇泉类型切换接口。请检查游戏和间歇泉模组版本。", "Could not hook into geyser morphing. Check the game and mod versions."));
 
             readTypes = (Func<List<GeyserConfigurator.GeyserType>>)Delegate.CreateDelegate(
                 typeof(Func<List<GeyserConfigurator.GeyserType>>), originalTypes);
@@ -85,7 +85,7 @@ namespace CustomizeGeyserPortable
                 replaced++;
             }
             if (replaced == 0)
-                throw new InvalidOperationException("无法找到当前切换菜单的类型列表。");
+                throw new InvalidOperationException(WorkshopLocalization.Text("无法找到当前切换菜单的类型列表。", "Could not find the list of geyser morph targets."));
             return code;
         }
 
@@ -195,7 +195,7 @@ namespace CustomizeGeyserPortable
         private static string GetNativeBlockReason(GameObject source, GameObject target)
         {
             if (!morphEnabled())
-                return "请先启用间歇泉类型切换。";
+                return WorkshopLocalization.Text("请先启用间歇泉类型切换。", "Enable geyser morphing first.");
             if (IsReservoirSource(source))
             {
                 string reason = ReservoirVariants.GetSourceBlockReason(source);
@@ -205,15 +205,15 @@ namespace CustomizeGeyserPortable
             if (IsNativeTidalSpring(source))
             {
                 if (HasTidalAttachment(source))
-                    return "请先拆除潮汐发电机或取消它的建造蓝图。";
+                    return WorkshopLocalization.Text("请先拆除潮汐发电机或取消它的建造蓝图。", "Deconstruct the Tidal Generator or cancel its construction first.");
                 var storage = source.GetComponent<Storage>();
                 if (storage == null || storage.MassStored() > 0f)
-                    return "潮汐泉仍储有液体，等排空后才能转换。";
+                    return WorkshopLocalization.Text("潮汐泉仍储有液体，等排空后才能转换。", "Wait for the Tidal Spring to empty before morphing it.");
             }
             if (target == null)
-                return "当前游戏内容没有这个转换目标。";
+                return WorkshopLocalization.Text("当前游戏内容没有这个转换目标。", "This morph target is unavailable with the current game content.");
             if (source != null && source.PrefabID() == target.PrefabID())
-                return "已经是这个类型。";
+                return WorkshopLocalization.Text("已经是这个类型。", "This is already the selected type.");
             return OilReservoirMorph.GetDestinationBlockReason(source, target);
         }
 
@@ -238,12 +238,12 @@ namespace CustomizeGeyserPortable
 
             UserMenu menu = Game.Instance.userMenu;
             menu.AddButton(source, new KIconButtonMenu.ButtonInfo("action_morph_geyser",
-                "变形间歇泉至", null, global::Action.NumActions,
+                WorkshopLocalization.Text("变形间歇泉至", "Morph Geyser Into"), null, global::Action.NumActions,
                 tooltipText: reason, is_interactable: false), 1f);
             var choose = (System.Action)Delegate.CreateDelegate(typeof(System.Action), __instance, nextGeyser);
             menu.AddButton(source, new KIconButtonMenu.ButtonInfo("action_morph_type",
                 (string)buttonText.GetValue(__instance), choose, global::Action.NumActions,
-                tooltipText: "切换变形目标"), 2f);
+                tooltipText: WorkshopLocalization.Text("切换变形目标", "Choose the next morph target")), 2f);
             return false;
         }
 
@@ -271,7 +271,7 @@ namespace CustomizeGeyserPortable
             string reason = GetNativeBlockReason(__0, target);
             __result = reason == null && OilReservoirMorph.TryReplaceSource(__0, target);
             if (!__result)
-                ShowMessage(__0, reason ?? "地质特征转换未完成。");
+                ShowMessage(__0, reason ?? WorkshopLocalization.Text("地质特征转换未完成。", "The geological feature could not be morphed."));
             return false;
         }
 

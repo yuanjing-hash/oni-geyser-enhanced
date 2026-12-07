@@ -13,6 +13,14 @@ public static class WorkshopTestSeams
     public static int StringHash(string text) { return text == null ? 0 : text.GetHashCode(); }
 }
 
+namespace CustomizeGeyserPortable
+{
+    internal static class WorkshopLocalization
+    {
+        internal static string Text(string chinese, string english) { return english; }
+    }
+}
+
 namespace KMod
 {
     public sealed class Manager { public List<Mod> mods = new List<Mod>(); }

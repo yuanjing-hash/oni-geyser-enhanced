@@ -24,7 +24,11 @@ PAGE_FILES = ("title.txt", "description.bbcode.txt", "upload-instructions.txt", 
 NOTICE = "CONTRIBUTIONS-NOTICE.txt"
 RUNTIME_DOCS = (NOTICE, "WORKSHOP-README.txt")
 DLC_ID = re.compile(r"^[A-Z][A-Z0-9_]*$")
-EXPANSION_VERSIONS = ("1.0.36.9", "1.0.36.10")
+BILINGUAL_VERSION = "1.0.36.11"
+EXPANSION_VERSIONS = ("1.0.36.9", "1.0.36.10", BILINGUAL_VERSION)
+CATALOGS = {"docs/GEYSERS.md": "全部泉类型表.md", "docs/GEYSERS.en.md": "Geyser-Catalog.en.md"}
+LEGACY_TITLE = "自定义间歇泉 - 模型修改增强版"
+BILINGUAL_TITLE = LEGACY_TITLE + " | Customize Geyser Enhanced"
 
 
 def json_bytes(value):
@@ -104,9 +108,10 @@ def preview_size(path: Path):
 
 def workshop_profile(root: Path):
     profile = read_json(root / "config/workshop-release.json")
+    expected_title = BILINGUAL_TITLE if profile.get("version") == BILINGUAL_VERSION else LEGACY_TITLE
     if (profile.get("schema_version") != 1 or profile.get("bootstrap_schema_version") != 1 or
             profile.get("version") not in ("1.0.36.8", *EXPANSION_VERSIONS) or profile.get("static_id") != "CustomizeGeyser" or
-            profile.get("title") != "自定义间歇泉 - 模型修改增强版" or profile.get("api_version") != 2 or
+            profile.get("title") != expected_title or profile.get("api_version") != 2 or
             profile.get("minimum_supported_build") != 766087):
         raise BuildError("Workshop profile differs from the reviewed Customize Geyser identity contract")
     for field in ("required_dlc_ids", "forbidden_dlc_ids"):
@@ -137,6 +142,8 @@ def verify_patch(patch_root: Path, baseline_hash: str, version: str):
         raise BuildError("Workshop patch has not passed the required dormancy scheduling validation")
     if version in EXPANSION_VERSIONS and report.get("assertions", {}).get("expanded_runtime_registered") is not True:
         raise BuildError("Workshop patch has not passed the expanded runtime validation")
+    if version == BILINGUAL_VERSION and report.get("assertions", {}).get("bilingual_strings_registered") is not True:
+        raise BuildError("Workshop patch has not passed the bilingual strings validation")
     if set(report.get("files", {})) != set(DLL_NAMES):
         raise BuildError("Workshop patch report must contain exactly the two runtime assemblies")
     for name in DLL_NAMES:
@@ -155,6 +162,7 @@ def build(root: Path, art_root: Path, patch_root: Path, output: Path, preview: P
         raise BuildError(f"Output already exists; choose a fresh Workshop directory: {output}")
     profile = workshop_profile(root)
     expanded = profile["version"] in EXPANSION_VERSIONS
+    bilingual = profile["version"] == BILINGUAL_VERSION
     sources = load_sources(root, art_root, patch_root, expanded=expanded)
     patch_report = verify_patch(patch_root, sources["release"]["source_dll_sha256"], profile["version"])
     size = preview_size(preview)
@@ -191,6 +199,8 @@ def build(root: Path, art_root: Path, patch_root: Path, output: Path, preview: P
     copies.update({relative: path for path, relative in sources["resources"]})
     copies.update({path.relative_to(root).as_posix(): path for path in sources["notices"]})
     copies.update({name: root / "workshop" / name for name in RUNTIME_DOCS})
+    if bilingual:
+        copies.update({name: require_file(root / name) for name in CATALOGS})
     # Translated strings are generated exactly as in the checked manual payload.
     copies.pop("strings_zh.pot")
     content["strings_zh.pot"] = translated_strings(
@@ -200,6 +210,8 @@ def build(root: Path, art_root: Path, patch_root: Path, output: Path, preview: P
         raise BuildError("Generated and copied Workshop paths collide")
     expected = set(content) | set(copies)
     expected_count = 111 if expanded else 93
+    if bilingual:
+        expected_count += len(CATALOGS)
     if len(expected) != expected_count:
         raise BuildError(f"Workshop runtime differs from the reviewed {expected_count}-file allowlist")
     for relative, path in copies.items():
@@ -248,6 +260,7 @@ def copy_install_archive(stage: Path, output: Path, report: dict) -> None:
     if output.exists():
         raise BuildError(f"Copy-install archive already exists: {output}")
     payload = {}
+    bilingual = report["version"] == BILINGUAL_VERSION
     for relative, expected_hash in report["files"].items():
         if not relative.startswith("content/"):
             continue
@@ -255,13 +268,18 @@ def copy_install_archive(stage: Path, output: Path, report: dict) -> None:
         data = path.read_bytes()
         if hashlib.sha256(data).hexdigest() != expected_hash:
             raise BuildError(f"Workshop runtime changed before local export: {relative}")
-        payload["mods/local/CustomizeGeyserComplete/" + relative[len("content/"):]] = data
+        local_name = relative[len("content/"):]
+        if bilingual and local_name in CATALOGS:
+            payload[CATALOGS[local_name]] = data
+        else:
+            payload["mods/local/CustomizeGeyserComplete/" + local_name] = data
     if len(payload) != report["content_files"]:
         raise BuildError("Incomplete copy-install runtime")
     payload["使用说明.txt"] = require_file(ROOT / "package/新版复制安装.txt").read_bytes()
     payload["泉和储石说明.md"] = require_file(ROOT / "docs/OIL-FOOD.md").read_bytes()
-    catalog = require_file(ROOT / "docs/GEYSERS.md").read_text(encoding="utf-8")
-    payload["全部泉类型表.md"] = catalog.replace("(OIL-FOOD.md)", "(泉和储石说明.md)").encode("utf-8")
+    if not bilingual:
+        catalog = require_file(ROOT / "docs/GEYSERS.md").read_text(encoding="utf-8")
+        payload["全部泉类型表.md"] = catalog.replace("(OIL-FOOD.md)", "(泉和储石说明.md)").encode("utf-8")
     payload["SHA256SUMS.txt"] = "".join(
         f"{hashlib.sha256(data).hexdigest()}  {name}\n" for name, data in sorted(payload.items())
     ).encode("utf-8")

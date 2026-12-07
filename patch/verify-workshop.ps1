@@ -51,6 +51,17 @@ try {
             throw "Missing saved Mod Manager checkbox $name."
         }
     }
+    $generator = ($original.MainModule.Types | Where-Object FullName -eq 'CustomizeGeyser.GeyserGenericConfig_GenerateConfigs').Methods |
+        Where-Object Name -eq 'Postfix'
+    $localizationCalls = @($generator.Body.Instructions | Where-Object {
+        $_.Operand.FullName -eq 'System.Void CustomizeGeyserPortable.WorkshopLocalization::AddLocalizedGeyserStrings(System.String[])'
+    })
+    foreach ($resource in 'geyser-names-en.tsv','geyser-descriptions-en.tsv','CustomizeGeyser.json','expansion-geysers.json') {
+        if ($helper.MainModule.Resources.Name -notcontains "CustomizeGeyser.$resource") {
+            throw "Missing embedded bilingual resource $resource."
+        }
+    }
+    if ($localizationCalls.Count -ne 2) { throw 'Geyser species name and description must use the localization hook.' }
     $timingType = $helper.MainModule.Types | Where-Object FullName -eq 'CustomizeGeyserPortable.GeyserDormancySchedule'
     $timingInstall = $timingType.Methods | Where-Object Name -eq 'Install'
     $registrations = @($timingInstall.Body.Instructions | Where-Object { $_.Operand.DeclaringType.FullName -eq 'HarmonyLib.Harmony' -and $_.Operand.Name -eq 'Patch' })
@@ -72,7 +83,7 @@ try {
         schema_version = 1; status = 'passed'; version = $version
         source_dll_sha256 = '6e8f5b81a9878668fecc86883b17bbd6502c456b07cebe3e5e3a419116c4e5bb'
         files = $files
-        assertions = [ordered]@{ bootstrap_before_config = $true; active_dlc_conflicts_before_write = $true; source_identity_preserved = $true; previous_patches_preserved = $true; dormancy_schedule_registered = $true; expanded_runtime_registered = $true }
+        assertions = [ordered]@{ bootstrap_before_config = $true; active_dlc_conflicts_before_write = $true; source_identity_preserved = $true; previous_patches_preserved = $true; dormancy_schedule_registered = $true; expanded_runtime_registered = $true; bilingual_strings_registered = $true }
     }
     $report | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $PatchRoot 'workshop-patch-validation.json') -Encoding UTF8
     'PASS Workshop bootstrap precedes singleton read; current-DLC conflicts precede config writes; geyser timing hooks registered; saved identity and existing patches preserved.'

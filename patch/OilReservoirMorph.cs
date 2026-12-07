@@ -53,7 +53,7 @@ namespace CustomizeGeyserPortable
 
         private static void WarnUnavailable()
         {
-            UnityEngine.Debug.LogWarning("[CustomizeGeyserPortable] 储油石变形暂不可用：未找到匹配的原版或变形接口。");
+            UnityEngine.Debug.LogWarning(WorkshopLocalization.Text("[CustomizeGeyserPortable] 储油石变形暂不可用：未找到匹配的原版或变形接口。", "[CustomizeGeyserPortable] Oil Reservoir morphing is unavailable. The compatible game or mod interface could not be found."));
         }
 
         internal static bool MorphIsEnabled()
@@ -87,16 +87,16 @@ namespace CustomizeGeyserPortable
         internal static string GetDestinationBlockReason(GameObject source, GameObject target)
         {
             if (source == null)
-                return "来源地质特征不可用。";
+                return WorkshopLocalization.Text("来源地质特征不可用。", "The source geological feature is unavailable.");
             int origin = Grid.PosToCell(source);
             if (!Grid.IsValidCell(origin) || !Grid.IsVisible(origin) ||
                 Grid.Objects[origin, (int)ObjectLayer.Building] != source)
-                return "先露出地质特征，再尝试变形。";
+                return WorkshopLocalization.Text("先露出地质特征，再尝试变形。", "Uncover the geological feature before morphing it.");
 
             OccupyArea targetArea = target == null ? null : target.GetComponent<OccupyArea>();
             CellOffset[] offsets = targetArea == null ? null : targetArea.OccupiedCellsOffsets;
             if (offsets == null || offsets.Length == 0)
-                return "该间歇泉类型在当前游戏内容中不可用。";
+                return WorkshopLocalization.Text("该间歇泉类型在当前游戏内容中不可用。", "This geyser type is unavailable with the current game content.");
 
             Vector2I start = Grid.CellToXY(origin);
             byte world = Grid.WorldIdx[origin];
@@ -105,15 +105,15 @@ namespace CustomizeGeyserPortable
                 int x = start.x + offset.x;
                 int y = start.y + offset.y;
                 if (x < 0 || y < 0 || x >= Grid.WidthInCells || y >= Grid.HeightInCells)
-                    return "该类型的占地超出地图范围。";
+                    return WorkshopLocalization.Text("该类型的占地超出地图范围。", "This type does not fit within the map boundaries.");
                 int cell = Grid.XYToCell(x, y);
                 if (Grid.WorldIdx[cell] != world || Grid.IsSolidCell(cell))
-                    return "清出该类型需要的空间，再变形。";
+                    return WorkshopLocalization.Text("清出该类型需要的空间，再变形。", "Clear the space needed for this type before morphing.");
                 GameObject building = Grid.Objects[cell, (int)ObjectLayer.Building];
                 if ((building != null && building != source) ||
                     Grid.Objects[cell, (int)ObjectLayer.Plants] != null ||
                     Grid.Objects[cell, (int)ObjectLayer.AttachableBuilding] != null)
-                    return "该类型的占地已有建筑或植物。请清出空间或选择其他类型。";
+                    return WorkshopLocalization.Text("该类型的占地已有建筑或植物。请清出空间或选择其他类型。", "Buildings or plants occupy the target area. Clear the space or choose another type.");
             }
             return null;
         }

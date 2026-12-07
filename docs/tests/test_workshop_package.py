@@ -30,8 +30,10 @@ class WorkshopPackageTests(unittest.TestCase):
         shutil.copytree(REPO / "workshop", self.root / "workshop")
         self.profile_path = self.root / "config/workshop-release.json"
         self.profile = WORKSHOP.read_json(self.profile_path)
-        self.profile.update(version="1.0.36.8", dlc_audit_status="verified-local-data", required_dlc_ids=["EXPANSION1_ID"])
+        self.profile.update(version="1.0.36.8", title=WORKSHOP.LEGACY_TITLE,
+                            dlc_audit_status="verified-local-data", required_dlc_ids=["EXPANSION1_ID"])
         self.save_profile()
+        (self.root / "workshop/title.txt").write_text(WORKSHOP.LEGACY_TITLE + "\n", encoding="utf-8")
         self.patch_report = {
             "schema_version": 1, "status": "passed", "version": "1.0.36.8",
             "source_dll_sha256": WORKSHOP.read_json(self.root / "config/release.json")["source_dll_sha256"],
@@ -127,6 +129,13 @@ class WorkshopPackageTests(unittest.TestCase):
         self.patch_report["assertions"].pop("dormancy_schedule_registered")
         self.save_patch_report()
         self.refused("dormancy scheduling validation")
+
+    def test_bilingual_patch_requires_species_strings_validation(self):
+        self.patch_report["version"] = WORKSHOP.BILINGUAL_VERSION
+        self.patch_report["assertions"]["expanded_runtime_registered"] = True
+        self.save_patch_report()
+        with self.assertRaisesRegex(WORKSHOP.BuildError, "bilingual strings validation"):
+            WORKSHOP.verify_patch(self.patch, self.patch_report["source_dll_sha256"], WORKSHOP.BILINGUAL_VERSION)
 
     def test_dll_modified_after_validation_is_rejected(self):
         (self.patch / "CustomizeGeyser.dll").write_bytes(b"MZ wrong assembly")

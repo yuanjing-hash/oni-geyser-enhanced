@@ -1,4 +1,4 @@
-自定义间歇泉 - 模型修改增强版 1.0.36.10 — 工坊配置说明
+自定义间歇泉 - 模型修改增强版 1.0.36.11 — 工坊配置说明
 
 需要 Spaced Out!（眼冒金星）并在眼冒金星模式下使用。
 先停用本地同名模组、原 Customize Geyser 与 More Geysers，再启用本工坊条目并按提示重启。
@@ -42,3 +42,11 @@
   - 已露出的泉和储石都能用右下角的间歇泉改造菜单选择 57 种配置泉、原版储油石及 10 种资源储石。
   - 启用海洋行星包时，原版潮汐泉也会列出。食材、储石生成选项关闭，或随机权重为零时，仍可手动切换。
   - 储石保留单独的储层快捷按钮。已安装相关设备或留有施工蓝图时，先移除设备或取消蓝图。
+
+English · Workshop installation
+
+Enable the Workshop mod after disabling a duplicate local install, the original Customize Geyser and More Geysers. Restart if prompted. This build requires Spaced Out! (game build 766087 or later). Tidal Spring conversion requires The Aquatic Planet Pack in the current save.
+
+The game language selects Chinese or English automatically. The Chinese and English geyser catalogs are included in the docs folder.
+
+Optional settings live in Documents/Klei/OxygenNotIncluded/mods/CustomizeGeyser.json. Existing custom settings take precedence. The mod backs up a configuration before replacing or migrating it.

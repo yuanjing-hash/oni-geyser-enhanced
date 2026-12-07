@@ -44,7 +44,7 @@ namespace CustomizeGeyserPortable
             if (create == null || register == null || forceEmit == null || blocked == null || unblocked == null ||
                 describe == null || highlanderInit == null || randomTypes == null || randomWeights == null ||
                 randomTypes.FieldType != typeof(HashedString[]) || randomWeights.FieldType != typeof(int[]))
-                throw new InvalidOperationException("食材泉无法挂接已知的间歇泉接口。请检查游戏版本。");
+                throw new InvalidOperationException(WorkshopLocalization.Text("食材泉无法挂接已知的间歇泉接口。请检查游戏版本。", "Food geysers could not hook into the geyser interface. Check the game version."));
 
             signalBlocked = (Action<ElementEmitter>)Delegate.CreateDelegate(typeof(Action<ElementEmitter>), blocked);
             signalUnblocked = (Action<ElementEmitter>)Delegate.CreateDelegate(typeof(Action<ElementEmitter>), unblocked);
@@ -138,8 +138,11 @@ namespace CustomizeGeyserPortable
             string name = ingredient.GetProperName();
             string rate = GameUtil.GetFormattedMass(emitter.outputElement.massGenerationRate, GameUtil.TimeSlice.PerSecond);
             string temperature = GameUtil.GetFormattedTemperature(primary.InternalTemperature);
-            descriptors[__state] = new Descriptor(name + "：" + rate + "，" + temperature,
-                "喷发时产出可正常储存和烹饪的" + name + "。食材沿用游戏原有的初始温度和保鲜规则。",
+            string output = String.Format(WorkshopLocalization.Text("{0}：{1}，{2}", "{0}: {1}, {2}"),
+                name, rate, temperature);
+            descriptors[__state] = new Descriptor(output,
+                String.Format(WorkshopLocalization.Text("喷发时产出可正常储存和烹饪的{0}。食材沿用游戏原有的初始温度和保鲜规则。",
+                    "Produces {0} that can be stored or cooked. The food follows the game's normal starting temperature and freshness rules."), name),
                 Descriptor.DescriptorType.Effect, false);
         }
     }

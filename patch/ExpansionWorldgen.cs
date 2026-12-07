@@ -33,10 +33,10 @@ namespace CustomizeGeyserPortable
             if (settingsInstance == null || foodEnabled == null || reservoirsEnabled == null || weights == null || initialize == null || spawn == null)
                 throw new InvalidOperationException("The expanded world-generation options do not match the bundled game hooks.");
 
-            Strings.Add("CustomizeGeyser.LOCSTRINGS.GenerateFoodGeysers_Title", "地图自动生成食材泉");
-            Strings.Add("CustomizeGeyser.LOCSTRINGS.GenerateFoodGeysers_ToolTip", "开启后按 RNGTable 权重参与随机泉的生成。关闭时仍可在右下角切换成食材泉。修改后重启。");
-            Strings.Add("CustomizeGeyser.LOCSTRINGS.GenerateResourceReservoirs_Title", "地图自动生成资源储石");
-            Strings.Add("CustomizeGeyser.LOCSTRINGS.GenerateResourceReservoirs_ToolTip", "开启后在新生成星体的储油石位置加入可接油井的资源储石。关闭时仍可手动切换。修改后重启。");
+            Strings.Add("CustomizeGeyser.LOCSTRINGS.GenerateFoodGeysers_Title", WorkshopLocalization.Text("地图自动生成食材泉", "Generate Food Geysers"));
+            Strings.Add("CustomizeGeyser.LOCSTRINGS.GenerateFoodGeysers_ToolTip", WorkshopLocalization.Text("开启后按 RNGTable 权重参与随机泉的生成。关闭时仍可在右下角切换成食材泉。修改后重启。", "Include food geysers in random geyser generation using the RNGTable weights. Food geysers can still be selected from the morph menu when disabled. Restart after changing this setting."));
+            Strings.Add("CustomizeGeyser.LOCSTRINGS.GenerateResourceReservoirs_Title", WorkshopLocalization.Text("地图自动生成资源储石", "Generate Resource Reservoirs"));
+            Strings.Add("CustomizeGeyser.LOCSTRINGS.GenerateResourceReservoirs_ToolTip", WorkshopLocalization.Text("开启后在新生成星体的储油石位置加入可接油井的资源储石。关闭时仍可手动切换。修改后重启。", "Generate resource reservoirs that accept an Oil Well at oil reservoir sites on newly generated planetoids. Reservoirs can still be selected from the morph menu when disabled. Restart after changing this setting."));
 
             harmony.Patch(initialize, prefix: Patch("BeforeInitializeWeights"), finalizer: Patch("AfterInitializeWeights"));
             harmony.Patch(spawn, postfix: Patch("AfterGenerateWorldMobs"));

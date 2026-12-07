@@ -28,18 +28,24 @@ if ($OutputDirectory) {
 }
 $helperPath = Join-Path $outputRoot 'CustomizeGeyserPortable.dll'
 $compileReferences = @("/reference:$(Join-Path $GameManaged '0Harmony.dll')", "/reference:$(Join-Path $GameManaged 'UnityEngine.CoreModule.dll')")
+$compileOptions = @()
 $compileSources = @((Join-Path $PSScriptRoot 'MorphLabels.cs'), (Join-Path $PSScriptRoot 'ModManagerCompatibility.cs'))
 if ($Workshop) {
     $compileReferences += @("/reference:$(Join-Path $GameManaged 'Assembly-CSharp.dll')", "/reference:$(Join-Path $GameManaged 'Assembly-CSharp-firstpass.dll')", "/reference:$(Join-Path $GameManaged 'Newtonsoft.Json.dll')",
         "/reference:$(Join-Path $GameManaged 'UnityEngine.UI.dll')")
+    $compileOptions += '/define:WORKSHOP'
+    $configRoot = Join-Path (Split-Path -Parent $PSScriptRoot) 'config'
+    foreach ($resource in 'geyser-names-en.tsv','geyser-descriptions-en.tsv','CustomizeGeyser.json','expansion-geysers.json') {
+        $compileOptions += "/resource:$(Join-Path $configRoot $resource),CustomizeGeyser.$resource"
+    }
     $compileSources += @((Join-Path $PSScriptRoot 'WorkshopBootstrap.cs'), (Join-Path $PSScriptRoot 'WorkshopEntry.cs'), (Join-Path $PSScriptRoot 'GeyserDormancySchedule.cs'),
         (Join-Path $PSScriptRoot 'OilReservoirMorph.cs'), (Join-Path $PSScriptRoot 'FoodGeyserRuntime.cs'), (Join-Path $PSScriptRoot 'NativeFeatureMorph.cs'),
-        (Join-Path $PSScriptRoot 'ReservoirVariants.cs'), (Join-Path $PSScriptRoot 'ExpansionWorldgen.cs'))
+        (Join-Path $PSScriptRoot 'ReservoirVariants.cs'), (Join-Path $PSScriptRoot 'ExpansionWorldgen.cs'), (Join-Path $PSScriptRoot 'WorkshopLocalization.cs'))
 }
 if (Test-Path -LiteralPath (Join-Path $GameManaged 'netstandard.dll')) {
     $compileReferences += "/reference:$(Join-Path $GameManaged 'netstandard.dll')"
 }
-& $compiler /nologo /target:library /optimize+ "/out:$helperPath" @compileReferences @compileSources
+& $compiler /nologo /target:library /optimize+ "/out:$helperPath" @compileOptions @compileReferences @compileSources
 if ($LASTEXITCODE -ne 0) { throw 'Failed to build the label helper.' }
 
 Add-Type -Path $CecilPath
@@ -156,6 +162,16 @@ if ($Workshop) {
 $il.Emit($op::Ret)
 
 if ($Workshop) {
+    $generator = ($module.Types | Where-Object FullName -eq 'CustomizeGeyser.GeyserGenericConfig_GenerateConfigs').Methods |
+        Where-Object Name -eq 'Postfix'
+    $nameAndDescription = @($generator.Body.Instructions | Where-Object {
+        $_.Operand.FullName -eq 'System.Void Strings::Add(System.String[])'
+    })
+    if ($nameAndDescription.Count -ne 2) { throw 'The upstream geyser species string registrations changed.' }
+    $localization = $helper.MainModule.Types | Where-Object FullName -eq 'CustomizeGeyserPortable.WorkshopLocalization'
+    $addLocalizedStrings = $module.ImportReference(($localization.Methods | Where-Object Name -eq 'AddLocalizedGeyserStrings'))
+    foreach ($instruction in $nameAndDescription) { $instruction.Operand = $addLocalizedStrings }
+
     # BaseSettings<T> is beforefieldinit. OnLoad alone is too late on runtimes
     # that eagerly initialize its singleton while JIT-compiling the entry.
     $settings = $module.Types | Where-Object FullName -eq 'Shared.BaseSettings`1'

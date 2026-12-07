@@ -45,7 +45,7 @@ namespace CustomizeGeyserPortable
             if (load == null || stock == null || converterSpawn == null || convert == null || capSpawn == null ||
                 register == null || pressureAdd == null || pressureRelease == null)
             {
-                UnityEngine.Debug.LogWarning("[CustomizeGeyserPortable] 储液石暂不可用：未找到匹配的原版油井接口。");
+                UnityEngine.Debug.LogWarning(WorkshopLocalization.Text("[CustomizeGeyserPortable] 储液石暂不可用：未找到匹配的原版油井接口。", "[CustomizeGeyserPortable] Resource reservoirs are unavailable. The compatible Oil Well interface could not be found."));
                 return;
             }
 
@@ -58,7 +58,7 @@ namespace CustomizeGeyserPortable
             harmony.Patch(stock, postfix: Hook("AddMenuToStock"));
             harmony.Patch(load, prefix: Hook("IncludeReservoirConfig"));
             for (int index = 0; index < SelectionCount; index++)
-                MorphLabels.Register(GetDestinationId(index), GetDestinationName(index));
+                MorphLabels.Register(GetDestinationId(index), GetChineseName(index));
             installed = true;
         }
 
@@ -218,6 +218,13 @@ namespace CustomizeGeyserPortable
 
         internal static string GetDestinationName(int index)
         {
+            string chinese = GetChineseName(index);
+            return WorkshopLocalization.IsChinese ? chinese :
+                WorkshopLocalization.EnglishName(GetDestinationId(index), chinese);
+        }
+
+        private static string GetChineseName(int index)
+        {
             return index < Types.Length ? Types[index].Name : "原版储油石";
         }
 
@@ -237,24 +244,24 @@ namespace CustomizeGeyserPortable
         {
             BuildingAttachPoint hardpoint = source.GetComponent<BuildingAttachPoint>();
             if (hardpoint == null || hardpoint.points == null || hardpoint.points.Length == 0)
-                return "这座储层的连接点不可用。";
+                return WorkshopLocalization.Text("这座储层的连接点不可用。", "This reservoir's attachment point is unavailable.");
             foreach (BuildingAttachPoint.HardPoint point in hardpoint.points)
                 if (point.attachedBuilding != null)
-                    return "先拆除油井盖或取消其施工蓝图。";
+                    return WorkshopLocalization.Text("先拆除油井盖或取消其施工蓝图。", "Deconstruct the Oil Well or cancel its construction first.");
             var occupy = source.GetComponent<OccupyArea>();
             int[] occupied = occupy == null ? null : occupy.GetOccupiedGridCells();
             if (occupied == null || occupied.Length == 0)
-                return "这座储层的占地不可用。";
+                return WorkshopLocalization.Text("这座储层的占地不可用。", "The reservoir's footprint is unavailable.");
             foreach (int cell in occupied)
                 if (Grid.IsValidCell(cell) && Grid.Objects[cell, (int)ObjectLayer.AttachableBuilding] != null)
-                    return "先拆除油井盖或取消其施工蓝图。";
+                    return WorkshopLocalization.Text("先拆除油井盖或取消其施工蓝图。", "Deconstruct the Oil Well or cancel its construction first.");
             return null;
         }
 
         internal static string GetSwitchBlockReason(GameObject source, GameObject target)
         {
             if (target != null && target.PrefabID() == source.PrefabID())
-                return "这座储层已经是该类型。";
+                return WorkshopLocalization.Text("这座储层已经是该类型。", "This reservoir is already the selected type.");
             return GetSourceBlockReason(source) ?? OilReservoirMorph.GetDestinationBlockReason(source, target);
         }
 
@@ -273,11 +280,12 @@ namespace CustomizeGeyserPortable
                 var prefabs = new List<GameObject>(Types.Length);
                 foreach (Reservoir resource in Types)
                 {
-                    string description = "可搭建原版油井盖抽取。抽取时，液体从井口排到地面，压力气体由油井盖释放。";
+                    string description = WorkshopLocalization.Text("可搭建原版油井盖抽取。抽取时，液体从井口排到地面，压力气体由油井盖释放。", "Build an Oil Well to extract resources. The liquid pours onto the ground and the Oil Well releases the pressure gas.");
+                    string name = WorkshopLocalization.IsChinese ? resource.Name : WorkshopLocalization.EnglishName(resource.PrefabId, resource.Name);
                     Strings.Add(new[] {
-                        "STRINGS.CREATURES.SPECIES." + resource.PrefabId.ToUpperInvariant() + ".NAME", resource.Name
+                        "STRINGS.CREATURES.SPECIES." + resource.PrefabId.ToUpperInvariant() + ".NAME", name
                     });
-                    GameObject entity = EntityTemplates.CreatePlacedEntity(resource.PrefabId, resource.Name, description,
+                    GameObject entity = EntityTemplates.CreatePlacedEntity(resource.PrefabId, name, description,
                         2000f, Assets.GetAnim("geyser_side_oil_kanim"), "off", Grid.SceneLayer.BuildingBack, 4, 2,
                         TUNING.BUILDINGS.DECOR.BONUS.TIER1, TUNING.NOISE_POLLUTION.NOISY.TIER5,
                         SimHashes.Creature, null, 293f);
@@ -349,9 +357,9 @@ namespace CustomizeGeyserPortable
             string block = ReservoirVariants.GetSwitchBlockReason(gameObject, destination);
             string name = ReservoirVariants.GetDestinationName(index);
             Game.Instance.userMenu.AddButton(gameObject, new KIconButtonMenu.ButtonInfo("action_morph_type",
-                "储层类型 · " + name, Next, global::Action.NumActions, tooltipText: "选择使用原版油井盖抽取的储层类型"), 3f);
+                WorkshopLocalization.Text("储层类型 · ", "Reservoir Type · ") + name, Next, global::Action.NumActions, tooltipText: WorkshopLocalization.Text("选择使用原版油井盖抽取的储层类型", "Choose a reservoir type that can be extracted with an Oil Well")), 3f);
             Game.Instance.userMenu.AddButton(gameObject, new KIconButtonMenu.ButtonInfo("action_morph_geyser",
-                "切换储层", Replace, global::Action.NumActions, tooltipText: block ?? "确认转换这座储层。",
+                WorkshopLocalization.Text("切换储层", "Morph Reservoir"), Replace, global::Action.NumActions, tooltipText: block ?? WorkshopLocalization.Text("确认转换这座储层。", "Confirm this reservoir morph."),
                 is_interactable: block == null), 4f);
         }
 

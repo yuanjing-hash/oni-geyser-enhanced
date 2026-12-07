@@ -31,7 +31,8 @@ foreach ($id in $configuredIds + @('molten_niobium', 'GeyserGeneric_molten_niobi
 }
 
 $getReservoirId = $reservoir.GetMethod('GetDestinationId', $flags)
-$getReservoirName = $reservoir.GetMethod('GetDestinationName', $flags)
+$getReservoirName = $reservoir.GetMethod('GetChineseName', $flags)
+$getName = $labels.GetMethod('GetName', $flags)
 $reservoirCount = $reservoir.GetProperty('SelectionCount', $flags).GetValue($null)
 $reservoirIds = [string[]]@(for ($i = 0; $i -lt $reservoirCount; $i++) {
     $getReservoirId.Invoke($null, @($i))
@@ -56,8 +57,10 @@ function Assert-Catalog([bool]$activeTide, [string[]]$expected) {
         if ($index -lt 0 -or $actual[$index] -cne $id) { throw "Could not restore a saved reservoir target: $id" }
         $name = $getReservoirName.Invoke($null, @($i))
         $labels.GetMethod('Register', $flags).Invoke($null, @($id, $name))
-        $display = $labels.GetMethod('Format').Invoke($null, @($actual[$index], 'fallback', $index, $actual.Count))
-        if ($display -cne "[$($index+1)/$($actual.Count)] $name") { throw "Invalid label for $id" }
+        $display = $getName.Invoke($null, @($actual[$index], 'fallback', $true))
+        if ($display -cne $name) { throw "Invalid Chinese label for $id" }
+        $english = $getName.Invoke($null, @($actual[$index], 'fallback', $false))
+        if ($english -notmatch ' Reservoir$') { throw "Invalid English label for $id" }
     }
 }
 Assert-Catalog $false ($configuredIds + $expectedReservoirs)
@@ -67,4 +70,4 @@ if ($list.Count -ne 61 -or $idField.GetValue($list[57]) -cne 'molten_niobium' -o
 Add-Configured 'player_custom_geyser'
 Assert-Catalog $false ($configuredIds + @('player_custom_geyser') + $expectedReservoirs)
 
-Write-Output 'PASS: 68/69 unique shipped morph options, all 11 native reservoirs, DLC-gated tide, Chinese labels, saved IDs, duplicate removal and unchanged configured registry.'
+Write-Output 'PASS: 68/69 unique shipped morph options, all 11 native reservoirs, DLC-gated tide, bilingual labels, saved IDs, duplicate removal and unchanged configured registry.'

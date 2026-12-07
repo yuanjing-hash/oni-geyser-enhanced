@@ -22,6 +22,13 @@ try {
     $output = $mod.MainModule.GetType('CustomizeGeyserPortable.FoodGeyserOutput')
     Expect-Call $runtime 'AttachFoodOutput' '::AddOrGet<CustomizeGeyserPortable.FoodGeyserOutput>(UnityEngine.GameObject)'
     Expect-Call $runtime 'AllowHighlanderReplacement' '::HasRemainingMapWeight(HashedString,HashedString[],System.Int32[])'
+    $describe = $runtime.Methods | Where-Object Name -eq 'DescribeFoodOutput'
+    if (!($describe.Body.Instructions | Where-Object {
+        $_.Operand -is [Mono.Cecil.MethodReference] -and
+        $_.Operand.FullName -eq 'System.String CustomizeGeyserPortable.WorkshopLocalization::Text(System.String,System.String)' -and
+        $_.Previous.Operand -eq '{0}: {1}, {2}' -and
+        $_.Previous.Previous.Operand -eq '{0}：{1}，{2}'
+    })) { throw 'Food output must format name, rate and temperature with locale-specific punctuation.' }
     Expect-Call $output 'Sim200ms' '::get_IsSimActive()'
     Expect-Call $output 'Sim200ms' '::SetOutletBlocked(ElementEmitter,System.Boolean)'
     Expect-Call $output 'Sim200ms' '::set_InternalTemperature(System.Single)'

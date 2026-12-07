@@ -1,5 +1,23 @@
-1.0.36.10 统一泉和储石切换
+1.0.36.11 · 中英双语
 
-- 右下角的改造菜单可以在 57 种配置泉和 11 种油井储石之间切换。启用海洋行星包的存档还可选原版潮汐泉。
-- 食材泉和资源储石的地图生成开关仍默认关闭，随机权重为零的类型也可手动切换。
-- 合并原先重复列出的铌火山选项。保留储石的快捷切换，以及油井、涡轮和施工蓝图的检查。
+- 游戏界面随游戏语言切换。中文游戏显示中文，其余语言使用英文。
+- 泉、火山、储石、潮汐泉名称及内置说明提供英文。中英两份完整类型表各含 69 个内置目标。
+- 工坊介绍和更新说明增加英文。既有存档 ID 和玩家配置继续使用。
+
+1.0.36.10 · 统一泉和储石切换
+
+- 同一菜单支持 57 种配置泉、11 种油井储石，以及水生星球包启用时的潮汐泉。
+- 食材泉和资源储石默认不随地图生成，仍可手动切换。合并重复的铌火山选项。
+
+English
+
+1.0.36.11 · Chinese and English support
+
+- Added automatic game-language support. Chinese game locales use Chinese. Other locales use English.
+- Added English names and built-in descriptions for geysers, volcanoes, reservoirs, and the Tidal Spring. Complete Chinese and English catalogs list all 69 built-in targets.
+- Added English Workshop copy and release notes. Existing save IDs and settings carry over.
+
+1.0.36.10 · Unified conversion picker
+
+- One picker now covers 57 configurable geysers and 11 oil-well reservoirs, plus the Tidal Spring when The Aquatic Planet Pack is active.
+- Food geysers and resource reservoirs remain off by default for world generation and available for manual conversion. Removed the duplicate Niobium Volcano menu option.

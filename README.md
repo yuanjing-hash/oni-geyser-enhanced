@@ -10,7 +10,7 @@
 
 - Steam 玩家可以直接订阅 [创意工坊条目](https://steamcommunity.com/sharedfiles/filedetails/?id=3850475993)。
 - 手动安装请到 [GitHub Releases](https://github.com/yuanjing-hash/oni-geyser-enhanced/releases/tag/v1.0.36.7) 的 Assets 下载 `oni-geyser-enhanced-v1.0.36.7.zip`。同页的 Source code 压缩包供源码构建使用。
-- 查询泉、油井储石和潮汐泉的名称、产物、温度和来源，可查阅[全部 69 种可切换类型](docs/GEYSERS.md)。
+- 查阅 69 种可切换类型的名称、产物、温度和内部 ID。[中文泉水表](docs/GEYSERS.md) · [English geyser catalog](docs/GEYSERS.en.md)
 
 ## 功能与资源范围
 

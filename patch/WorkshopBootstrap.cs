@@ -13,7 +13,7 @@ namespace CustomizeGeyserPortable
     // No game state or upstream settings types: this runs before their singleton is read.
     public static class WorkshopBootstrap
     {
-        public const string PackageVersion = "1.0.36.10";
+        public const string PackageVersion = "1.0.36.11";
         private const int SettingsVersion = 13;
         private static readonly string[] ExpansionIds = { "petroleum_reservoir_vent", "sleet_wheat_geyser", "pincha_pepper_geyser",
             "mushroom_geyser", "liquid_hydrogen_spring", "liquid_oxygen_spring" };
@@ -38,7 +38,7 @@ namespace CustomizeGeyserPortable
                 if (!String.IsNullOrEmpty(mod.ContentPath) && String.Equals(own,
                     Path.GetFullPath(mod.ContentPath).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar), paths)) continue;
                 if (mod.StaticId == "CustomizeGeyser" || mod.Id == "1861107947" || mod.Id == "3829424242" || mod.Id == "CustomizeGeyserComplete")
-                    throw new InvalidOperationException("模型修改增强版：请先停用本地副本、原 Customize Geyser 和 More Geysers，再重启游戏。冲突条目: " + mod.Id + ". Configuration was not changed.");
+                    throw new InvalidOperationException("模型修改增强版：请先停用本地副本、原 Customize Geyser 和 More Geysers，再重启游戏。冲突条目: " + mod.Id + ". Disable duplicate local, Customize Geyser, and More Geysers copies, then restart. Configuration was not changed.");
             }
         }
 

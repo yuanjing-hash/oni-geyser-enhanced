@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Collections;
 using System.Reflection;
@@ -86,11 +86,28 @@ namespace CustomizeGeyserPortable
 
         public static string Format(string id, string fallback, int index, int count)
         {
+#if WORKSHOP
+            string name = GetName(id, fallback, WorkshopLocalization.IsChinese);
+#else
+            string name = GetName(id, fallback, true);
+#endif
+            return "[" + (index + 1) + "/" + count + "] " + name;
+        }
+
+        internal static string GetName(string id, string fallback, bool chinese)
+        {
             string normalized = Normalize(id);
             string name;
+#if WORKSHOP
+            if (WorkshopLocalization.TryGetCustomPickerName(normalized, out name) && !String.IsNullOrEmpty(name))
+                return name;
+            if (!chinese)
+                name = WorkshopLocalization.EnglishName(normalized, fallback);
+            else
+#endif
             if (!Names.TryGetValue(normalized, out name))
-                name = String.IsNullOrEmpty(fallback) ? normalized : fallback;
-            return "[" + (index + 1) + "/" + count + "] " + name;
+                name = fallback;
+            return String.IsNullOrEmpty(name) ? normalized : name;
         }
 
         // Called after the first loaded geyser initializes. This observes game state only.
