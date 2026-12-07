@@ -1,8 +1,8 @@
 # Customize Geyser Enhanced · Complete English catalog
 
-This catalog lists all **69 built-in conversion targets** for version 1.0.36.11. There are **68 regular choices** and one Tidal Spring when The Aquatic Planet Pack is active for the save. Spaced Out! is required for this mod.
+This catalog lists all **70 built-in conversion targets** for version 1.0.36.12. There are **68 regular choices** plus the Tidal Spring and Thermal Gas Fissure when The Aquatic Planet Pack is active for the save. Spaced Out! is required for this mod.
 
-Enable Geyser Morph and select an exposed feature to change its type. Oil-well and turbine attachments can prevent conversion. World-generation settings and weights do not hide manual conversion choices. Temperatures are nominal outlet temperatures in degrees Celsius. The menu may order entries differently.
+Enable Geyser Morph and select an exposed feature to change its type. Oil Wells, Tidal Turbines and Marine Drills can prevent conversion when attached or planned. World-generation settings and weights do not hide manual conversion choices. Temperatures are nominal outlet temperatures in degrees Celsius. The menu may order entries differently.
 
 ## 1–57 · Configurable geysers
 
@@ -68,9 +68,9 @@ The preset includes 12 gas vents, 21 liquid sources, 21 volcanoes and 3 food gey
 | 56 | Liquid Hydrogen Spring | Liquid Hydrogen | -256 | Liquid source | Added here | Custom animation | `liquid_hydrogen_spring` |
 | 57 | Liquid Oxygen Spring | Liquid Oxygen | -190 | Liquid source | Added here | Custom animation | `liquid_oxygen_spring` |
 
-## 58–69 · Oil-well reservoirs and Tidal Spring
+## 58–70 · Oil-well reservoirs and aquatic features
 
-The stock Oil Reservoir and all 10 resource reservoirs use the native Oil Well and discharge liquid onto the ground. The three gas-named reservoirs discharge water and release their named gas under the native pressure-release behavior. The Tidal Spring keeps its native intake and discharge and needs The Aquatic Planet Pack. Resource reservoirs are off by default for world generation.
+The stock Oil Reservoir and all 10 resource reservoirs use the native Oil Well and discharge liquid onto the ground. The three gas-named reservoirs discharge water and release their named gas under the native pressure-release behavior. The Tidal Spring keeps its native intake and discharge. The submerged Thermal Gas Fissure emits Natural Gas and accumulates Sulfur, which a Marine Drill clears. Both aquatic features need The Aquatic Planet Pack. Resource reservoirs are off by default for world generation.
 
 | No. | English name | Liquid output or behavior | Temperature (°C) | Oil-well pressure gas | Default world generation | Internal ID |
 |---:|---|---|---:|---|---|---|
@@ -86,10 +86,11 @@ The stock Oil Reservoir and all 10 resource reservoirs use the native Oil Well a
 | 67 | Carbon Dioxide Reservoir | Water | 20 | Carbon Dioxide | Off | `OniReservoirCarbonDioxide` |
 | 68 | Oxygen Reservoir | Water | 20 | Oxygen | Off | `OniReservoirOxygen` |
 | 69 | Tidal Spring | Intakes, stores and expels liquid | Stock tidal behavior | — | Aquatic Planet Pack maps | `SmallReefGeyser` |
+| 70 | Thermal Gas Fissure | Natural Gas and sulfur buildup | 100 (Natural Gas) | — | Aquatic Planet Pack maps | `UnderwaterVent` |
 
 ## Similar names worth checking
 
 - The two Steel Volcanoes and the two Glass Volcanoes are distinguished by temperature.
 - Super Coolant Spring emits at -35.15 °C. Super Coolant Geyser emits at 400 °C.
 - Petroleum Geyser erupts refined petroleum directly. Petroleum Reservoir uses an Oil Well to extract refined petroleum. The stock Oil Reservoir produces crude oil.
-- The older Highlander retroactive randomization option can reroll some ordinary sources when enabled. The native oil reservoirs and Tidal Spring use their separate game systems.
+- The older Highlander retroactive randomization option can reroll some ordinary sources when enabled. The native oil reservoirs, Tidal Spring and Thermal Gas Fissure use their own game systems.

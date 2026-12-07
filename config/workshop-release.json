@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "version": "1.0.36.11",
+  "version": "1.0.36.12",
   "title": "自定义间歇泉 - 模型修改增强版 | Customize Geyser Enhanced",
-  "description": "57 种泉、11 种油井储石和可选潮汐泉。 | 57 geysers, 11 Oil Well reservoirs, and an optional Tidal Spring.",
+  "description": "57 种配置泉、11 种油井储石，启用海洋行星包时另有潮汐泉和热气裂缝。 | 57 configurable geysers, 11 Oil Well reservoirs, and two Aquatic Planet Pack features.",
   "static_id": "CustomizeGeyser",
   "minimum_supported_build": 766087,
   "api_version": 2,
@@ -11,6 +11,6 @@
   ],
   "forbidden_dlc_ids": [],
   "dlc_audit_status": "verified-local-data",
-  "runtime_acceptance": "pending: in-game and Steam subscription verification for bilingual geyser and reservoir morphing",
+  "runtime_acceptance": "pending: in-game and Steam subscription verification for Thermal Gas Fissure morphing and reservoir service",
   "bootstrap_schema_version": 1
 }

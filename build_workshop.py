@@ -24,8 +24,8 @@ PAGE_FILES = ("title.txt", "description.bbcode.txt", "upload-instructions.txt", 
 NOTICE = "CONTRIBUTIONS-NOTICE.txt"
 RUNTIME_DOCS = (NOTICE, "WORKSHOP-README.txt")
 DLC_ID = re.compile(r"^[A-Z][A-Z0-9_]*$")
-BILINGUAL_VERSION = "1.0.36.11"
-EXPANSION_VERSIONS = ("1.0.36.9", "1.0.36.10", BILINGUAL_VERSION)
+BILINGUAL_VERSIONS = ("1.0.36.11", "1.0.36.12")
+EXPANSION_VERSIONS = ("1.0.36.9", "1.0.36.10", *BILINGUAL_VERSIONS)
 CATALOGS = {"docs/GEYSERS.md": "全部泉类型表.md", "docs/GEYSERS.en.md": "Geyser-Catalog.en.md"}
 LEGACY_TITLE = "自定义间歇泉 - 模型修改增强版"
 BILINGUAL_TITLE = LEGACY_TITLE + " | Customize Geyser Enhanced"
@@ -108,7 +108,7 @@ def preview_size(path: Path):
 
 def workshop_profile(root: Path):
     profile = read_json(root / "config/workshop-release.json")
-    expected_title = BILINGUAL_TITLE if profile.get("version") == BILINGUAL_VERSION else LEGACY_TITLE
+    expected_title = BILINGUAL_TITLE if profile.get("version") in BILINGUAL_VERSIONS else LEGACY_TITLE
     if (profile.get("schema_version") != 1 or profile.get("bootstrap_schema_version") != 1 or
             profile.get("version") not in ("1.0.36.8", *EXPANSION_VERSIONS) or profile.get("static_id") != "CustomizeGeyser" or
             profile.get("title") != expected_title or profile.get("api_version") != 2 or
@@ -142,7 +142,7 @@ def verify_patch(patch_root: Path, baseline_hash: str, version: str):
         raise BuildError("Workshop patch has not passed the required dormancy scheduling validation")
     if version in EXPANSION_VERSIONS and report.get("assertions", {}).get("expanded_runtime_registered") is not True:
         raise BuildError("Workshop patch has not passed the expanded runtime validation")
-    if version == BILINGUAL_VERSION and report.get("assertions", {}).get("bilingual_strings_registered") is not True:
+    if version in BILINGUAL_VERSIONS and report.get("assertions", {}).get("bilingual_strings_registered") is not True:
         raise BuildError("Workshop patch has not passed the bilingual strings validation")
     if set(report.get("files", {})) != set(DLL_NAMES):
         raise BuildError("Workshop patch report must contain exactly the two runtime assemblies")
@@ -162,7 +162,7 @@ def build(root: Path, art_root: Path, patch_root: Path, output: Path, preview: P
         raise BuildError(f"Output already exists; choose a fresh Workshop directory: {output}")
     profile = workshop_profile(root)
     expanded = profile["version"] in EXPANSION_VERSIONS
-    bilingual = profile["version"] == BILINGUAL_VERSION
+    bilingual = profile["version"] in BILINGUAL_VERSIONS
     sources = load_sources(root, art_root, patch_root, expanded=expanded)
     patch_report = verify_patch(patch_root, sources["release"]["source_dll_sha256"], profile["version"])
     size = preview_size(preview)
@@ -260,7 +260,7 @@ def copy_install_archive(stage: Path, output: Path, report: dict) -> None:
     if output.exists():
         raise BuildError(f"Copy-install archive already exists: {output}")
     payload = {}
-    bilingual = report["version"] == BILINGUAL_VERSION
+    bilingual = report["version"] in BILINGUAL_VERSIONS
     for relative, expected_hash in report["files"].items():
         if not relative.startswith("content/"):
             continue

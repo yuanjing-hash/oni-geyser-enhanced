@@ -69,6 +69,7 @@ namespace CustomizeGeyserPortable
             { "liquid_hydrogen_spring", "液氢泉" },
             { "liquid_oxygen_spring", "液氧泉" },
             { "SmallReefGeyser", "潮汐泉" },
+            { "UnderwaterVent", "热气裂缝" },
         };
 
         public static string Normalize(string id)

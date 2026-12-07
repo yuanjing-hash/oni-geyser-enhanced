@@ -23,18 +23,40 @@ try {
     Expect-Member $config 'CreatePrefab' 'AddOrGetDef<BreathingGeyser/Def>'
     Expect-Member $config 'CreatePrefab' 'BuildingAttachPoint::points'
 
+    $fissure = $game.MainModule.GetType('UnderwaterVentConfig')
+    $drill = $game.MainModule.GetType('UnderwaterVentDrillConfig')
+    $drillLayer = ($game.MainModule.GetType('ObjectLayer').Fields |
+        Where-Object Name -eq 'AttachableBuilding').Constant
+    Expect-Member $fissure 'GetRequiredDlcIds' 'DlcManager::DLC5'
+    Expect-Member $fissure 'CreatePrefab' 'AddOrGetDef<UnderwaterVent/Def>'
+    Expect-Member $fissure 'CreatePrefab' 'BuildingAttachPoint::points'
+    Expect-Member $fissure 'CreatePrefab' 'GameTags::UnderwaterVentDrill'
+    Expect-Member $drill 'CreateBuildingDef' 'GameTags::UnderwaterVentDrill'
+    if (!($drill.Methods | Where-Object Name -eq 'CreateBuildingDef' | ForEach-Object {$_.Body.Instructions} |
+        Where-Object { $_.Operand.Name -eq 'ObjectLayer' -and $_.Previous.Operand -eq $drillLayer })) {
+        throw 'Marine Drill plans no longer occupy the verified attachment layer.'
+    }
+    Expect-Member ($game.MainModule.GetType('UnderwaterVent/Instance')) 'get_IsBlocked' 'get_BuildUpProgress'
+    Expect-Member ($game.MainModule.GetType('UnderwaterVent/Instance')) 'EruptionUpdate' 'BubbleManager::SpawnBubble'
+    Expect-Member ($game.MainModule.GetType('UnderwaterVent/Instance')) 'SpawnSolidDebri' 'UnderwaterVent/Data::SolidMass'
+
     $morph = $mod.MainModule.GetType('CustomizeGeyserPortable.NativeFeatureMorph')
-    Expect-Member $morph 'IsTidalContentAvailable' 'DlcManager::IsContentSubscribed'
-    Expect-Member $morph 'IsTidalContentAvailable' 'Game::IsDlcActiveForCurrentSave'
-    Expect-Member $morph 'GetTidalPrefab' 'SmallReefGeyserConfig::ID'
-    Expect-Member $morph 'GetTidalPrefab' 'Assets::GetPrefab'
+    Expect-Member $morph 'IsAquaticContentAvailable' 'DlcManager::IsContentSubscribed'
+    Expect-Member $morph 'IsAquaticContentAvailable' 'Game::IsDlcActiveForCurrentSave'
+    Expect-Member $morph 'Install' 'SmallReefGeyserConfig'
+    Expect-Member $morph 'Install' 'UnderwaterVentConfig'
+    Expect-Member $morph 'AttachNativeMorph' 'AddOrGet<Prioritizable>'
+    Expect-Member $morph 'GetDestination' 'NativeFeatureMorph::IsAquaticContentAvailable'
+    Expect-Member $morph 'GetDestination' 'Assets::GetPrefab'
     Expect-Member $morph 'GetNativeBlockReason' 'Storage::MassStored'
+    Expect-Member $morph 'GetNativeBlockReason' 'UnderwaterVent/Instance::get_IsBlocked'
     Expect-Member $morph 'GetNativeBlockReason' 'OilReservoirMorph::GetDestinationBlockReason'
-    Expect-Member $morph 'HasTidalAttachment' 'BuildingAttachPoint/HardPoint::attachedBuilding'
-    Expect-Member $morph 'HasTidalAttachment' 'Grid/ObjectLayerIndexer::get_Item'
+    Expect-Member $morph 'HasAquaticAttachment' 'BuildingAttachPoint/HardPoint::attachedBuilding'
+    Expect-Member $morph 'HasAquaticAttachment' 'Grid/ObjectLayerIndexer::get_Item'
     Expect-Member $morph 'TryNativeConversion' 'OilReservoirMorph::TryReplaceSource'
-    Expect-Member $morph 'GetMorphTypes' 'NativeFeatureMorph::GetTidalPrefab'
+    Expect-Member $morph 'GetMorphTypes' 'NativeFeatureMorph::IsAquaticContentAvailable'
     Expect-Member $morph 'GetMorphTypes' 'ReservoirVariants::GetRegisteredDestinationIds'
+    Expect-Member $morph 'AddAquaticOption' 'GeyserConfigurator/GeyserType::requiredDlcIds'
     $options = $morph.Methods | Where-Object Name -eq 'BuildMorphTypes'
     $createCopy = $options.Body.Instructions | Where-Object {
         $_.OpCode.Code -eq [Mono.Cecil.Cil.Code]::Newobj -and $_.Operand.FullName.Contains('System.Collections.Generic.List')
@@ -52,6 +74,6 @@ try {
     }
     $entry = $upstream.MainModule.GetType('CustomizeGeyser.FumiKMod')
     Expect-Member $entry 'OnAllModsLoaded' 'NativeFeatureMorph::Install'
-    'PASS: stock DLC5 tidal prefab, active-save gating, isolated morph option, native attachment/storage checks and replacement path.'
+    'PASS: stock DLC5 tidal and fissure prefabs, active-save gating, isolated morph entries, native attachment and stored resource checks and replacement path.'
 }
 finally { $mod.Dispose(); $upstream.Dispose(); $game.Dispose() }

@@ -24,8 +24,8 @@ function Read-Catalog([string] $Path) {
 
 $chinese = @(Read-Catalog (Join-Path $PSScriptRoot 'GEYSERS.md'))
 $english = @(Read-Catalog (Join-Path $PSScriptRoot 'GEYSERS.en.md'))
-if ($chinese.Count -ne 69 -or $english.Count -ne $chinese.Count) {
-    throw 'The bilingual catalog must have 69 matching entries.'
+if ($chinese.Count -ne 70 -or $english.Count -ne $chinese.Count) {
+    throw 'The bilingual catalog must have 70 matching entries.'
 }
 $entries = for ($index = 0; $index -lt $english.Count; $index++) {
     $zh = $chinese[$index]
@@ -45,11 +45,11 @@ $sections = @(
        Rows = @($entries | Where-Object { $_.Number -le 57 -and $_.En.Category -eq 'Volcano' }); Count = 21 }
     @{ File = '04-oil-well-reservoirs'; Zh = '油井储石'; En = 'Oil-well reservoirs'; Accent = '#edd7a8'
        Rows = @($entries | Where-Object { $_.Number -in (58..68) }); Count = 11 }
-    @{ File = '05-food-and-tidal'; Zh = '食材泉与潮汐泉'; En = 'Food geysers and Tidal Spring'; Accent = '#d7b8fa'
-       Rows = @($entries | Where-Object { $_.Number -in 53, 54, 55, 69 }); Count = 4 }
+    @{ File = '05-food-and-aquatic'; Zh = '食材泉与海洋地质'; En = 'Food geysers and aquatic features'; Accent = '#d7b8fa'
+       Rows = @($entries | Where-Object { $_.Number -in 53, 54, 55, 69, 70 }); Count = 5 }
 )
 $cardIds = @($sections | ForEach-Object { $_.Rows | ForEach-Object { $_.En.Id } })
-if ($cardIds.Count -ne 69 -or @($cardIds | Sort-Object -Unique).Count -ne 69) {
+if ($cardIds.Count -ne 70 -or @($cardIds | Sort-Object -Unique).Count -ne 70) {
     throw 'The card groups must cover every catalog entry exactly once.'
 }
 
@@ -97,7 +97,7 @@ for ($index = 0; $index -lt $sections.Count; $index++) {
         Write-Label $canvas $section.Zh $zhTitle $main 81 76 1110
         Write-Label $canvas $section.En $enTitle $accent 85 169 1110
         Write-Label $canvas ('{0:00} / {1:00}' -f ($index + 1), $sections.Count) $number $accent 1425 57 112
-        Write-Label $canvas "$($section.Count) / 69" $enSmall $sub 1425 102 112
+        Write-Label $canvas "$($section.Count) / 70" $enSmall $sub 1425 102 112
         $canvas.FillRectangle($line, 59, 224, 1482, 1)
         Write-Label $canvas 'NO.' $enSmall $sub 78 244 100
         Write-Label $canvas '中文名称 / 产物' $zhSmall $sub 158 243 470
@@ -121,6 +121,11 @@ for ($index = 0; $index -lt $sections.Count; $index++) {
                 $zhProduct = '吸水、蓄水、吐水  ·  需海洋行星包'
                 $enProduct = 'Intake, storage and discharge  ·  Aquatic Planet Pack'
             }
+            if ($entry.Number -eq 70) {
+                $zhProduct = '天然气、硫磺累积  ·  需海洋行星包'
+                $enProduct = 'Natural Gas, sulfur buildup  ·  Aquatic Planet Pack'
+                $temperature = '100 °C (Gas)'
+            }
             Write-Label $canvas ('{0:00}' -f $entry.Number) $number $accent 78 ($y + 22) 70
             Write-Label $canvas $entry.Zh.Name $zhName $main 158 ($y + 5) 470
             Write-Label $canvas $zhProduct $zhSmall $sub 161 ($y + 42) 465
@@ -131,8 +136,8 @@ for ($index = 0; $index -lt $sections.Count; $index++) {
 
         $footer = $top + $rowHeight * $section.Rows.Count
         $canvas.FillRectangle($line, 59, ($footer + 19), 1482, 1)
-        Write-Label $canvas '手动改造清单 · 68 种常规类型 + 1 种潮汐泉（海洋行星包）' $zhSmall $sub 63 ($footer + 33) 1360
-        Write-Label $canvas 'Manual conversion catalog · 68 regular types + Tidal Spring (The Aquatic Planet Pack)' $enSmall $sub 64 ($footer + 65) 1360
+        Write-Label $canvas '手动改造清单 · 68 种常规类型 + 潮汐泉与热气裂缝（海洋行星包）' $zhSmall $sub 63 ($footer + 33) 1360
+        Write-Label $canvas 'Manual conversion catalog · 68 regular types + Tidal Spring and Thermal Gas Fissure (Aquatic Planet Pack)' $enSmall $sub 64 ($footer + 65) 1360
         $canvas.Flush()
         $bitmap.Save((Join-Path $OutputDirectory ($section.File + '.png')), [System.Drawing.Imaging.ImageFormat]::Png)
         Write-Output "$($section.File): $($section.Count) entries; $width x $height"

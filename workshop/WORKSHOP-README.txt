@@ -1,4 +1,4 @@
-自定义间歇泉 - 模型修改增强版 1.0.36.11 — 工坊配置说明
+自定义间歇泉 - 模型修改增强版 1.0.36.12 — 工坊配置说明
 
 需要 Spaced Out!（眼冒金星）并在眼冒金星模式下使用。
 先停用本地同名模组、原 Customize Geyser 与 More Geysers，再启用本工坊条目并按提示重启。
@@ -43,9 +43,14 @@
   - 启用海洋行星包时，原版潮汐泉也会列出。食材、储石生成选项关闭，或随机权重为零时，仍可手动切换。
   - 储石保留单独的储层快捷按钮。已安装相关设备或留有施工蓝图时，先移除设备或取消蓝图。
 
+1.0.36.12 热气裂缝
+  - 启用海洋行星包的存档可以在原有菜单中双向改造热气裂缝。裂缝沿用原版水下排气、硫磺累积和海洋钻机。已有钻机或蓝图时，先移除设备或取消蓝图；积满的硫磺需要先在水下疏通。
+
 English · Workshop installation
 
-Enable the Workshop mod after disabling a duplicate local install, the original Customize Geyser and More Geysers. Restart if prompted. This build requires Spaced Out! (game build 766087 or later). Tidal Spring conversion requires The Aquatic Planet Pack in the current save.
+Enable the Workshop mod after disabling a duplicate local install, the original Customize Geyser and More Geysers. Restart if prompted. This build requires Spaced Out! (game build 766087 or later). Tidal Spring and Thermal Gas Fissure conversion require The Aquatic Planet Pack in the current save. Harvest a full sulfur buildup underwater before morphing the fissure. Remove its Marine Drill or cancel the blueprint before conversion.
+
+Oil Wells extract automatically below full backpressure. Once full, pumping stops until a duplicant releases the pressure.
 
 The game language selects Chinese or English automatically. The Chinese and English geyser catalogs are included in the docs folder.
 

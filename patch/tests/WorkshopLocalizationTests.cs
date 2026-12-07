@@ -43,19 +43,20 @@ internal static class WorkshopLocalizationTests
     {
         Localization.Code = "en";
         string[] englishCatalog = File.ReadAllLines(args[2]);
-        if (englishCatalog.Length != 70)
-            throw new InvalidOperationException("Expected 69 English picker entries.");
+        if (englishCatalog.Length != 71)
+            throw new InvalidOperationException("Expected 70 English picker entries.");
         for (int index = 1; index < englishCatalog.Length; index++)
         {
             string[] row = englishCatalog[index].Split('\t');
             AssertEnglish(row[1]);
-            Equal("[" + index + "/69] " + row[1],
-                MorphLabels.Format("geyser_" + row[0], "fallback", index - 1, 69), row[0]);
+            Equal("[" + index + "/70] " + row[1],
+                MorphLabels.Format("geyser_" + row[0], "fallback", index - 1, 70), row[0]);
         }
         foreach (string value in new[] { "zh", "zh_klei", "zh-CN", "ZH-tw" })
         {
             Localization.Code = value;
             Equal("[1/69] 低温蒸汽喷孔", MorphLabels.Format("GeyserGeneric_steam", "fallback", 0, 69), value);
+            Equal("[70/70] 热气裂缝", MorphLabels.Format("geyser_UnderwaterVent", "fallback", 69, 70), value);
             Equal("地图生成", WorkshopLocalization.Text("地图生成", "World Generation"), value);
         }
         foreach (string value in new[] { null, "", "en", "en-US", "ko_klei", "zhother" })
@@ -95,6 +96,6 @@ internal static class WorkshopLocalizationTests
         Equal(customName, Register("custom_unlisted", "NAME", customName), "unlisted custom name");
         Equal("[1/69] 玩家别名", MorphLabels.Format("unregistered", "玩家别名", 0, 69), "unregistered picker fallback");
 
-        Console.WriteLine("PASS 69 localized picker names, native locale routing, 57 bilingual defaults, preserved player strings and saved ID prefixes.");
+        Console.WriteLine("PASS 70 localized picker names, native locale routing, 57 bilingual defaults, preserved player strings and saved ID prefixes.");
     }
 }

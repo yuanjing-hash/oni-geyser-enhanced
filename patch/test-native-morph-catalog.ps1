@@ -26,7 +26,7 @@ function Add-Configured([string]$id) {
     $idField.SetValue($entry, $id)
     $list.Add($entry)
 }
-foreach ($id in $configuredIds + @('molten_niobium', 'GeyserGeneric_molten_niobium', 'SmallReefGeyser', 'OniReservoirMagma')) {
+foreach ($id in $configuredIds + @('molten_niobium', 'GeyserGeneric_molten_niobium', 'SmallReefGeyser', 'OniReservoirMagma', 'GeyserGeneric_underwaterVent')) {
     Add-Configured $id
 }
 
@@ -42,11 +42,12 @@ $expectedReservoirs = @('OniReservoirPetroleum', 'OniReservoirMagma', 'OniReserv
     'OniReservoirHydrogen', 'OniReservoirCarbonDioxide', 'OniReservoirOxygen', 'OilWell')
 if (($expectedReservoirs -join ',') -cne ($reservoirIds -join ',')) { throw 'Native reservoir IDs or sequence changed.' }
 
-function Assert-Catalog([bool]$activeTide, [string[]]$expected) {
-    $args = [object[]]::new(3)
+function Assert-Catalog([bool]$includeTide, [bool]$includeFissure, [string[]]$expected) {
+    $args = [object[]]::new(4)
     $args[0] = $list
     $args[1] = $reservoirIds
-    $args[2] = $activeTide
+    $args[2] = $includeTide
+    $args[3] = $includeFissure
     $morphTypes = $catalog.Invoke($null, $args)
     $actual = @($morphTypes | ForEach-Object { $idField.GetValue($_) })
     if (($actual -join ',') -cne ($expected -join ',')) { throw 'The derived morph catalog differs from the expected ordered IDs.' }
@@ -63,11 +64,21 @@ function Assert-Catalog([bool]$activeTide, [string[]]$expected) {
         if ($english -notmatch ' Reservoir$') { throw "Invalid English label for $id" }
     }
 }
-Assert-Catalog $false ($configuredIds + $expectedReservoirs)
-Assert-Catalog $true ($configuredIds + $expectedReservoirs + @('SmallReefGeyser'))
-if ($list.Count -ne 61 -or $idField.GetValue($list[57]) -cne 'molten_niobium' -or
-    $idField.GetValue($list[59]) -cne 'SmallReefGeyser') { throw 'The upstream registry was modified.' }
+$stock = $configuredIds + $expectedReservoirs
+Assert-Catalog $false $false $stock
+Assert-Catalog $true $false ($stock + @('SmallReefGeyser'))
+Assert-Catalog $false $true ($stock + @('UnderwaterVent'))
+Assert-Catalog $true $true ($stock + @('SmallReefGeyser', 'UnderwaterVent'))
+if ($list.Count -ne 62 -or $idField.GetValue($list[57]) -cne 'molten_niobium' -or
+    $idField.GetValue($list[59]) -cne 'SmallReefGeyser' -or
+    $idField.GetValue($list[61]) -cne 'GeyserGeneric_underwaterVent') { throw 'The upstream registry was modified.' }
+$fissureTag = $labels.GetMethod('Normalize').Invoke($null, @('geyser_UnderwaterVent'))
+if ($fissureTag -cne 'UnderwaterVent' -or
+    $getName.Invoke($null, @($fissureTag, 'fallback', $true)) -cne '热气裂缝' -or
+    $getName.Invoke($null, @($fissureTag, 'fallback', $false)) -cne 'Thermal Gas Fissure') {
+    throw 'The saved Thermal Gas Fissure ID or its localized labels were not restored.'
+}
 Add-Configured 'player_custom_geyser'
-Assert-Catalog $false ($configuredIds + @('player_custom_geyser') + $expectedReservoirs)
+Assert-Catalog $false $false ($configuredIds + @('player_custom_geyser') + $expectedReservoirs)
 
-Write-Output 'PASS: 68/69 unique shipped morph options, all 11 native reservoirs, DLC-gated tide, bilingual labels, saved IDs, duplicate removal and unchanged configured registry.'
+Write-Output 'PASS: 68/70 unique shipped morph options, reservoir and aquatic handling, bilingual labels, saved IDs, duplicate removal and unchanged configured registry.'

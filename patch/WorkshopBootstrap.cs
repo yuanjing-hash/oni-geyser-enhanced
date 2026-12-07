@@ -13,7 +13,7 @@ namespace CustomizeGeyserPortable
     // No game state or upstream settings types: this runs before their singleton is read.
     public static class WorkshopBootstrap
     {
-        public const string PackageVersion = "1.0.36.11";
+        public const string PackageVersion = "1.0.36.12";
         private const int SettingsVersion = 13;
         private static readonly string[] ExpansionIds = { "petroleum_reservoir_vent", "sleet_wheat_geyser", "pincha_pepper_geyser",
             "mushroom_geyser", "liquid_hydrogen_spring", "liquid_oxygen_spring" };

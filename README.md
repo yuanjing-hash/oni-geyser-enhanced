@@ -1,6 +1,6 @@
 # 自定义间歇泉 - 模型修改增强版
 
-1.0.36.10 在右下角的同一套改造菜单提供 57 种配置泉和 11 种油井储石。启用海洋行星包的存档还可切换潮汐泉。食材泉与资源储石的地图生成各有一个默认关闭的开关，两个开关都不影响手动切换。[新泉和储石说明](docs/OIL-FOOD.md)
+1.0.36.12 在右下角的同一套改造菜单提供 57 种配置泉和 11 种油井储石。启用海洋行星包的存档还可切换潮汐泉和热气裂缝。食材泉与资源储石的地图生成各有一个默认关闭的开关，两个开关都不影响手动切换。[新泉和储石说明](docs/OIL-FOOD.md)
 
 《缺氧》的自定义间歇泉整合扩展，基于 Truinto 的 Customize Geyser 1.0.36.0。完整目录包含原有 51 个存档 ID 和 6 个新增泉，提供中文类型切换、完整配置与可迁移安装方式。
 
@@ -10,11 +10,11 @@
 
 - Steam 玩家可以直接订阅 [创意工坊条目](https://steamcommunity.com/sharedfiles/filedetails/?id=3850475993)。
 - 手动安装请到 [GitHub Releases](https://github.com/yuanjing-hash/oni-geyser-enhanced/releases/tag/v1.0.36.7) 的 Assets 下载 `oni-geyser-enhanced-v1.0.36.7.zip`。同页的 Source code 压缩包供源码构建使用。
-- 查阅 69 种可切换类型的名称、产物、温度和内部 ID。[中文泉水表](docs/GEYSERS.md) · [English geyser catalog](docs/GEYSERS.en.md)
+- 查阅 70 种可切换类型的名称、产物、温度和内部 ID。[中文泉水表](docs/GEYSERS.md) · [English geyser catalog](docs/GEYSERS.en.md)
 
 ## 功能与资源范围
 
-- 57 种配置泉包含游戏及 DLC 类型、Customize Geyser 扩展、保留旧存档 ID 的迁移类型和新增精炼石油、食材及低温泉。改造列表还包含 11 种油井储石，以及按 DLC 启用的潮汐泉。
+- 57 种配置泉包含游戏及 DLC 类型、Customize Geyser 扩展、保留旧存档 ID 的迁移类型和新增精炼石油、食材及低温泉。改造列表还包含 11 种油井储石，以及按 DLC 启用的潮汐泉与热气裂缝。
 - 类型按钮显示中文和序号，读档恢复已选目标；同名钢火山、玻璃火山用温度区分。
 - 31 套原创动画覆盖原有 25 套和新加的六种泉。其余 26 种引用游戏已有资源。
 - V3 在已确认的显示尺寸和底部锚点上增加岩层厚度、喷口内腔、材质明暗与研究装置细节。游戏占地和存档 ID 保持原值。1.0.36.6 加入配置初始化和冲突检查。

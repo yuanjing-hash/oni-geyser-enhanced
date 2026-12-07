@@ -8,7 +8,7 @@
 [*]改造目标及序号显示，同名钢火山、玻璃火山按温度区分。
 [*]31 套独立动画覆盖火山、液体泉、气体喷孔和新食材泉，其余类型引用游戏已有资源。
 [*]新增三种原版食材泉、自喷石油泉、液氢泉和液氧泉。食材可以拾取、储存和烹饪。
-[*]右下角的同一套改造菜单可选 57 种配置泉、原版储油石和 10 种资源储石。启用海洋行星包时可选潮汐泉，共 69 种。资源储石沿用原版油井，液体排在地面，卸压气体随储层变化。
+[*]右下角的同一套改造菜单可选 57 种配置泉、原版储油石和 10 种资源储石。启用海洋行星包时可选潮汐泉和热气裂缝，共 70 种。资源储石沿用原版油井，液体排在地面，卸压气体随储层变化。
 [*]食材泉和资源储石的地图生成各有一个默认关闭的开关。可在模组选项或配置文件中独立开启，手动切换照常使用。
 [*]默认预设（首次无配置安装）：基础喷发流率提高 20%，休眠时间缩短 20%，节省的时间转入活跃期；完整周期总长度保持不变。
 [*]相同随机参数下，活跃时间增加约 5%–30%；含休眠的长期平均产量提高约 26%–56%，不计超压等停喷因素。
@@ -25,18 +25,18 @@
 配置文件位于“文档/Klei/OxygenNotIncluded/mods/CustomizeGeyser.json”。已有配置中的自定义数值会优先保留，因此老用户未必得到与全新默认配置相同的数值。具体初始化、旧动画替换与恢复规则见模组目录中的 WORKSHOP-README.txt。
 
 [h2]版本和测试范围[/h2]
-1.0.36.11 针对游戏构建 766087，需要在 Spaced Out!（眼冒金星）模式下使用。只在已启用海洋行星包的存档提供潮汐泉切换。
+1.0.36.12 针对游戏构建 766087，需要在 Spaced Out!（眼冒金星）模式下使用。只在已启用海洋行星包的存档提供潮汐泉和热气裂缝切换。
 
 [h2]来源与致谢[/h2]
 原 Customize Geyser 由 Truinto 制作，按随包保留的 MIT NON-AI License 使用其代码及文字资源。新增动画使用独立素材与运动数据，不分发 More Geysers 的 DLL、贴图或动画，也不分发游戏自带资源。
 新增图像为 AI 辅助制作，来源与制作记录随源码维护；不据此主张生成图像的排他版权。封面是宣传插画，不是游戏截图。独立新增贡献的通用开源许可尚未另行授予，详见随包说明。
 
 [h1]English · Customize Geyser Enhanced[/h1]
-An expanded edition of Truinto's Customize Geyser with 31 custom animations and up to 69 conversion targets. The mod follows the game's language.
+An expanded edition of Truinto's Customize Geyser with 31 custom animations and up to 70 conversion targets. The mod follows the game's language.
 
 [h2]Features[/h2]
 [list]
-[*]Use a single conversion menu for 57 configurable geysers and 11 oil-well reservoirs. The original Tidal Spring is available when The Aquatic Planet Pack is enabled for the save.
+[*]Use a single conversion menu for 57 configurable geysers and 11 oil-well reservoirs. The original Tidal Spring and Thermal Gas Fissure are available when The Aquatic Planet Pack is enabled for the save. The fissure retains its submerged gas output, sulfur buildup, and Marine Drill interaction.
 [*]New sources include three cooking ingredients, a refined petroleum geyser, liquid hydrogen, and liquid oxygen. Food erupts as usable ingredients. Native oil wells discharge the selected reservoir's liquid product onto the ground.
 [*]Food geysers and resource reservoirs each have a separate world-generation setting. Both are off by default. You can still select these types manually.
 [*]On a fresh configuration, eruption flow is 20% higher and dormancy is 20% shorter. The saved time goes into the active window and the full cycle stays the same length.

@@ -131,11 +131,11 @@ class WorkshopPackageTests(unittest.TestCase):
         self.refused("dormancy scheduling validation")
 
     def test_bilingual_patch_requires_species_strings_validation(self):
-        self.patch_report["version"] = WORKSHOP.BILINGUAL_VERSION
+        self.patch_report["version"] = WORKSHOP.BILINGUAL_VERSIONS[-1]
         self.patch_report["assertions"]["expanded_runtime_registered"] = True
         self.save_patch_report()
         with self.assertRaisesRegex(WORKSHOP.BuildError, "bilingual strings validation"):
-            WORKSHOP.verify_patch(self.patch, self.patch_report["source_dll_sha256"], WORKSHOP.BILINGUAL_VERSION)
+            WORKSHOP.verify_patch(self.patch, self.patch_report["source_dll_sha256"], WORKSHOP.BILINGUAL_VERSIONS[-1])
 
     def test_dll_modified_after_validation_is_rejected(self):
         (self.patch / "CustomizeGeyser.dll").write_bytes(b"MZ wrong assembly")

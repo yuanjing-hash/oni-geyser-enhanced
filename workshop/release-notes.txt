@@ -1,3 +1,9 @@
+1.0.36.12 · 热气裂缝
+
+- 加入原版热气裂缝的双向变形。存档启用海洋行星包时可选，继续使用原版的水下排气、硫磺累积和海洋钻机。
+- 热气裂缝改造前需移除海洋钻机或取消蓝图。硫磺积满时须先在水下疏通。改造会清除未积满的累积进度。
+- 重做中英文泉表和五张对照图。68 种常规改造目标加上两个海洋行星包目标，共 70 种。
+
 1.0.36.11 · 中英双语
 
 - 游戏界面随游戏语言切换。中文游戏显示中文，其余语言使用英文。
@@ -10,6 +16,12 @@
 - 食材泉和资源储石默认不随地图生成，仍可手动切换。合并重复的铌火山选项。
 
 English
+
+1.0.36.12 · Thermal Gas Fissure
+
+- Added two-way morphing for the native Thermal Gas Fissure in saves with The Aquatic Planet Pack enabled. The fissure retains its submerged gas output, sulfur buildup, and Marine Drill interaction.
+- Remove the Marine Drill or cancel its blueprint before morphing the fissure. Harvest a full sulfur buildup underwater first. Morphing clears partial buildup.
+- Updated both language catalogs and the five reference cards. The picker has 68 regular targets and two aquatic targets, for 70 total.
 
 1.0.36.11 · Chinese and English support
 
